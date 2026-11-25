@@ -1,0 +1,278 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <title>CitrusFSPM · Simulation dashboard</title>
+  <link rel="stylesheet" href="/dashboard.css">
+  <script src="/dashboard.js" defer></script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="nav-inner">
+      <a class="wordmark" href="#top" aria-label="CitrusFSPM dashboard home">CitrusFSPM</a>
+      <nav class="site-nav" aria-label="Dashboard navigation">
+        <a href="#simulation-heading">Simulation</a>
+        <a href="#parameters-heading">Model</a>
+        <a href="#run-heading">Run monitor</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="hero" aria-labelledby="title">
+      <h1 id="title">Simulation dashboard</h1>
+      <p class="subtitle">Configure and run a CitrusFSPM simulation.</p>
+    </section>
+
+    <div class="workspace-grid">
+      <form id="simulation-form">
+        <section class="panel" aria-labelledby="simulation-heading">
+          <div class="panel-heading">
+            <h2 id="simulation-heading">Simulation options</h2>
+            <p>Choose the period, flowering profile, and compute settings.</p>
+          </div>
+          <div class="field-grid">
+            <label class="field">Period format
+              <select id="period-format">
+                <option value="days">Calendar days</option>
+                <option value="years">Calendar years</option>
+                <option value="end-date">Calendar date range</option>
+                <option value="hours">Exact hours (KST)</option>
+              </select>
+            </label>
+            <label class="field" id="calendar-origin">Start date
+              <input name="start-date" type="date" value="2015-01-01" required>
+            </label>
+            <label class="field" id="period-days">Number of days
+              <input name="days" type="number" min="1" step="1" value="2" required>
+            </label>
+            <label class="field" id="period-years" hidden>Number of years
+              <input name="years" type="number" min="1" step="1" value="1" required disabled>
+            </label>
+            <label class="field" id="period-end-date" hidden>End date (exclusive)
+              <input name="end-date" type="date" value="2015-01-03" required disabled>
+            </label>
+            <div class="field-pair" id="hour-window" hidden>
+              <label class="field">Start hour (KST)
+                <input name="start-datetime" type="datetime-local" min="0001-01-01T00:00" step="3600" value="2015-01-01T00:00" required disabled>
+              </label>
+              <label class="field">End hour (exclusive, KST)
+                <input name="end-datetime" type="datetime-local" min="0001-01-01T00:00" step="3600" value="2015-01-03T00:00" required disabled>
+              </label>
+            </div>
+            <label class="field">Ray-tracing backend
+              <select name="light-backend" id="light-backend">
+                <option value="auto">Auto select</option>
+                <option value="cpu">CPU</option>
+                <option value="metal">Metal</option>
+                <option value="cuda">CUDA</option>
+              </select>
+            </label>
+            <label class="field">Julia threads
+              <input name="threads" type="text" value="1" pattern="auto|[1-9][0-9]*" title="Enter a positive integer or auto" required>
+            </label>
+            <label class="field">Rays per band and component
+              <input name="rays" type="number" min="1" step="1" value="2000" required>
+            </label>
+            <label class="field">Flowering profile
+              <select name="flowering-profile" aria-describedby="flowering-profile-hint">
+                <option value="high" selected>High (default)</option>
+                <option value="reference">Reference</option>
+                <option value="low">Low</option>
+              </select>
+              <small id="flowering-profile-hint">Sets a fixed potential flower density from field observations. The run log records the selection.</small>
+            </label>
+          </div>
+          <details class="advanced">
+            <summary>Advanced compute settings</summary>
+            <div class="field-grid">
+              <label class="field">Checkpoint interval (days)
+                <input name="checkpoint-days" type="number" min="1" step="1" value="30" required>
+              </label>
+              <label class="field" id="gpu-workgroup">GPU workgroup size
+                <input name="gpu-workgroup-size" type="number" min="1" max="1024" step="1" value="64" required>
+              </label>
+              <label class="field check-field"><input name="parallel-light" type="checkbox" checked> Parallel wavelength bands on CPU</label>
+            </div>
+          </details>
+        </section>
+
+        <section class="panel" aria-labelledby="parameters-heading">
+          <div class="panel-heading">
+            <h2 id="parameters-heading">Model parameters</h2>
+            <p>Choose the model settings for this run.</p>
+          </div>
+          <div class="field-grid">
+            <label class="field">Air temperature
+              <select name="minimum-temperature">
+                <option value="raw">Use weather values</option>
+                <option value="13">Apply the 13 °C floor</option>
+              </select>
+            </label>
+            <label class="field">Fruit saturation pressure
+              <select name="fruit-saturation-pressure">
+                <option value="ashrae_hyland_wexler">ASHRAE / Hyland–Wexler</option>
+                <option value="fishman_1998">Fishman (1998)</option>
+              </select>
+            </label>
+            <label class="field">New-shoot axial fraction
+              <input name="new-shoot-axial-fraction" type="number" min="0.028571428571428574" max="1" step="any" value="1" required>
+              <small>1 uses the default growth geometry.</small>
+            </label>
+            <div class="field">
+              <label class="check-field"><input name="leaf-temperature" id="leaf-temperature" type="checkbox" checked> Solve temperature for each leaf</label>
+              <label class="check-field"><input name="fruit-temperature" id="fruit-temperature" type="checkbox" checked> Solve peel and pulp temperature for each fruit</label>
+              <small id="leaf-temperature-hint">Uses weather PAR and the wind and longwave companion.</small>
+            </div>
+            <label class="field">Root-zone water
+              <select name="soil-type" id="soil-type">
+                <option value="">Fixed soil water potential</option>
+                <option value="volcanic-ash">Volcanic ash soil</option>
+                <option value="non-volcanic-ash">Non-volcanic ash soil</option>
+              </select>
+              <small>Either soil type enables the exploratory hourly rain and irrigation balance.</small>
+            </label>
+          </div>
+          <details class="advanced">
+            <summary>Sky and site</summary>
+            <div class="field-grid">
+              <label class="field">Sky model
+                <select name="sky-model">
+                  <option value="uniform_radiance">Uniform radiance</option>
+                  <option value="standard_overcast">Standard overcast</option>
+                </select>
+              </label>
+              <label class="field">Sky zenith bands
+                <input name="sky-zenith-bands" type="number" min="1" step="1" value="4" required>
+              </label>
+              <label class="field">Sky azimuth sectors
+                <input name="sky-azimuth-sectors" type="number" min="1" step="1" value="12" required>
+              </label>
+              <label class="field">Latitude (°)
+                <input name="latitude" type="number" min="-90" max="90" step="any" value="33.276944444444446" required>
+              </label>
+              <label class="field">Longitude (°)
+                <input name="longitude" type="number" min="-180" max="180" step="any" value="126.70416666666667" required>
+              </label>
+            </div>
+          </details>
+        </section>
+
+        <section class="panel" aria-labelledby="inputs-heading">
+          <div class="panel-heading">
+            <h2 id="inputs-heading">Input files</h2>
+            <p>Install the Namwon input pack or supply local CSV paths.</p>
+          </div>
+          <div class="field-grid">
+            <label class="field">Weather source
+              <select id="weather-source">
+                <option value="bundled">Namwon input pack, 2015–2025</option>
+                <option value="custom">Custom hourly weather</option>
+              </select>
+              <small id="precipitation-hint" hidden></small>
+            </label>
+            <label class="field">Light source
+              <select id="light-source">
+                <option value="weather-par">PAR from weather CSV</option>
+                <option value="synthetic">Synthetic PPFD</option>
+                <option value="csv">Measured PPFD CSV</option>
+              </select>
+            </label>
+            <label class="field full-width" id="weather-path" hidden>Hourly weather CSV
+              <input name="weather" type="text" placeholder="data/samples/namwon_2015-01-01_48h.csv" required disabled>
+            </label>
+            <label class="field full-width" id="light-path" hidden>Measured light CSV
+              <input name="light-csv" type="text" placeholder="inputs/hourly_ppfd.csv" required disabled>
+            </label>
+            <div class="field-pair" id="synthetic-light" hidden>
+              <label class="field">Diffuse fraction
+                <input name="diffuse-fraction" type="number" min="0" max="1" step="any" placeholder="0 to 1" required disabled>
+              </label>
+              <label class="field">Peak PPFD (µmol m⁻² s⁻¹)
+                <input name="peak-ppfd" type="number" min="0" step="any" value="1000" required disabled>
+              </label>
+            </div>
+            <label class="field full-width" id="thermal-path" hidden>Wind and longwave CSV
+              <input name="thermal-weather" type="text" placeholder="Site-matched leaf or fruit weather">
+              <small id="thermal-path-hint">Leave blank to use the installed companion with the default Namwon weather and coordinates.</small>
+            </label>
+            <label class="field full-width" id="fruit-path">Fruit radiation and wind CSV
+              <input name="fruit-weather" type="text" placeholder="Site-matched fruit weather">
+              <small>Reference sites use their bundled data. A custom orchard can supply its own file here.</small>
+            </label>
+            <div class="field-pair" id="root-zone-files" hidden>
+              <label class="field">Soil profile TOML (optional)
+                <input name="soil-profile" type="text" placeholder="Use the selected example profile" disabled>
+              </label>
+              <label class="field">Irrigation schedule CSV (optional)
+                <input name="irrigation" type="text" placeholder="inputs/irrigation.csv" disabled>
+                <small>Use timestamp_kst and irrigation_mm columns. Blank means no scheduled irrigation.</small>
+              </label>
+            </div>
+          </div>
+          <p class="panel-note">Paths are absolute or relative to the CitrusFSPM folder. Weather and measured light use KST timestamps.</p>
+        </section>
+      </form>
+
+      <aside class="run-column" aria-label="Run controls and monitoring">
+        <div class="run-stack">
+          <section class="panel run-panel" aria-labelledby="run-heading">
+            <div class="panel-heading run-heading">
+              <h2 id="run-heading">Run monitor</h2>
+              <span class="badge" id="job-state" data-state="idle" role="status">Ready</span>
+            </div>
+            <div class="progress-heading"><span id="stage-label">Progress</span><strong id="progress-value">—</strong></div>
+            <progress id="progress-bar" aria-label="Simulation progress" max="100" value="0"></progress>
+            <p class="run-context" id="run-context">Check the selected inputs to confirm weather coverage and backend availability.</p>
+            <div class="resource-grid">
+              <div class="resource" title="100% represents one logical CPU core"><span>CPU (Julia)</span><strong id="cpu-value">—</strong></div>
+              <div class="resource" title="Utilization reported for the selected GPU device"><span>GPU (device)</span><strong id="gpu-value">—</strong></div>
+            </div>
+            <dl class="runtime" id="runtime" hidden>
+              <div><dt>Ray-tracing backend</dt><dd id="selected-backend">—</dd></div>
+              <div><dt>Last update (KST)</dt><dd id="clock-value">—</dd></div>
+              <div><dt>Elapsed</dt><dd id="elapsed-value">—</dd></div>
+              <div><dt>Estimated remaining</dt><dd id="remaining-value">—</dd></div>
+              <div><dt>Estimated completion</dt><dd id="eta-value">—</dd></div>
+            </dl>
+            <div class="actions">
+              <button id="check-inputs" type="button" class="button secondary">Check inputs</button>
+              <button id="run-simulation" type="submit" form="simulation-form" class="button primary">Run simulation</button>
+            </div>
+            <p class="action-error" id="action-error" role="alert" hidden></p>
+          </section>
+
+          <section class="panel results" id="results-panel" aria-labelledby="results-heading" hidden>
+            <div class="panel-heading"><h2 id="results-heading">Run output</h2></div>
+            <div class="result-links">
+              <a class="button primary" id="viewer-link" target="_blank" rel="noopener" hidden>Open results viewer</a>
+              <a class="text-link" id="database-link" download="results.sqlite" hidden>Download results.sqlite</a>
+              <a class="text-link" id="receipt-link" target="_blank" rel="noopener" hidden>Run receipt</a>
+              <a class="text-link" id="log-link" target="_blank" rel="noopener" hidden>Full log</a>
+            </div>
+            <dl class="paths" id="job-paths">
+              <div id="output-path" hidden><dt>Result folder</dt><dd id="output-directory"></dd></div>
+              <div id="log-path" hidden><dt>Log folder</dt><dd id="log-directory"></dd></div>
+            </dl>
+            <details class="advanced" id="command-details" hidden>
+              <summary>CLI command</summary>
+              <pre id="command"></pre>
+            </details>
+            <details class="advanced" id="log-details" open>
+              <summary>Recent log</summary>
+              <pre id="job-log" tabindex="0" aria-label="Recent simulation log">Waiting for output…</pre>
+            </details>
+          </section>
+
+          <section class="panel history" id="history-panel" aria-labelledby="history-heading" hidden>
+            <div class="panel-heading"><h2 id="history-heading">Recent jobs</h2></div>
+            <ul id="job-history"></ul>
+          </section>
+        </div>
+      </aside>
+    </div>
+  </main>
+</body>
+</html>

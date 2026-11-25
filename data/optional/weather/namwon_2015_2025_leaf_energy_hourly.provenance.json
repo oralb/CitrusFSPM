@@ -1,0 +1,1082 @@
+{
+  "schema_version": 1,
+  "status": "COMPLETE_GRID_DATA_ACQUISITION",
+  "rows": 96432,
+  "expected_rows": 96432,
+  "timestamp_start_kst": "2015-01-01T00:00:00",
+  "timestamp_end_inclusive_kst": "2025-12-31T23:00:00",
+  "timestamp_stop_exclusive_kst": "2026-01-01T00:00:00",
+  "timezone": "Asia/Seoul; UTC+09:00",
+  "timestamp_convention": "Start of the source one-hour interval [timestamp,timestamp+1h). UTC shifted +9 hours; no temporal resampling.",
+  "timestamp_source": "https://power.larc.nasa.gov/docs/faqs/other/",
+  "requested_latitude": 33.276944444444446,
+  "requested_longitude": 126.70416666666667,
+  "source_kind": "NASA POWER gridded reanalysis meteorology and satellite-derived radiation; not orchard station observations",
+  "geometry_note": "Returned rounded coordinates identify the request, not an exact grid-cell centre. Grid Earth skin temperature is not measured orchard soil or leaf temperature.",
+  "units_note": "Native hourly longwave Wh/m^2 retained. Over one hour its numeric mean W/m^2 is equal, but this exporter does not relabel units or apply a radiation balance.",
+  "qc_note": "Flags test fill code, finite values, nonnegative wind/radiation and TS above absolute zero only. They are not source observation QC, local validation, or physiological validity guards.",
+  "no_gap_filling": true,
+  "no_interpolation": true,
+  "no_temperature_floor": true,
+  "no_biological_coefficients": true,
+  "no_derived_nir": true,
+  "nir_availability": {
+    "scope": "NASA POWER RE hourly parameter catalog at acquisition",
+    "matching_parameter_definitions": {},
+    "interpretation": "No explicit NIR field found",
+    "note": "Broadband shortwave minus PAR is not an API-supplied NIR observation and is not exported."
+  },
+  "parameters": {
+    "WS2M": {
+      "fill_count": 0,
+      "unusable_count": 0,
+      "usable_min": 0.02,
+      "usable_max": 20.61,
+      "output_column": "wind_speed_2m_m_s",
+      "usable_column": "wind_speed_2m_usable",
+      "source_metadata": {
+        "units": "m/s",
+        "longname": "Wind Speed at 2 Meters"
+      },
+      "catalog_metadata": {
+        "type": "METEOROLOGY",
+        "temporal": "HOURLY",
+        "source": "POWER",
+        "community": "RE",
+        "calculated": false,
+        "inputs": null,
+        "units": "m/s",
+        "name": "Wind Speed at 2 Meters",
+        "definition": "The average of wind speed at 2 meters above the surface of the earth."
+      }
+    },
+    "ALLSKY_SFC_LW_DWN": {
+      "fill_count": 0,
+      "unusable_count": 0,
+      "usable_min": 232.12,
+      "usable_max": 463.4,
+      "output_column": "longwave_down_horizontal_Wh_m2",
+      "usable_column": "longwave_down_usable",
+      "source_metadata": {
+        "units": "Wh/m^2",
+        "longname": "All Sky Surface Longwave Downward Irradiance"
+      },
+      "catalog_metadata": {
+        "type": "RADIATION",
+        "temporal": "HOURLY",
+        "source": "SOURCE",
+        "community": "RE",
+        "calculated": false,
+        "inputs": null,
+        "units": "Wh/m^2",
+        "name": "All Sky Surface Longwave Downward Irradiance",
+        "definition": "The downward thermal infrared irradiance under all sky conditions reaching a horizontal plane at the surface of the earth. Also known as Horizontal Infrared Radiation Intensity from the Sky."
+      }
+    },
+    "ALLSKY_SFC_LW_UP": {
+      "fill_count": 0,
+      "unusable_count": 0,
+      "usable_min": 354.5,
+      "usable_max": 493.23,
+      "output_column": "longwave_up_horizontal_Wh_m2",
+      "usable_column": "longwave_up_usable",
+      "source_metadata": {
+        "units": "Wh/m^2",
+        "longname": "All Sky Surface Longwave Upward Irradiance"
+      },
+      "catalog_metadata": {
+        "type": "RADIATION",
+        "temporal": "HOURLY",
+        "source": "SOURCE",
+        "community": "RE",
+        "calculated": false,
+        "inputs": null,
+        "units": "Wh/m^2",
+        "name": "All Sky Surface Longwave Upward Irradiance",
+        "definition": "The upward thermal infrared irradiance under all sky conditions."
+      }
+    },
+    "TS": {
+      "fill_count": 0,
+      "unusable_count": 0,
+      "usable_min": 7.7,
+      "usable_max": 35.65,
+      "output_column": "earth_skin_temperature_C",
+      "usable_column": "earth_skin_temperature_usable",
+      "source_metadata": {
+        "units": "C",
+        "longname": "Earth Skin Temperature"
+      },
+      "catalog_metadata": {
+        "type": "METEOROLOGY",
+        "temporal": "HOURLY",
+        "source": "SOURCE",
+        "community": "RE",
+        "calculated": false,
+        "inputs": null,
+        "units": "C",
+        "name": "Earth Skin Temperature",
+        "definition": "The average temperature at the earth's surface."
+      }
+    }
+  },
+  "reference_weather": {
+    "status": "EXACT_ORDERED_KST_TIMESTAMP_MATCH",
+    "file": "namwon_2015_2025_hourly.csv",
+    "sha256": "35663a17ed2dbdf2540be04bea1079cddfd12332a6d1bd989ada8f1009a483ec",
+    "rows": 96432
+  },
+  "catalog_source": {
+    "url": "https://power.larc.nasa.gov/api/system/manager/parameters?community=RE&temporal=hourly",
+    "file": "hourly_RE_parameter_catalog.json",
+    "sha256": "9796f25d594522968a1243020a0a41d4804bdb650ce737547661c4211325dc76",
+    "bytes": 31964,
+    "http_status": 200,
+    "retrieved_at_utc": "2026-11-15T11:56:33.637135+00:00",
+    "http_headers": {
+      "Content-Type": "application/json",
+      "Content-Length": "31964",
+      "Connection": "close",
+      "X-Amz-Cf-Pop": "ICN57-P1",
+      "Date": "Sun, 15 Nov 2026 11:56:33 GMT",
+      "X-Amzn-Trace-Id": "Root=1-6af99df1-7c3a0ca658d6a1754fc69fcc;Parent=635d153b0594e962;Sampled=0;Lineage=1:9f2bfe00:0",
+      "x-amzn-RequestId": "f0ea863f-e791-4762-83bc-7f174e8e863f",
+      "x-amzn-Remapped-content-length": "31964",
+      "content-language": "en-US",
+      "x-app-name": "manager",
+      "x-amz-apigw-id": "G4WdyHQkvHcESkQ=",
+      "vary": "Origin",
+      "x-app-version": "v2.9.1",
+      "x-service-time": "0.011",
+      "Via": "1.1 4e5536d2c3a049f27d18f50ce5000bf4.cloudfront.net (CloudFront), 1.1 d82d6a408b2f0fd658ed37c1479699d8.cloudfront.net (CloudFront)",
+      "X-Cache": "Miss from cloudfront",
+      "X-Amz-Cf-Id": "y2imbLBz8EdbnUSBpADc9C82RWa22uSNNpVjlz4g2e12sC_8GYzVKA=="
+    },
+    "retry_errors": []
+  },
+  "sources": [
+    {
+      "url": "https://power.larc.nasa.gov/api/temporal/hourly/point?parameters=WS2M%2CALLSKY_SFC_LW_DWN%2CALLSKY_SFC_LW_UP%2CTS&community=RE&longitude=126.70416666666667&latitude=33.276944444444446&start=20141231&end=20141231&format=JSON&time-standard=UTC",
+      "file": "power_leaf_energy_20141231_20141231_UTC_RE.json",
+      "sha256": "6b60f3a5a890936ed3c36cb78591f3ddf2bcd3b7e69e8ce4ca76e24642e52b20",
+      "bytes": 2637,
+      "http_status": 200,
+      "retrieved_at_utc": "2026-11-15T11:56:34.176591+00:00",
+      "http_headers": {
+        "Content-Type": "application/json",
+        "Content-Length": "2637",
+        "Connection": "close",
+        "X-Amz-Cf-Pop": "ICN57-P1",
+        "Date": "Sun, 15 Nov 2026 11:56:34 GMT",
+        "X-Amzn-Trace-Id": "Root=1-6af99df1-3787fe1d2f31a63a4613f6ed;Parent=6dc54f50cbc7cadb;Sampled=0;Lineage=1:4833d1ce:0",
+        "x-amzn-RequestId": "555e1d83-f1ce-4b04-8287-0f16d1147696",
+        "x-process-time": "0.03",
+        "content-disposition": "inline; filename=POWER_Point_Hourly_20141231_20141231_033d28N_126d70E_UTC.json",
+        "x-amzn-Remapped-content-length": "2637",
+        "x-data-sources": "merra2,syn1deg,power",
+        "content-language": "en-US",
+        "x-app-name": "hourly",
+        "x-archive-time": "0.298",
+        "x-amz-apigw-id": "G4Wd2HBVPHcEFrg=",
+        "vary": "Origin",
+        "x-app-version": "v2.10.4",
+        "x-service-time": "0.335",
+        "x-objects-time": "0.005",
+        "Via": "1.1 12fab91e688c3156116f2995b73e2c50.cloudfront.net (CloudFront), 1.1 3018fa6752019b60ff66025ea96f8114.cloudfront.net (CloudFront)",
+        "X-Cache": "Miss from cloudfront",
+        "X-Amz-Cf-Id": "lwh0x5Zu60umaJh5YvhFGXZDxrk5qsUi8UzJ3FHLwtFtswoK2_sujA=="
+      },
+      "retry_errors": [],
+      "header": {
+        "title": "NASA/POWER Source Native Resolution Hourly Data",
+        "api": {
+          "version": "v2.10.4",
+          "name": "POWER Hourly API"
+        },
+        "sources": [
+          "MERRA2",
+          "SYN1DEG",
+          "POWER"
+        ],
+        "fill_value": -999.0,
+        "time_standard": "UTC",
+        "start": "20141231",
+        "end": "20141231"
+      },
+      "parameters": {
+        "WS2M": {
+          "units": "m/s",
+          "longname": "Wind Speed at 2 Meters"
+        },
+        "ALLSKY_SFC_LW_DWN": {
+          "units": "Wh/m^2",
+          "longname": "All Sky Surface Longwave Downward Irradiance"
+        },
+        "ALLSKY_SFC_LW_UP": {
+          "units": "Wh/m^2",
+          "longname": "All Sky Surface Longwave Upward Irradiance"
+        },
+        "TS": {
+          "units": "C",
+          "longname": "Earth Skin Temperature"
+        }
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          126.704,
+          33.277,
+          47.21
+        ]
+      },
+      "messages": []
+    },
+    {
+      "url": "https://power.larc.nasa.gov/api/temporal/hourly/point?parameters=WS2M%2CALLSKY_SFC_LW_DWN%2CALLSKY_SFC_LW_UP%2CTS&community=RE&longitude=126.70416666666667&latitude=33.276944444444446&start=20150101&end=20151231&format=JSON&time-standard=UTC",
+      "file": "power_leaf_energy_20150101_20151231_UTC_RE.json",
+      "sha256": "e68fc124f50e597496ec7c55857781c79e61ea86425c70d797bf2999c02746fc",
+      "bytes": 668997,
+      "http_status": 200,
+      "retrieved_at_utc": "2026-11-15T11:56:35.529044+00:00",
+      "http_headers": {
+        "Content-Type": "application/json",
+        "Content-Length": "668997",
+        "Connection": "close",
+        "X-Amz-Cf-Pop": "ICN57-P1",
+        "Date": "Sun, 15 Nov 2026 11:56:34 GMT",
+        "X-Amzn-Trace-Id": "Root=1-6af99df2-3ee633e11bcb8c405485aee5;Parent=1619b4efa5575fae;Sampled=0;Lineage=1:4833d1ce:0",
+        "x-amzn-RequestId": "5fe13162-0c3b-4edd-9512-4bf540cec9a4",
+        "x-process-time": "0.03",
+        "content-disposition": "inline; filename=POWER_Point_Hourly_20150101_20151231_033d28N_126d70E_UTC.json",
+        "x-amzn-Remapped-content-length": "668997",
+        "x-data-sources": "merra2,syn1deg,power",
+        "content-language": "en-US",
+        "x-app-name": "hourly",
+        "x-archive-time": "0.188",
+        "x-amz-apigw-id": "G4Wd-EbOvHcELrQ=",
+        "vary": "Origin",
+        "x-app-version": "v2.10.4",
+        "x-service-time": "0.258",
+        "x-objects-time": "0.038",
+        "Via": "1.1 15c59bb4e96b9cb0116bdf4812de5066.cloudfront.net (CloudFront), 1.1 306c2065c7f33772171f76a8aee0b0c0.cloudfront.net (CloudFront)",
+        "X-Cache": "Miss from cloudfront",
+        "X-Amz-Cf-Id": "ZZge2Zq49CkukxuzWlkfCn2Ebt1SCeMtdj5LpQ4GMweejSe-37NQdw=="
+      },
+      "retry_errors": [],
+      "header": {
+        "title": "NASA/POWER Source Native Resolution Hourly Data",
+        "api": {
+          "version": "v2.10.4",
+          "name": "POWER Hourly API"
+        },
+        "sources": [
+          "MERRA2",
+          "SYN1DEG",
+          "POWER"
+        ],
+        "fill_value": -999.0,
+        "time_standard": "UTC",
+        "start": "20150101",
+        "end": "20151231"
+      },
+      "parameters": {
+        "WS2M": {
+          "units": "m/s",
+          "longname": "Wind Speed at 2 Meters"
+        },
+        "ALLSKY_SFC_LW_DWN": {
+          "units": "Wh/m^2",
+          "longname": "All Sky Surface Longwave Downward Irradiance"
+        },
+        "ALLSKY_SFC_LW_UP": {
+          "units": "Wh/m^2",
+          "longname": "All Sky Surface Longwave Upward Irradiance"
+        },
+        "TS": {
+          "units": "C",
+          "longname": "Earth Skin Temperature"
+        }
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          126.704,
+          33.277,
+          47.21
+        ]
+      },
+      "messages": []
+    },
+    {
+      "url": "https://power.larc.nasa.gov/api/temporal/hourly/point?parameters=WS2M%2CALLSKY_SFC_LW_DWN%2CALLSKY_SFC_LW_UP%2CTS&community=RE&longitude=126.70416666666667&latitude=33.276944444444446&start=20160101&end=20161231&format=JSON&time-standard=UTC",
+      "file": "power_leaf_energy_20160101_20161231_UTC_RE.json",
+      "sha256": "5f6759d021977a2a9711dcf2e99912ab653bc4f0867c3a2372056cbb84706616",
+      "bytes": 671001,
+      "http_status": 200,
+      "retrieved_at_utc": "2026-11-15T11:56:36.845293+00:00",
+      "http_headers": {
+        "Content-Type": "application/json",
+        "Content-Length": "671001",
+        "Connection": "close",
+        "X-Amz-Cf-Pop": "ICN57-P1",
+        "Date": "Sun, 15 Nov 2026 11:56:36 GMT",
+        "X-Amzn-Trace-Id": "Root=1-6af99df3-1c7af11c38ef4d5e0b962178;Parent=70c4dddff49a6028;Sampled=0;Lineage=1:4833d1ce:0",
+        "x-amzn-RequestId": "02f603b8-c0f6-4142-8ca9-3635df78ddcd",
+        "x-process-time": "0.03",
+        "content-disposition": "inline; filename=POWER_Point_Hourly_20160101_20161231_033d28N_126d70E_UTC.json",
+        "x-amzn-Remapped-content-length": "671001",
+        "x-data-sources": "merra2,syn1deg,power",
+        "content-language": "en-US",
+        "x-app-name": "hourly",
+        "x-archive-time": "0.166",
+        "x-amz-apigw-id": "G4WeMHpVPHcEm6A=",
+        "vary": "Origin",
+        "x-app-version": "v2.10.4",
+        "x-service-time": "0.237",
+        "x-objects-time": "0.04",
+        "Via": "1.1 15c59bb4e96b9cb0116bdf4812de5066.cloudfront.net (CloudFront), 1.1 737fbbc122df1d18e97adb6b86213cba.cloudfront.net (CloudFront)",
+        "X-Cache": "Miss from cloudfront",
+        "X-Amz-Cf-Id": "5DCPXYviIJs4L6tnmdwCG5fzmvKvJXFuLTgCkhbuzJINcb3WgRfowA=="
+      },
+      "retry_errors": [],
+      "header": {
+        "title": "NASA/POWER Source Native Resolution Hourly Data",
+        "api": {
+          "version": "v2.10.4",
+          "name": "POWER Hourly API"
+        },
+        "sources": [
+          "MERRA2",
+          "SYN1DEG",
+          "POWER"
+        ],
+        "fill_value": -999.0,
+        "time_standard": "UTC",
+        "start": "20160101",
+        "end": "20161231"
+      },
+      "parameters": {
+        "WS2M": {
+          "units": "m/s",
+          "longname": "Wind Speed at 2 Meters"
+        },
+        "ALLSKY_SFC_LW_DWN": {
+          "units": "Wh/m^2",
+          "longname": "All Sky Surface Longwave Downward Irradiance"
+        },
+        "ALLSKY_SFC_LW_UP": {
+          "units": "Wh/m^2",
+          "longname": "All Sky Surface Longwave Upward Irradiance"
+        },
+        "TS": {
+          "units": "C",
+          "longname": "Earth Skin Temperature"
+        }
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          126.704,
+          33.277,
+          47.21
+        ]
+      },
+      "messages": []
+    },
+    {
+      "url": "https://power.larc.nasa.gov/api/temporal/hourly/point?parameters=WS2M%2CALLSKY_SFC_LW_DWN%2CALLSKY_SFC_LW_UP%2CTS&community=RE&longitude=126.70416666666667&latitude=33.276944444444446&start=20170101&end=20171231&format=JSON&time-standard=UTC",
+      "file": "power_leaf_energy_20170101_20171231_UTC_RE.json",
+      "sha256": "39c72dc73ce595d0cba2440e98a9adcb491beede48e6a90e032b8cf026fd54cc",
+      "bytes": 669249,
+      "http_status": 200,
+      "retrieved_at_utc": "2026-11-15T11:56:38.196969+00:00",
+      "http_headers": {
+        "Content-Type": "application/json",
+        "Content-Length": "669249",
+        "Connection": "close",
+        "X-Amz-Cf-Pop": "ICN57-P1",
+        "Date": "Sun, 15 Nov 2026 11:56:37 GMT",
+        "X-Amzn-Trace-Id": "Root=1-6af99df5-766d502b4c8fef91353bcd9e;Parent=470dd4471d60c1cb;Sampled=0;Lineage=1:4833d1ce:0",
+        "x-amzn-RequestId": "ebcce8bb-43be-4138-8dd9-0d8588eb2102",
+        "x-process-time": "0.03",
+        "content-disposition": "inline; filename=POWER_Point_Hourly_20170101_20171231_033d28N_126d70E_UTC.json",
+        "x-amzn-Remapped-content-length": "669249",
+        "x-data-sources": "merra2,syn1deg,power",
+        "content-language": "en-US",
+        "x-app-name": "hourly",
+        "x-archive-time": "0.172",
+        "x-amz-apigw-id": "G4WeZG0yPHcEM_w=",
+        "vary": "Origin",
+        "x-app-version": "v2.10.4",
+        "x-service-time": "0.243",
+        "x-objects-time": "0.039",
+        "Via": "1.1 12fab91e688c3156116f2995b73e2c50.cloudfront.net (CloudFront), 1.1 c9d601fa70fd6862de531284734f9f36.cloudfront.net (CloudFront)",
+        "X-Cache": "Miss from cloudfront",
+        "X-Amz-Cf-Id": "rrczVkvkXR9AzuLSg0FYz0Bvv6G1iOS7C0BA_1j7uNjK-OXytP0brw=="
+      },
+      "retry_errors": [],
+      "header": {
+        "title": "NASA/POWER Source Native Resolution Hourly Data",
+        "api": {
+          "version": "v2.10.4",
+          "name": "POWER Hourly API"
+        },
+        "sources": [
+          "MERRA2",
+          "SYN1DEG",
+          "POWER"
+        ],
+        "fill_value": -999.0,
+        "time_standard": "UTC",
+        "start": "20170101",
+        "end": "20171231"
+      },
+      "parameters": {
+        "WS2M": {
+          "units": "m/s",
+          "longname": "Wind Speed at 2 Meters"
+        },
+        "ALLSKY_SFC_LW_DWN": {
+          "units": "Wh/m^2",
+          "longname": "All Sky Surface Longwave Downward Irradiance"
+        },
+        "ALLSKY_SFC_LW_UP": {
+          "units": "Wh/m^2",
+          "longname": "All Sky Surface Longwave Upward Irradiance"
+        },
+        "TS": {
+          "units": "C",
+          "longname": "Earth Skin Temperature"
+        }
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          126.704,
+          33.277,
+          47.21
+        ]
+      },
+      "messages": []
+    },
+    {
+      "url": "https://power.larc.nasa.gov/api/temporal/hourly/point?parameters=WS2M%2CALLSKY_SFC_LW_DWN%2CALLSKY_SFC_LW_UP%2CTS&community=RE&longitude=126.70416666666667&latitude=33.276944444444446&start=20180101&end=20181231&format=JSON&time-standard=UTC",
+      "file": "power_leaf_energy_20180101_20181231_UTC_RE.json",
+      "sha256": "467a93516d98e3d883cec923b6f81b6650334ad4d3afb3129faa888980924d61",
+      "bytes": 669105,
+      "http_status": 200,
+      "retrieved_at_utc": "2026-11-15T11:56:39.602921+00:00",
+      "http_headers": {
+        "Content-Type": "application/json",
+        "Content-Length": "669105",
+        "Connection": "close",
+        "X-Amz-Cf-Pop": "ICN57-P1",
+        "Date": "Sun, 15 Nov 2026 11:56:38 GMT",
+        "X-Amzn-Trace-Id": "Root=1-6af99df6-01020ac04ac1ec6378bba6ee;Parent=5e71000ca6d46cf4;Sampled=0;Lineage=1:4833d1ce:0",
+        "x-amzn-RequestId": "26f93fa2-d57c-4df6-9e1f-c63e2ff3804d",
+        "x-process-time": "0.03",
+        "content-disposition": "inline; filename=POWER_Point_Hourly_20180101_20181231_033d28N_126d70E_UTC.json",
+        "x-amzn-Remapped-content-length": "669105",
+        "x-data-sources": "merra2,syn1deg,power",
+        "content-language": "en-US",
+        "x-app-name": "hourly",
+        "x-archive-time": "0.174",
+        "x-amz-apigw-id": "G4WenEjWPHcEu5g=",
+        "vary": "Origin",
+        "x-app-version": "v2.10.4",
+        "x-service-time": "0.252",
+        "x-objects-time": "0.047",
+        "Via": "1.1 12fab91e688c3156116f2995b73e2c50.cloudfront.net (CloudFront), 1.1 8b053c8cc2324080523c2a42b16088de.cloudfront.net (CloudFront)",
+        "X-Cache": "Miss from cloudfront",
+        "X-Amz-Cf-Id": "HL2n87e72qDP01POieY7_IwGRdMKxsRLjGQz5VCPucQ6yrQB1fQ5QA=="
+      },
+      "retry_errors": [],
+      "header": {
+        "title": "NASA/POWER Source Native Resolution Hourly Data",
+        "api": {
+          "version": "v2.10.4",
+          "name": "POWER Hourly API"
+        },
+        "sources": [
+          "MERRA2",
+          "SYN1DEG",
+          "POWER"
+        ],
+        "fill_value": -999.0,
+        "time_standard": "UTC",
+        "start": "20180101",
+        "end": "20181231"
+      },
+      "parameters": {
+        "WS2M": {
+          "units": "m/s",
+          "longname": "Wind Speed at 2 Meters"
+        },
+        "ALLSKY_SFC_LW_DWN": {
+          "units": "Wh/m^2",
+          "longname": "All Sky Surface Longwave Downward Irradiance"
+        },
+        "ALLSKY_SFC_LW_UP": {
+          "units": "Wh/m^2",
+          "longname": "All Sky Surface Longwave Upward Irradiance"
+        },
+        "TS": {
+          "units": "C",
+          "longname": "Earth Skin Temperature"
+        }
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          126.704,
+          33.277,
+          47.21
+        ]
+      },
+      "messages": []
+    },
+    {
+      "url": "https://power.larc.nasa.gov/api/temporal/hourly/point?parameters=WS2M%2CALLSKY_SFC_LW_DWN%2CALLSKY_SFC_LW_UP%2CTS&community=RE&longitude=126.70416666666667&latitude=33.276944444444446&start=20190101&end=20191231&format=JSON&time-standard=UTC",
+      "file": "power_leaf_energy_20190101_20191231_UTC_RE.json",
+      "sha256": "d969da59f383ec494c252c6c5175b767055fa8b00b8d4f6026fab5a1216f3396",
+      "bytes": 669442,
+      "http_status": 200,
+      "retrieved_at_utc": "2026-11-15T11:56:40.989196+00:00",
+      "http_headers": {
+        "Content-Type": "application/json",
+        "Content-Length": "669442",
+        "Connection": "close",
+        "X-Amz-Cf-Pop": "ICN57-P1",
+        "Date": "Sun, 15 Nov 2026 11:56:40 GMT",
+        "X-Amzn-Trace-Id": "Root=1-6af99df8-28de04ad545519381477df90;Parent=0f7d796789110c15;Sampled=0;Lineage=1:4833d1ce:0",
+        "x-amzn-RequestId": "2da65ff6-6da2-43c9-9d9d-4ad154e772ec",
+        "x-process-time": "0.03",
+        "content-disposition": "inline; filename=POWER_Point_Hourly_20190101_20191231_033d28N_126d70E_UTC.json",
+        "x-amzn-Remapped-content-length": "669442",
+        "x-data-sources": "merra2,syn1deg,power",
+        "content-language": "en-US",
+        "x-app-name": "hourly",
+        "x-archive-time": "0.2",
+        "x-amz-apigw-id": "G4We1EATPHcEuDg=",
+        "vary": "Origin",
+        "x-app-version": "v2.10.4",
+        "x-service-time": "0.272",
+        "x-objects-time": "0.041",
+        "Via": "1.1 4e5536d2c3a049f27d18f50ce5000bf4.cloudfront.net (CloudFront), 1.1 6ab9eca30c889a219dffcd606909ef58.cloudfront.net (CloudFront)",
+        "X-Cache": "Miss from cloudfront",
+        "X-Amz-Cf-Id": "kCrTPdSpKHZZdIruDySFjd94rQEffWZknHT5goaSHPchaCJ6pSfCmQ=="
+      },
+      "retry_errors": [],
+      "header": {
+        "title": "NASA/POWER Source Native Resolution Hourly Data",
+        "api": {
+          "version": "v2.10.4",
+          "name": "POWER Hourly API"
+        },
+        "sources": [
+          "MERRA2",
+          "SYN1DEG",
+          "POWER"
+        ],
+        "fill_value": -999.0,
+        "time_standard": "UTC",
+        "start": "20190101",
+        "end": "20191231"
+      },
+      "parameters": {
+        "WS2M": {
+          "units": "m/s",
+          "longname": "Wind Speed at 2 Meters"
+        },
+        "ALLSKY_SFC_LW_DWN": {
+          "units": "Wh/m^2",
+          "longname": "All Sky Surface Longwave Downward Irradiance"
+        },
+        "ALLSKY_SFC_LW_UP": {
+          "units": "Wh/m^2",
+          "longname": "All Sky Surface Longwave Upward Irradiance"
+        },
+        "TS": {
+          "units": "C",
+          "longname": "Earth Skin Temperature"
+        }
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          126.704,
+          33.277,
+          47.21
+        ]
+      },
+      "messages": []
+    },
+    {
+      "url": "https://power.larc.nasa.gov/api/temporal/hourly/point?parameters=WS2M%2CALLSKY_SFC_LW_DWN%2CALLSKY_SFC_LW_UP%2CTS&community=RE&longitude=126.70416666666667&latitude=33.276944444444446&start=20200101&end=20201231&format=JSON&time-standard=UTC",
+      "file": "power_leaf_energy_20200101_20201231_UTC_RE.json",
+      "sha256": "acced8f8dfab9a33c2348c02f1670f3d582555b0f453780cef63ee9946312104",
+      "bytes": 671285,
+      "http_status": 200,
+      "retrieved_at_utc": "2026-11-15T11:56:41.772599+00:00",
+      "http_headers": {
+        "Content-Type": "application/json",
+        "Content-Length": "671285",
+        "Connection": "close",
+        "X-Amz-Cf-Pop": "ICN57-P1",
+        "Date": "Sun, 15 Nov 2026 11:56:41 GMT",
+        "X-Amzn-Trace-Id": "Root=1-6af99df9-115363790034c079498e4edf;Parent=4e5992877346d0e5;Sampled=0;Lineage=1:4833d1ce:0",
+        "x-amzn-RequestId": "71433ed1-db05-4ac1-afa4-de743997c6bf",
+        "x-process-time": "0.03",
+        "content-disposition": "inline; filename=POWER_Point_Hourly_20200101_20201231_033d28N_126d70E_UTC.json",
+        "x-amzn-Remapped-content-length": "671285",
+        "x-data-sources": "merra2,syn1deg,power",
+        "content-language": "en-US",
+        "x-app-name": "hourly",
+        "x-archive-time": "0.322",
+        "x-amz-apigw-id": "G4WfAGL8vHcErew=",
+        "vary": "Origin",
+        "x-app-version": "v2.10.4",
+        "x-service-time": "0.392",
+        "x-objects-time": "0.039",
+        "Via": "1.1 12fab91e688c3156116f2995b73e2c50.cloudfront.net (CloudFront), 1.1 c4ce4e2588f160bffd19d4af40818b0c.cloudfront.net (CloudFront)",
+        "X-Cache": "Miss from cloudfront",
+        "X-Amz-Cf-Id": "aCK6UFh9nR49rUxRBiXj2ndWKg1NbqgPVdAiFs4fqkvIaU2OXLQsmg=="
+      },
+      "retry_errors": [],
+      "header": {
+        "title": "NASA/POWER Source Native Resolution Hourly Data",
+        "api": {
+          "version": "v2.10.4",
+          "name": "POWER Hourly API"
+        },
+        "sources": [
+          "MERRA2",
+          "SYN1DEG",
+          "POWER"
+        ],
+        "fill_value": -999.0,
+        "time_standard": "UTC",
+        "start": "20200101",
+        "end": "20201231"
+      },
+      "parameters": {
+        "WS2M": {
+          "units": "m/s",
+          "longname": "Wind Speed at 2 Meters"
+        },
+        "ALLSKY_SFC_LW_DWN": {
+          "units": "Wh/m^2",
+          "longname": "All Sky Surface Longwave Downward Irradiance"
+        },
+        "ALLSKY_SFC_LW_UP": {
+          "units": "Wh/m^2",
+          "longname": "All Sky Surface Longwave Upward Irradiance"
+        },
+        "TS": {
+          "units": "C",
+          "longname": "Earth Skin Temperature"
+        }
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          126.704,
+          33.277,
+          47.21
+        ]
+      },
+      "messages": []
+    },
+    {
+      "url": "https://power.larc.nasa.gov/api/temporal/hourly/point?parameters=WS2M%2CALLSKY_SFC_LW_DWN%2CALLSKY_SFC_LW_UP%2CTS&community=RE&longitude=126.70416666666667&latitude=33.276944444444446&start=20210101&end=20211231&format=JSON&time-standard=UTC",
+      "file": "power_leaf_energy_20210101_20211231_UTC_RE.json",
+      "sha256": "2c901cd9bb2404d08f0ebaf5597bdfa827d73b83eb0a0ac19e5084e7610e9696",
+      "bytes": 669608,
+      "http_status": 200,
+      "retrieved_at_utc": "2026-11-15T11:56:43.171540+00:00",
+      "http_headers": {
+        "Content-Type": "application/json",
+        "Content-Length": "669608",
+        "Connection": "close",
+        "X-Amz-Cf-Pop": "ICN57-P1",
+        "Date": "Sun, 15 Nov 2026 11:56:42 GMT",
+        "X-Amzn-Trace-Id": "Root=1-6af99dfa-7c30393a5dff041066c46863;Parent=1eb261fccd233224;Sampled=0;Lineage=1:4833d1ce:0",
+        "x-amzn-RequestId": "9d492b73-cd11-47c4-9444-08252c2d8a52",
+        "x-process-time": "0.03",
+        "content-disposition": "inline; filename=POWER_Point_Hourly_20210101_20211231_033d28N_126d70E_UTC.json",
+        "x-amzn-Remapped-content-length": "669608",
+        "x-data-sources": "merra2,syn1deg,power",
+        "content-language": "en-US",
+        "x-app-name": "hourly",
+        "x-archive-time": "0.199",
+        "x-amz-apigw-id": "G4WfKHqwvHcEsTQ=",
+        "vary": "Origin",
+        "x-app-version": "v2.10.4",
+        "x-service-time": "0.269",
+        "x-objects-time": "0.038",
+        "Via": "1.1 c9d601fa70fd6862de531284734f9f36.cloudfront.net (CloudFront), 1.1 3a7f7d8a04f65390ae6ee5d3cee838a8.cloudfront.net (CloudFront)",
+        "X-Cache": "Miss from cloudfront",
+        "X-Amz-Cf-Id": "x_bLmTMQgXQlqsMoDV2_N8o-y2UIeAXfvMqyWlyHvQ1_FnZ9wVuabg=="
+      },
+      "retry_errors": [],
+      "header": {
+        "title": "NASA/POWER Source Native Resolution Hourly Data",
+        "api": {
+          "version": "v2.10.4",
+          "name": "POWER Hourly API"
+        },
+        "sources": [
+          "MERRA2",
+          "SYN1DEG",
+          "POWER"
+        ],
+        "fill_value": -999.0,
+        "time_standard": "UTC",
+        "start": "20210101",
+        "end": "20211231"
+      },
+      "parameters": {
+        "WS2M": {
+          "units": "m/s",
+          "longname": "Wind Speed at 2 Meters"
+        },
+        "ALLSKY_SFC_LW_DWN": {
+          "units": "Wh/m^2",
+          "longname": "All Sky Surface Longwave Downward Irradiance"
+        },
+        "ALLSKY_SFC_LW_UP": {
+          "units": "Wh/m^2",
+          "longname": "All Sky Surface Longwave Upward Irradiance"
+        },
+        "TS": {
+          "units": "C",
+          "longname": "Earth Skin Temperature"
+        }
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          126.704,
+          33.277,
+          47.21
+        ]
+      },
+      "messages": []
+    },
+    {
+      "url": "https://power.larc.nasa.gov/api/temporal/hourly/point?parameters=WS2M%2CALLSKY_SFC_LW_DWN%2CALLSKY_SFC_LW_UP%2CTS&community=RE&longitude=126.70416666666667&latitude=33.276944444444446&start=20220101&end=20221231&format=JSON&time-standard=UTC",
+      "file": "power_leaf_energy_20220101_20221231_UTC_RE.json",
+      "sha256": "a810fa10d7a4abb323bd27eb7b41ae67c1aabdb2844c9f73c26ff2e90c750d09",
+      "bytes": 669243,
+      "http_status": 200,
+      "retrieved_at_utc": "2026-11-15T11:56:43.927315+00:00",
+      "http_headers": {
+        "Content-Type": "application/json",
+        "Content-Length": "669243",
+        "Connection": "close",
+        "X-Amz-Cf-Pop": "ICN57-P1",
+        "Date": "Sun, 15 Nov 2026 11:56:43 GMT",
+        "X-Amzn-Trace-Id": "Root=1-6af99dfb-5889783071116b1d72de0e24;Parent=3cf75c06d99476c3;Sampled=0;Lineage=1:4833d1ce:0",
+        "x-amzn-RequestId": "1c1a4aa8-c921-44f9-afa1-5f6e08ba4f43",
+        "x-process-time": "0.03",
+        "content-disposition": "inline; filename=POWER_Point_Hourly_20220101_20221231_033d28N_126d70E_UTC.json",
+        "x-amzn-Remapped-content-length": "669243",
+        "x-data-sources": "merra2,syn1deg,power",
+        "content-language": "en-US",
+        "x-app-name": "hourly",
+        "x-archive-time": "0.345",
+        "x-amz-apigw-id": "G4WfWF37vHcEsgg=",
+        "vary": "Origin",
+        "x-app-version": "v2.10.4",
+        "x-service-time": "0.427",
+        "x-objects-time": "0.051",
+        "Via": "1.1 4e5536d2c3a049f27d18f50ce5000bf4.cloudfront.net (CloudFront), 1.1 a9b4d3b48eedb5e4a6371b17d76513da.cloudfront.net (CloudFront)",
+        "X-Cache": "Miss from cloudfront",
+        "X-Amz-Cf-Id": "ZgTPnvL2WJ-tbY2LNhS-M8ncoyjDokqbucknwvHnuGMFU1lGwG2IJg=="
+      },
+      "retry_errors": [],
+      "header": {
+        "title": "NASA/POWER Source Native Resolution Hourly Data",
+        "api": {
+          "version": "v2.10.4",
+          "name": "POWER Hourly API"
+        },
+        "sources": [
+          "MERRA2",
+          "SYN1DEG",
+          "POWER"
+        ],
+        "fill_value": -999.0,
+        "time_standard": "UTC",
+        "start": "20220101",
+        "end": "20221231"
+      },
+      "parameters": {
+        "WS2M": {
+          "units": "m/s",
+          "longname": "Wind Speed at 2 Meters"
+        },
+        "ALLSKY_SFC_LW_DWN": {
+          "units": "Wh/m^2",
+          "longname": "All Sky Surface Longwave Downward Irradiance"
+        },
+        "ALLSKY_SFC_LW_UP": {
+          "units": "Wh/m^2",
+          "longname": "All Sky Surface Longwave Upward Irradiance"
+        },
+        "TS": {
+          "units": "C",
+          "longname": "Earth Skin Temperature"
+        }
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          126.704,
+          33.277,
+          47.21
+        ]
+      },
+      "messages": []
+    },
+    {
+      "url": "https://power.larc.nasa.gov/api/temporal/hourly/point?parameters=WS2M%2CALLSKY_SFC_LW_DWN%2CALLSKY_SFC_LW_UP%2CTS&community=RE&longitude=126.70416666666667&latitude=33.276944444444446&start=20230101&end=20231231&format=JSON&time-standard=UTC",
+      "file": "power_leaf_energy_20230101_20231231_UTC_RE.json",
+      "sha256": "c36c189745d9bf2054903fb5eeb69e429b3031c1b7ed1a167d7da0cb6b343081",
+      "bytes": 669340,
+      "http_status": 200,
+      "retrieved_at_utc": "2026-11-15T11:56:44.528996+00:00",
+      "http_headers": {
+        "Content-Type": "application/json",
+        "Content-Length": "669340",
+        "Connection": "close",
+        "X-Amz-Cf-Pop": "ICN57-P1",
+        "Date": "Sun, 15 Nov 2026 11:56:44 GMT",
+        "X-Amzn-Trace-Id": "Root=1-6af99dfc-15ed05fa591b20dd1108d222;Parent=24af8461594e4338;Sampled=0;Lineage=1:4833d1ce:0",
+        "x-amzn-RequestId": "240318fc-7081-4d28-ad11-184d0750ec47",
+        "x-process-time": "0.03",
+        "content-disposition": "inline; filename=POWER_Point_Hourly_20230101_20231231_033d28N_126d70E_UTC.json",
+        "x-amzn-Remapped-content-length": "669340",
+        "x-data-sources": "merra2,syn1deg,power",
+        "content-language": "en-US",
+        "x-app-name": "hourly",
+        "x-archive-time": "0.194",
+        "x-amz-apigw-id": "G4WfdHyuPHcEs5A=",
+        "vary": "Origin",
+        "x-app-version": "v2.10.4",
+        "x-service-time": "0.273",
+        "x-objects-time": "0.047",
+        "Via": "1.1 12fab91e688c3156116f2995b73e2c50.cloudfront.net (CloudFront), 1.1 8dffd2fed4affef0d607878c0c2ab3e0.cloudfront.net (CloudFront)",
+        "X-Cache": "Miss from cloudfront",
+        "X-Amz-Cf-Id": "lxmfW5RkrcLr4pHmrK6XuW54PeY-Ft-jsj-V7THmcUAqRr7cyZcRFw=="
+      },
+      "retry_errors": [],
+      "header": {
+        "title": "NASA/POWER Source Native Resolution Hourly Data",
+        "api": {
+          "version": "v2.10.4",
+          "name": "POWER Hourly API"
+        },
+        "sources": [
+          "MERRA2",
+          "SYN1DEG",
+          "POWER"
+        ],
+        "fill_value": -999.0,
+        "time_standard": "UTC",
+        "start": "20230101",
+        "end": "20231231"
+      },
+      "parameters": {
+        "WS2M": {
+          "units": "m/s",
+          "longname": "Wind Speed at 2 Meters"
+        },
+        "ALLSKY_SFC_LW_DWN": {
+          "units": "Wh/m^2",
+          "longname": "All Sky Surface Longwave Downward Irradiance"
+        },
+        "ALLSKY_SFC_LW_UP": {
+          "units": "Wh/m^2",
+          "longname": "All Sky Surface Longwave Upward Irradiance"
+        },
+        "TS": {
+          "units": "C",
+          "longname": "Earth Skin Temperature"
+        }
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          126.704,
+          33.277,
+          47.21
+        ]
+      },
+      "messages": []
+    },
+    {
+      "url": "https://power.larc.nasa.gov/api/temporal/hourly/point?parameters=WS2M%2CALLSKY_SFC_LW_DWN%2CALLSKY_SFC_LW_UP%2CTS&community=RE&longitude=126.70416666666667&latitude=33.276944444444446&start=20240101&end=20241231&format=JSON&time-standard=UTC",
+      "file": "power_leaf_energy_20240101_20241231_UTC_RE.json",
+      "sha256": "d14741cdfa56284b643df98af2987bdfd8c84c438bb41e1a5f977947009c8dae",
+      "bytes": 671198,
+      "http_status": 200,
+      "retrieved_at_utc": "2026-11-15T11:56:45.909903+00:00",
+      "http_headers": {
+        "Content-Type": "application/json",
+        "Content-Length": "671198",
+        "Connection": "close",
+        "X-Amz-Cf-Pop": "ICN57-P1",
+        "Date": "Sun, 15 Nov 2026 11:56:45 GMT",
+        "X-Amzn-Trace-Id": "Root=1-6af99dfc-6bdd933d36baadc5772c579a;Parent=070fdbd0c80b10d0;Sampled=0;Lineage=1:4833d1ce:0",
+        "x-amzn-RequestId": "37e0e6e5-f2bc-4a68-8d00-9c930d5d68af",
+        "x-process-time": "0.03",
+        "content-disposition": "inline; filename=POWER_Point_Hourly_20240101_20241231_033d28N_126d70E_UTC.json",
+        "x-amzn-Remapped-content-length": "671198",
+        "x-data-sources": "merra2,syn1deg,power",
+        "content-language": "en-US",
+        "x-app-name": "hourly",
+        "x-archive-time": "0.159",
+        "x-amz-apigw-id": "G4WfmEItPHcEbDQ=",
+        "vary": "Origin",
+        "x-app-version": "v2.10.4",
+        "x-service-time": "0.244",
+        "x-objects-time": "0.054",
+        "Via": "1.1 4e5536d2c3a049f27d18f50ce5000bf4.cloudfront.net (CloudFront), 1.1 d7b911451ac5880a1bff3e540ab26408.cloudfront.net (CloudFront)",
+        "X-Cache": "Miss from cloudfront",
+        "X-Amz-Cf-Id": "Q5df4HB0R5Qg7OV698GnVEn-BhgBoVgiBvgo1SRIUGpftZMb7oRRng=="
+      },
+      "retry_errors": [],
+      "header": {
+        "title": "NASA/POWER Source Native Resolution Hourly Data",
+        "api": {
+          "version": "v2.10.4",
+          "name": "POWER Hourly API"
+        },
+        "sources": [
+          "MERRA2",
+          "SYN1DEG",
+          "POWER"
+        ],
+        "fill_value": -999.0,
+        "time_standard": "UTC",
+        "start": "20240101",
+        "end": "20241231"
+      },
+      "parameters": {
+        "WS2M": {
+          "units": "m/s",
+          "longname": "Wind Speed at 2 Meters"
+        },
+        "ALLSKY_SFC_LW_DWN": {
+          "units": "Wh/m^2",
+          "longname": "All Sky Surface Longwave Downward Irradiance"
+        },
+        "ALLSKY_SFC_LW_UP": {
+          "units": "Wh/m^2",
+          "longname": "All Sky Surface Longwave Upward Irradiance"
+        },
+        "TS": {
+          "units": "C",
+          "longname": "Earth Skin Temperature"
+        }
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          126.704,
+          33.277,
+          47.21
+        ]
+      },
+      "messages": []
+    },
+    {
+      "url": "https://power.larc.nasa.gov/api/temporal/hourly/point?parameters=WS2M%2CALLSKY_SFC_LW_DWN%2CALLSKY_SFC_LW_UP%2CTS&community=RE&longitude=126.70416666666667&latitude=33.276944444444446&start=20250101&end=20251231&format=JSON&time-standard=UTC",
+      "file": "power_leaf_energy_20250101_20251231_UTC_RE.json",
+      "sha256": "d0cf871bd99a618b20097366e69865e4437aa27683012bd80cc030eef79f2516",
+      "bytes": 669175,
+      "http_status": 200,
+      "retrieved_at_utc": "2026-11-15T11:56:47.326215+00:00",
+      "http_headers": {
+        "Content-Type": "application/json",
+        "Content-Length": "669175",
+        "Connection": "close",
+        "X-Amz-Cf-Pop": "ICN57-P1",
+        "Date": "Sun, 15 Nov 2026 11:56:46 GMT",
+        "X-Amzn-Trace-Id": "Root=1-6af99dfe-057c467c1f971eac2eba00b0;Parent=7d78cf1b7e2e9e21;Sampled=0;Lineage=1:4833d1ce:0",
+        "x-amzn-RequestId": "22d8ce46-b353-46d3-8231-d2c4ab943815",
+        "x-process-time": "0.03",
+        "content-disposition": "inline; filename=POWER_Point_Hourly_20250101_20251231_033d28N_126d70E_UTC.json",
+        "x-amzn-Remapped-content-length": "669175",
+        "x-data-sources": "merra2,syn1deg,power",
+        "content-language": "en-US",
+        "x-app-name": "hourly",
+        "x-archive-time": "0.183",
+        "x-amz-apigw-id": "G4Wf0G9ePHcEfIA=",
+        "vary": "Origin",
+        "x-app-version": "v2.10.4",
+        "x-service-time": "0.259",
+        "x-objects-time": "0.044",
+        "Via": "1.1 c9d601fa70fd6862de531284734f9f36.cloudfront.net (CloudFront), 1.1 8d8d1656a448d4e056ed5acf111d8b48.cloudfront.net (CloudFront)",
+        "X-Cache": "Miss from cloudfront",
+        "X-Amz-Cf-Id": "jP9kZy8BXRk8ndcx0xaOy4NSxorcqaerMfnk45JutVDozKAqDQeI8A=="
+      },
+      "retry_errors": [],
+      "header": {
+        "title": "NASA/POWER Source Native Resolution Hourly Data",
+        "api": {
+          "version": "v2.10.4",
+          "name": "POWER Hourly API"
+        },
+        "sources": [
+          "MERRA2",
+          "SYN1DEG",
+          "POWER"
+        ],
+        "fill_value": -999.0,
+        "time_standard": "UTC",
+        "start": "20250101",
+        "end": "20251231"
+      },
+      "parameters": {
+        "WS2M": {
+          "units": "m/s",
+          "longname": "Wind Speed at 2 Meters"
+        },
+        "ALLSKY_SFC_LW_DWN": {
+          "units": "Wh/m^2",
+          "longname": "All Sky Surface Longwave Downward Irradiance"
+        },
+        "ALLSKY_SFC_LW_UP": {
+          "units": "Wh/m^2",
+          "longname": "All Sky Surface Longwave Upward Irradiance"
+        },
+        "TS": {
+          "units": "C",
+          "longname": "Earth Skin Temperature"
+        }
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          126.704,
+          33.277,
+          47.21
+        ]
+      },
+      "messages": []
+    }
+  ],
+  "attribution": {
+    "provider": "NASA Langley Research Center POWER Project",
+    "access_date_utc": "2026-11-15",
+    "referencing_guide": "https://power.larc.nasa.gov/docs/referencing/",
+    "official_registry": "https://registry.opendata.aws/nasa-power/",
+    "license_as_listed_in_registry": "https://creativecommons.org/licenses/by/4.0/",
+    "local_changes": "UTC to KST timestamps; exact period filtering; explicit column names and numerical usability flags; native values preserved"
+  },
+  "csv_sha256": "3269caa4da50754b9ef7d4089a4af864fd54a1fcd364298c3aa8f5a92934035f",
+  "normalizer_sha256": "d3f6c67085f3a1dde02bbfd876699ac8b28654c4b586dd4cffad11577bf86b20",
+  "python_version": "3.9.6 (default, Oct 19 2026, 19:18:13) \n[Clang 21.0.0 (clang-2100.4.1.1)]"
+}

@@ -1,0 +1,33 @@
+{
+  "planting": "2015-01-01",
+  "site": "Namwon, Jeju",
+  "accepted_hours": 16680,
+  "transport_settings_in_source": {
+    "vmax": 0.005224,
+    "transport_clock": 0.1886
+  },
+  "role": "Historical organ-development and daylight-camera reference. The March-planted 0.1.0 tree supplies the four manuscript canopy plates.",
+  "source_sha256": {
+    "run_receipt.toml": "21437cf4eba0c644d788f7b18240a7c48874e0b053b85a873de10ec5bd070ec4",
+    "pipeline_options.toml": "85546b045c2b630dfcbf874173184b2c7a8df5eb3932a517fb22923b768b005d",
+    "daily.csv": "df8e5d1821df8a5882cf774ae95b61f027725f8aa3e3ed8c1ba5b7fc2af540c2",
+    "forcing.csv": "af2c443e1282757eacbb4e491a51992ec21513038f86cfe01d61523b030d0724",
+    "scene_frames.jsonl": "a42884fdf713891c65cb148e4d90371d8d869c95172400ab6d6b67d119be2f50",
+    "bud_development_daily.csv": "d6641eaeb60fe6d420095be47d97c127e08e078ca25ba392d7f81847a1d28718",
+    "fruit_daily.csv": "12b5cb01420d27c61d0caa64e5c2f299645d40b1a25dff04cd9c084b0abc4b0f",
+    "reproduction_final.json": "7655293e27775cdbdf581caf468c8f24cdd4b1848a6400b87f85440f8c951f05",
+    "reproduction_events.json": "000de26e3dba38129e186700b5c04e7fa9d42ab7958758f30ff4e956aee659d2",
+    "rejected_reproduction.csv": "0cbd22ff0912690b19eb0a2c789a41458e9c72692fcfd7acf73387eccd823e54",
+    "organ_daily.csv": "f763c77a922352d2faabbe07f15b21842b168855e4e8f408609e0691e85f6604",
+    "leaf_temperature_hourly.csv": "4e187721c4f923bf3300e025ef26d103ecbcc25fe3462191792bdb69c9586dd7",
+    "thermal_radiation_hourly.csv": "5e9198dda70f4e4a2f8e2bbc0a0baa979647dce1ea401b75343ea38451a630f6",
+    "allocation_daily.csv": "b3ef06e5de0f2c40b269da28d57ed2e2594fb9bbbbf32baee831c18f0fe56328"
+  },
+  "stage_ids": {
+    "leaf": 10201,
+    "flower": 2000001,
+    "fruit": 1000001
+  },
+  "photograph_date": "2016-11-24",
+  "organ_colours": "Aoshima CCI to illustrative sRGB, nearest endpoint outside 130 to 222 DAFB."
+}

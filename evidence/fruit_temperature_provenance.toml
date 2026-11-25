@@ -1,0 +1,36 @@
+decision_id = "P080"
+date_local = "2026-11-15"
+user_instruction = "Use the method applied in tomato. Where evidence for recalibration is unavailable, retain the tomato parameters and document their transfer."
+
+[equation]
+source = "De Visser, Molenaar & Struik (2026), Journal of Experimental Botany 77(19), 6713–6728, Supplementary Protocol S2"
+doi = "10.1093/jxb/erag331"
+supplement_url = "https://pmc.ncbi.nlm.nih.gov/articles/instance/13672990/bin/erag331_supplementary_data.pdf"
+archive_url = "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13672990/supplementaryFiles"
+supplement_sha256 = "622ddec15fb5bc76aadfd9b63e72980de4df28e52031cd136b727cce74a8e867"
+source_location = "Protocol S2, p.31 uses Td2svp in fruit transpiration. pp.36–39 document its ASHRAE/Hyland–Wexler implementation and numerical checks."
+transferred = "Standard thermodynamic coefficients for saturation vapour pressure over ice at T <= 0 deg C and liquid water at T > 0 deg C, as used in the published tomato code."
+units = "The function header, test values, and active caller use Pa. The warm-branch comment says kPa. The Citrus implementation uses Pa and converts to bar with division by 100000."
+physical_range_C = [-50.0, 50.0]
+physical_range_basis = "Selected range based on the accuracy discussion in the published code."
+whole_plant_temperature_range_C = [-5.0, 49.85]
+whole_plant_temperature_basis = "Existing Phase1 numerical envelope with the temperature extrapolation setting enabled."
+phase_convention_limit = "The saturation equation selects the reference phase of water. It does not calculate fruit tissue freezing or injury."
+temperature_input = "Hourly air temperature is used as fruit temperature in the current one-compartment model."
+
+[parameters]
+new_fit_parameters = []
+transferred_biological_parameters = []
+active_parameter_file = "modules/FunctionalPlant/config/gradient_scenario.toml"
+registry = "model/CitrusFSPM/config/parameters.toml"
+ledger = "model/CitrusFSPM/evidence/parameter_ledger.json"
+reason = "The saturation-pressure relation has no crop-specific parameter to fit. The existing scenario already supplies all fruit biological parameters. The tomato model's pressure-based fruit conductance and the Phase1 velocity-based fruit conductance use different units."
+low_temperature_use = "Existing provisional fruit biology, including its maintenance respiration temperature response, is evaluated at the supplied temperature. It is not calibrated for attached Citrus fruit below the former 283 K bound."
+source_biology_context = "The tomato paper compares growth responses at 21 and 25 deg C."
+
+[logging]
+interactive_default = "ashrae_hyland_wexler"
+historical_Phase1_default = "fishman_1998"
+legacy_option = "--fruit-saturation-pressure fishman_1998"
+run_options = "pipeline_options.toml records the pressure relation, weather policy and biological calibration status."
+hourly_flag = "hourly_balance.csv marks attached fruit below 283 K. run_receipt.toml records the number of accepted hours and the provenance file SHA-256."

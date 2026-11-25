@@ -1,0 +1,26 @@
+{
+  "site": "Namwon",
+  "diffuse_above_total_intervals": 4838,
+  "largest_excess_W_m2": 4.120000000000001,
+  "radiation_reconciliation": "Preserve observed global shortwave and set all of it to diffuse when the reported diffuse component exceeds the global value.",
+  "raw": {
+    "https://power.larc.nasa.gov/api/temporal/hourly/point?latitude=33.276944444444446&longitude=126.70416666666667&start=20141231&end=20141231&parameters=ALLSKY_SFC_SW_UP&community=RE&format=JSON&time-standard=UTC": "b299302e505287853b09369a47051f62cd23c31ac8b1c4f5bca54b2caa489306",
+    "https://power.larc.nasa.gov/api/temporal/hourly/point?latitude=33.276944444444446&longitude=126.70416666666667&start=20150101&end=20151231&parameters=ALLSKY_SFC_SW_UP&community=RE&format=JSON&time-standard=UTC": "d87f6c1d82e635007b6d2fa4bb40578ed5f94e6aa42d710ccaadeea0ce798f31",
+    "https://power.larc.nasa.gov/api/temporal/hourly/point?latitude=33.276944444444446&longitude=126.70416666666667&start=20160101&end=20161231&parameters=ALLSKY_SFC_SW_UP&community=RE&format=JSON&time-standard=UTC": "a7785ae05870f7ea6454cf817eccd6d59a11996273145affe7ed26f281673be1",
+    "https://power.larc.nasa.gov/api/temporal/hourly/point?latitude=33.276944444444446&longitude=126.70416666666667&start=20170101&end=20171231&parameters=ALLSKY_SFC_SW_UP&community=RE&format=JSON&time-standard=UTC": "b111d9fc22563da9f2c3a80b18fec09c84fa19c14ee6d29976a3ff7bc5206c08",
+    "https://power.larc.nasa.gov/api/temporal/hourly/point?latitude=33.276944444444446&longitude=126.70416666666667&start=20180101&end=20181231&parameters=ALLSKY_SFC_SW_UP&community=RE&format=JSON&time-standard=UTC": "868854b1a58217417fe0332b8d8e9c13e2276cedb721b2d16bed017e1c829797",
+    "https://power.larc.nasa.gov/api/temporal/hourly/point?latitude=33.276944444444446&longitude=126.70416666666667&start=20190101&end=20191231&parameters=ALLSKY_SFC_SW_UP&community=RE&format=JSON&time-standard=UTC": "81fe3d6433b341bc18c3605217b3d17c1231af81f237b417ed51629bb4c8d854",
+    "https://power.larc.nasa.gov/api/temporal/hourly/point?latitude=33.276944444444446&longitude=126.70416666666667&start=20200101&end=20201231&parameters=ALLSKY_SFC_SW_UP&community=RE&format=JSON&time-standard=UTC": "4abbc638da8497bae8d0dbf6787af9c2b667567347575d240fdbc55372e1b628",
+    "https://power.larc.nasa.gov/api/temporal/hourly/point?latitude=33.276944444444446&longitude=126.70416666666667&start=20210101&end=20211231&parameters=ALLSKY_SFC_SW_UP&community=RE&format=JSON&time-standard=UTC": "e0171a4ddd8c7b564427b45e751c3b43cfe8a6fa6b49bdd3776297c70a9b47fa",
+    "https://power.larc.nasa.gov/api/temporal/hourly/point?latitude=33.276944444444446&longitude=126.70416666666667&start=20220101&end=20221231&parameters=ALLSKY_SFC_SW_UP&community=RE&format=JSON&time-standard=UTC": "173fc01af5c6a1c615ac79a5ff3cee578b6241cdb1f4e057fdd2afe365fe30bd",
+    "https://power.larc.nasa.gov/api/temporal/hourly/point?latitude=33.276944444444446&longitude=126.70416666666667&start=20230101&end=20231231&parameters=ALLSKY_SFC_SW_UP&community=RE&format=JSON&time-standard=UTC": "dcefc323e6183fe719d4fcf0d672f8a1995cfd494449ebd45b1669d1e5429d6b",
+    "https://power.larc.nasa.gov/api/temporal/hourly/point?latitude=33.276944444444446&longitude=126.70416666666667&start=20240101&end=20241231&parameters=ALLSKY_SFC_SW_UP&community=RE&format=JSON&time-standard=UTC": "15775563181d87f7d3569318630d91b76ad8e0ba09d38cd0d7005990b7360401",
+    "https://power.larc.nasa.gov/api/temporal/hourly/point?latitude=33.276944444444446&longitude=126.70416666666667&start=20250101&end=20251231&parameters=ALLSKY_SFC_SW_UP&community=RE&format=JSON&time-standard=UTC": "d802906bce6642db438c6a72789d5f861112cfbd36f996c083c72f7b9c1224a6"
+  },
+  "source_sha256": {
+    "namwon_2015_2025_hourly.csv": "35663a17ed2dbdf2540be04bea1079cddfd12332a6d1bd989ada8f1009a483ec",
+    "namwon_2015_2025_leaf_energy_hourly.csv": "3269caa4da50754b9ef7d4089a4af864fd54a1fcd364298c3aa8f5a92934035f"
+  },
+  "covered_hours": 96432,
+  "file_sha256": "4bf935c46ea171a7afa988081648138862a1e0f51accf63851ffbcfe4aaedc73"
+}

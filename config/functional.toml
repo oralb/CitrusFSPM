@@ -1,0 +1,374 @@
+# Effective organ-phloem concentration-gradient scenario (P044-P047).
+# Not a fitted Miyagawa-wase model, whole-canopy reconstruction, or biological validation.
+# Existing leaf physiology is loaded from the current authority configuration.
+# Carbon uses g C. Vegetative effective_water_g is a fixed concentration scale, not tissue water storage.
+# Organ records are individual accounts: 12 individual leaves, one stem, one root, and two identical fruits.
+# Base values: research/textbook_function_20261114/scenario_parameter_evidence.json
+# Selection/activation changes: research/organ_exchange_20261114/scenario_delta.json
+
+[metadata]
+name = "effective_gradient_function_72h"
+status = "EXPLICIT_UNCALIBRATED_EFFECTIVE_GRADIENT_SCENARIO"
+scope = "12 mature individual leaves, one stem, one root and two same-state fruits; effective concentration-gradient organ exchange; fixed topology and no new phenology"
+first_target_variety = "Miyagawa-wase; initial fruit size only borrowed from Chen2002"
+forcing_kind = "synthetic diurnal incident PPFD, temperature and humidity; runner ray-traces light to absorbed PPFD for each leaf"
+biological_validation = false
+source_book = "Citrus 2nd Edition (Albrigo, Stelinski and Timmer 2019)"
+prior_outputs_reused = false
+
+[model]
+fruit_carbon_fraction = 0.4
+phloem_bracket_sugar_g_g_water = [0.0, 0.3]
+root_scan_points = 17
+
+[network]
+parent = [0, 1]
+height_m = [0.0, 0.5]
+edge_k_g_h_mpa = [0.0, 500.0]
+root_k_g_h_mpa = 500.0
+
+[transport]
+mode = "effective_gradient"
+
+[forcing]
+temperature_min_C = 20.0
+temperature_max_C = 28.0
+rh_min = 0.6
+rh_max = 0.9
+soil_psi_mpa = -0.03
+co2_ppm = 420.0
+pressure_kpa = 101.3
+ppfd_peak = 1000.0
+
+[run]
+duration_h = 72.0
+max_step_s = 120.0
+min_step_s = 0.01
+
+[[organs]]
+id = 1
+kind = "leaf"
+hydraulic_node = 2
+structural_c_g = 0.2
+sugar_c_g = 0.03
+starch_c_g = 0.04
+effective_water_g = 0.8
+area_m2 = 0.005
+capacity = 1.0
+[organs.kinetics]
+sugar_target_per_structural_c = 0.15
+storage_per_h = 0.01
+mobilization_per_h = 0.02
+exchange_g_water_h = 1.0
+maintenance_per_h = 0.0
+maintenance_q10 = 2.0
+maintenance_reference_C = 20.0
+potential_growth_c_g_h = 0.0
+growth_respiration_per_structural_c = 0.25
+
+[[organs]]
+id = 2
+kind = "leaf"
+hydraulic_node = 2
+structural_c_g = 0.2
+sugar_c_g = 0.03
+starch_c_g = 0.04
+effective_water_g = 0.8
+area_m2 = 0.005
+capacity = 1.0
+[organs.kinetics]
+sugar_target_per_structural_c = 0.15
+storage_per_h = 0.01
+mobilization_per_h = 0.02
+exchange_g_water_h = 1.0
+maintenance_per_h = 0.0
+maintenance_q10 = 2.0
+maintenance_reference_C = 20.0
+potential_growth_c_g_h = 0.0
+growth_respiration_per_structural_c = 0.25
+
+[[organs]]
+id = 3
+kind = "leaf"
+hydraulic_node = 2
+structural_c_g = 0.2
+sugar_c_g = 0.03
+starch_c_g = 0.04
+effective_water_g = 0.8
+area_m2 = 0.005
+capacity = 1.0
+[organs.kinetics]
+sugar_target_per_structural_c = 0.15
+storage_per_h = 0.01
+mobilization_per_h = 0.02
+exchange_g_water_h = 1.0
+maintenance_per_h = 0.0
+maintenance_q10 = 2.0
+maintenance_reference_C = 20.0
+potential_growth_c_g_h = 0.0
+growth_respiration_per_structural_c = 0.25
+
+[[organs]]
+id = 4
+kind = "leaf"
+hydraulic_node = 2
+structural_c_g = 0.2
+sugar_c_g = 0.03
+starch_c_g = 0.04
+effective_water_g = 0.8
+area_m2 = 0.005
+capacity = 1.0
+[organs.kinetics]
+sugar_target_per_structural_c = 0.15
+storage_per_h = 0.01
+mobilization_per_h = 0.02
+exchange_g_water_h = 1.0
+maintenance_per_h = 0.0
+maintenance_q10 = 2.0
+maintenance_reference_C = 20.0
+potential_growth_c_g_h = 0.0
+growth_respiration_per_structural_c = 0.25
+
+[[organs]]
+id = 5
+kind = "leaf"
+hydraulic_node = 2
+structural_c_g = 0.2
+sugar_c_g = 0.03
+starch_c_g = 0.04
+effective_water_g = 0.8
+area_m2 = 0.005
+capacity = 1.0
+[organs.kinetics]
+sugar_target_per_structural_c = 0.15
+storage_per_h = 0.01
+mobilization_per_h = 0.02
+exchange_g_water_h = 1.0
+maintenance_per_h = 0.0
+maintenance_q10 = 2.0
+maintenance_reference_C = 20.0
+potential_growth_c_g_h = 0.0
+growth_respiration_per_structural_c = 0.25
+
+[[organs]]
+id = 6
+kind = "leaf"
+hydraulic_node = 2
+structural_c_g = 0.2
+sugar_c_g = 0.03
+starch_c_g = 0.04
+effective_water_g = 0.8
+area_m2 = 0.005
+capacity = 1.0
+[organs.kinetics]
+sugar_target_per_structural_c = 0.15
+storage_per_h = 0.01
+mobilization_per_h = 0.02
+exchange_g_water_h = 1.0
+maintenance_per_h = 0.0
+maintenance_q10 = 2.0
+maintenance_reference_C = 20.0
+potential_growth_c_g_h = 0.0
+growth_respiration_per_structural_c = 0.25
+
+[[organs]]
+id = 7
+kind = "leaf"
+hydraulic_node = 2
+structural_c_g = 0.2
+sugar_c_g = 0.03
+starch_c_g = 0.04
+effective_water_g = 0.8
+area_m2 = 0.005
+capacity = 1.0
+[organs.kinetics]
+sugar_target_per_structural_c = 0.15
+storage_per_h = 0.01
+mobilization_per_h = 0.02
+exchange_g_water_h = 1.0
+maintenance_per_h = 0.0
+maintenance_q10 = 2.0
+maintenance_reference_C = 20.0
+potential_growth_c_g_h = 0.0
+growth_respiration_per_structural_c = 0.25
+
+[[organs]]
+id = 8
+kind = "leaf"
+hydraulic_node = 2
+structural_c_g = 0.2
+sugar_c_g = 0.03
+starch_c_g = 0.04
+effective_water_g = 0.8
+area_m2 = 0.005
+capacity = 1.0
+[organs.kinetics]
+sugar_target_per_structural_c = 0.15
+storage_per_h = 0.01
+mobilization_per_h = 0.02
+exchange_g_water_h = 1.0
+maintenance_per_h = 0.0
+maintenance_q10 = 2.0
+maintenance_reference_C = 20.0
+potential_growth_c_g_h = 0.0
+growth_respiration_per_structural_c = 0.25
+
+[[organs]]
+id = 9
+kind = "leaf"
+hydraulic_node = 2
+structural_c_g = 0.2
+sugar_c_g = 0.03
+starch_c_g = 0.04
+effective_water_g = 0.8
+area_m2 = 0.005
+capacity = 1.0
+[organs.kinetics]
+sugar_target_per_structural_c = 0.15
+storage_per_h = 0.01
+mobilization_per_h = 0.02
+exchange_g_water_h = 1.0
+maintenance_per_h = 0.0
+maintenance_q10 = 2.0
+maintenance_reference_C = 20.0
+potential_growth_c_g_h = 0.0
+growth_respiration_per_structural_c = 0.25
+
+[[organs]]
+id = 10
+kind = "leaf"
+hydraulic_node = 2
+structural_c_g = 0.2
+sugar_c_g = 0.03
+starch_c_g = 0.04
+effective_water_g = 0.8
+area_m2 = 0.005
+capacity = 1.0
+[organs.kinetics]
+sugar_target_per_structural_c = 0.15
+storage_per_h = 0.01
+mobilization_per_h = 0.02
+exchange_g_water_h = 1.0
+maintenance_per_h = 0.0
+maintenance_q10 = 2.0
+maintenance_reference_C = 20.0
+potential_growth_c_g_h = 0.0
+growth_respiration_per_structural_c = 0.25
+
+[[organs]]
+id = 11
+kind = "leaf"
+hydraulic_node = 2
+structural_c_g = 0.2
+sugar_c_g = 0.03
+starch_c_g = 0.04
+effective_water_g = 0.8
+area_m2 = 0.005
+capacity = 1.0
+[organs.kinetics]
+sugar_target_per_structural_c = 0.15
+storage_per_h = 0.01
+mobilization_per_h = 0.02
+exchange_g_water_h = 1.0
+maintenance_per_h = 0.0
+maintenance_q10 = 2.0
+maintenance_reference_C = 20.0
+potential_growth_c_g_h = 0.0
+growth_respiration_per_structural_c = 0.25
+
+[[organs]]
+id = 12
+kind = "leaf"
+hydraulic_node = 2
+structural_c_g = 0.2
+sugar_c_g = 0.03
+starch_c_g = 0.04
+effective_water_g = 0.8
+area_m2 = 0.005
+capacity = 1.0
+[organs.kinetics]
+sugar_target_per_structural_c = 0.15
+storage_per_h = 0.01
+mobilization_per_h = 0.02
+exchange_g_water_h = 1.0
+maintenance_per_h = 0.0
+maintenance_q10 = 2.0
+maintenance_reference_C = 20.0
+potential_growth_c_g_h = 0.0
+growth_respiration_per_structural_c = 0.25
+
+[[organs]]
+id = 13
+kind = "stem"
+hydraulic_node = 2
+structural_c_g = 12.0
+sugar_c_g = 1.0
+starch_c_g = 2.0
+effective_water_g = 20.0
+area_m2 = 0.0
+capacity = 0.0
+[organs.kinetics]
+sugar_target_per_structural_c = 0.1
+storage_per_h = 0.01
+mobilization_per_h = 0.02
+exchange_g_water_h = 0.5
+maintenance_per_h = 5e-05
+maintenance_q10 = 2.0
+maintenance_reference_C = 20.0
+potential_growth_c_g_h = 0.0005
+growth_respiration_per_structural_c = 0.25
+
+[[organs]]
+id = 14
+kind = "root"
+hydraulic_node = 1
+structural_c_g = 10.0
+sugar_c_g = 1.5
+starch_c_g = 2.5
+effective_water_g = 30.0
+area_m2 = 0.0
+capacity = 0.0
+[organs.kinetics]
+sugar_target_per_structural_c = 0.1
+storage_per_h = 0.01
+mobilization_per_h = 0.02
+exchange_g_water_h = 0.5
+maintenance_per_h = 0.0001
+maintenance_q10 = 2.0
+maintenance_reference_C = 20.0
+potential_growth_c_g_h = 0.0005
+growth_respiration_per_structural_c = 0.25
+
+[[fruits]]
+id = 101
+hydraulic_node = 2
+count = 2
+water_g = 34.468729
+dry_mass_g = 6.054191
+bulk_density_g_cm3 = 0.95
+age_offset_h = 0.0
+
+[fishman]
+area_coefficient = 5.286
+area_exponent = 0.6595
+vapour_conductance_cm_h = 32.72727272727273
+internal_rh = 0.98
+xylem_area_fraction = 0.0273
+phloem_area_fraction = 0.0273
+Lx_g_cm2_bar_h = 0.00972
+Lp_g_cm2_bar_h = 0.00972
+sigma_p = 0.9
+ps_g_cm2_h = 3.6e-05
+vmax_g_gDW_h = 0.003
+KM_g_sugar_g_water = 0.08
+t_star_h = 1138.8
+tau_h = 216.95
+qg = 0.4
+qm_293_per_h = 0.0003
+Q10 = 2.0
+wall_extensibility_per_bar_h = 0.01
+yield_pressure_bar = 5.0
+sugar_molar_mass_g_mol = 180.0
+fruit_background_osmotic_bar = 1.0
+phloem_background_osmotic_bar = 0.5
+soluble_sugar_fraction_Z = 0.45

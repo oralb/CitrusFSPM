@@ -1,0 +1,13 @@
+{
+  "timestamp_kst": "2016-11-24T12:00:00",
+  "air_temperature_C": "9.05",
+  "relative_humidity_percent": "74.38",
+  "raw_air_temperature_C": "9.05",
+  "latitude_deg": "33.276944444444446",
+  "longitude_deg": "126.70416666666667",
+  "horizontal_ppfd": "903.0095036943045",
+  "diffuse_fraction": "0.68287841191067",
+  "solar_elevation_deg": "36.24027670462837",
+  "solar_azimuth_deg": "182.84167912098633",
+  "solar_sample_hour": "12.5"
+}

@@ -1,0 +1,121 @@
+{
+  "ko2024_wt": [
+    {
+      "year": 2021,
+      "H_mm": 46.27,
+      "D_mm": 58.45,
+      "FW_g": 87.6,
+      "peel_mm": 2.12,
+      "reported_plusminus": {
+        "H_mm": 3.89,
+        "D_mm": 4.03,
+        "FW_g": 13.73,
+        "peel_mm": 0.22
+      },
+      "error_type": "reported ±; SD versus SE not resolved here; not used for random sampling"
+    },
+    {
+      "year": 2022,
+      "H_mm": 47.83,
+      "D_mm": 62.32,
+      "FW_g": 98.94,
+      "peel_mm": 2.65,
+      "reported_plusminus": {
+        "H_mm": 3.68,
+        "D_mm": 6.64,
+        "FW_g": 29.29,
+        "peel_mm": 0.43
+      },
+      "error_type": "reported ±; SD versus SE not resolved here; not used for random sampling"
+    }
+  ],
+  "ko2024_leaf": {
+    "L_mm": 95.44,
+    "W_mm": 42.5,
+    "source": "R4 prose; Table 3 axes inconsistent",
+    "reported_plusminus": {
+      "L_mm": 7.58,
+      "W_mm": 4.52
+    },
+    "table3_original_labels": {
+      "Transverse Length": "95.44 ± 7.58",
+      "Longitudinal Length": "42.50 ± 4.52",
+      "Longitudinal/Transverse": "2.26 ± 0.16"
+    },
+    "interpretation": "Prose and aspect ratio support L=95.44, W=42.50 mm; source table labels retained separately."
+  },
+  "yano2013_fits": {
+    "source": "R9, p50 Figs 1–2, visual inspection of original PDF",
+    "water_unit": "ordinate x 1e-6 m3 water per m3 fruit per second",
+    "respiration_unit": "mmol CO2 per m3 fruit per second",
+    "water_early": [
+      [
+        0.001,
+        0.16
+      ],
+      [
+        0.0011,
+        0.17
+      ]
+    ],
+    "water_late": [
+      [
+        0.0028,
+        0.1
+      ],
+      [
+        0.0035,
+        0.1
+      ]
+    ],
+    "respiration_early": [
+      0.037,
+      -0.29
+    ],
+    "respiration_late": [
+      0.0096,
+      0.022
+    ]
+  },
+  "fan2026_table4": {
+    "species_as_reported": "Citrus Tachibana Tanaka scion; Citrus Reticulata Blanco rootstock",
+    "rows": [
+      [
+        39.09,
+        68.87,
+        1.45
+      ],
+      [
+        56.58,
+        86.11,
+        2.58
+      ],
+      [
+        24.53,
+        54.2,
+        1.72
+      ],
+      [
+        43.98,
+        65.02,
+        2.3
+      ],
+      [
+        51.85,
+        103.61,
+        0.81
+      ]
+    ],
+    "columns": [
+      "Vcmax25",
+      "Jmax25",
+      "Rd25"
+    ],
+    "mean": [
+      43.21,
+      75.56,
+      1.77
+    ]
+  },
+  "provenance_note": "No statistical error values have been reinterpreted as organ-level SD. Fruit shell thickness is not a peel mass fraction. No source is claimed to calibrate this integrated model."
+}

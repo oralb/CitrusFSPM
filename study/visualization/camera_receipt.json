@@ -1,0 +1,80 @@
+{
+  "mode": "camera",
+  "style_sha256": "5d61ddfaa92cd722445be7485b2ad76dd06630a8908b63a51a1cc6311e07efb8",
+  "rendering_manifest_sha256": "b3d40582c670d2bac683f8842d91c6512fe7d30f2ec1cbe1a9c78b3420ef207b",
+  "python_packages": {
+    "mitsuba": "3.9.1",
+    "drjit": "1.5.0",
+    "numpy": "2.5.5",
+    "Pillow": "13.0.0"
+  },
+  "input_sha256": "0f828dfbfbef5e38d1abe192d293e3315aa07adf4cc5e8ac64d0f77b8032082d",
+  "camera": {
+    "renderer": "Mitsuba",
+    "version": "3.9.1",
+    "variant": "scalar_rgb",
+    "seed": 2401,
+    "samples_per_pixel": 256,
+    "path_depth": 8,
+    "date": "2016-11-24",
+    "forcing": {
+      "timestamp_kst": "2016-11-24T12:00:00",
+      "air_temperature_C": "9.05",
+      "relative_humidity_percent": "74.38",
+      "raw_air_temperature_C": "9.05",
+      "latitude_deg": "33.276944444444446",
+      "longitude_deg": "126.70416666666667",
+      "horizontal_ppfd": "903.0095036943045",
+      "diffuse_fraction": "0.68287841191067",
+      "solar_elevation_deg": "36.24027670462837",
+      "solar_azimuth_deg": "182.84167912098633",
+      "solar_sample_hour": "12.5"
+    },
+    "organs": {
+      "leaves": 295,
+      "fruits": 27,
+      "wood_segments": 296
+    },
+    "lighting": "East/north/up sun vector from the crop forcing. Broadband RGB daylight is normalized to the recorded horizontal diffuse PAR fraction; intensity normalization, RGB materials, bump textures and neutral ground are display choices.",
+    "views": [
+      {
+        "file": "camera_whole.png",
+        "sha256": "1a4b9e7a7c61e34c269727bdc3bb81d0511f747bef78d34c3cd081b8489c03a1",
+        "pixels": [
+          1500,
+          1667
+        ],
+        "target_m": [
+          0.1894765735894247,
+          0.13684692808036375,
+          0.7454793701145629
+        ],
+        "eye_m": [
+          2.735198873970597,
+          -3.6345935169287795,
+          2.348341559243449
+        ],
+        "fov_y_deg": 24
+      },
+      {
+        "file": "camera_fruit.png",
+        "sha256": "145900faa50684298694532eeb2a46b12541807e13fce1958ceef1c0f64ea0b2",
+        "pixels": [
+          1500,
+          1014
+        ],
+        "target_m": [
+          0.00546258656420561,
+          -0.006492108728739348,
+          0.6352359743718787
+        ],
+        "eye_m": [
+          0.5832887851928736,
+          -0.8625309215119512,
+          0.9990524698047438
+        ],
+        "fov_y_deg": 25
+      }
+    ]
+  }
+}

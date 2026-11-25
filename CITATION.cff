@@ -1,0 +1,18 @@
+cff-version: 1.2.0
+message: "When using CitrusFSPM in research, please cite this software, the companion manuscript and the original data sources used in the analysis."
+title: "CitrusFSPM: a functional–structural model of satsuma mandarin"
+type: software
+license: MIT
+version: "0.1.0"
+date-released: 2026-11-22
+authors:
+  - family-names: Chung
+    given-names: Sun Woo
+    email: sunwchung@jnu.ac.kr
+references:
+  - type: unpublished
+    title: "CitrusFSPM links canopy microclimate to individual fruit carbon and water exchange in satsuma mandarin"
+    authors:
+      - family-names: Chung
+        given-names: Sun Woo
+    year: 2026

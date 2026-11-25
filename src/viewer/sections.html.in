@@ -1,0 +1,13 @@
+<style>
+.citrus-sections{max-width:1300px;margin:0 auto;padding:10px clamp(14px,4vw,64px);display:flex;gap:4px 10px;flex-wrap:wrap;align-items:center;border-bottom:1px solid #cfdbd1;background:#f8faf7}
+.citrus-sections a{color:#24533e;font:600 14px/1.35 system-ui,sans-serif;text-decoration:none;padding:7px 10px;border-radius:4px}
+.citrus-sections a[aria-current="page"]{background:#24533e;color:white}
+.citrus-sections a:hover,.citrus-sections a:focus-visible{text-decoration:underline}
+.citrus-panel{max-width:1440px;margin:auto}.citrus-panel iframe{width:100%;display:block;border:0;height:calc(100vh - 110px);height:calc(100dvh - 110px);min-height:360px}
+.citrus-panel [role=status]{margin:1em auto;padding:0 20px;font:14px system-ui,sans-serif}
+[data-view-home][hidden],.citrus-panel[hidden],.citrus-panel iframe[hidden]{display:none!important}
+</style>
+<nav class="citrus-sections" aria-label="Simulation views" data-home="__HOME__">__LINKS__</nav>
+<div class="citrus-panel" hidden><p role="status"></p></div>
+__CONTENTS__
+<script>__PANEL_CONTROLLER__</script>

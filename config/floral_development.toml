@@ -1,0 +1,5 @@
+# Approved exploratory transfer, Schneider et al. (2024) Table 2.
+# Relative positions between the existing Miyagawa budburst and full-bloom clocks.
+# Individual opening requires the full reference development cost.
+intermediate_codes = [55, 56, 59]
+thermal_fractions = [0.3361620946967603, 0.5494989839524814, 0.7952338185268591]

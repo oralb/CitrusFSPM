@@ -1,0 +1,32 @@
+# P074: these are replaceable prototype choices, not calibrated Citrus values.
+decision = "P074"
+scope = "first planted year, unpruned 76g Miyagawa proxy, no fruit"
+initial_leaf_age_days = 35
+birth_donor_id = 3
+birth_seed_fraction = 0.02857142857142857 # 1/35 of existing35-day target
+retry_rejected_birth = false
+minimum_biochemical_capacity_new_leaf = "reuse full per-actual-area capacity; expansion affects area once"
+wood_geometry = "initial branch C/volume reference; no observed density claim"
+woody_growth = "gradient potential rate scaled by current structural C, gated by old activity windows"
+activity_source = "config/phenology.toml"
+structural_source = "config/structure.json"
+functional_source = "config/functional.toml"
+initial_inventory = "config/initial_carbon_inventory.json"
+
+[environment]
+diurnal_temperature_amplitude_C = 4.0 # half of previous20..28 daily range
+relative_humidity_min = 0.6
+relative_humidity_max = 0.9
+co2_ppm = 420.0
+pressure_kpa = 101.3
+soil_psi_mpa = -0.03
+temperature_extrapolation = true
+sky = "previous synthetic06..18h direct sine sky, not observed annual weather"
+peak_horizontal_ppfd = 1000.0
+
+[numerics]
+max_step_h = 0.08333333333333333
+min_step_h = 0.000002777777777777778
+geometry_refresh_h = 24
+trace_reuse = "only exactly identical leaf mesh, optics, beams and seed"
+ray_budget_per_band = 2000

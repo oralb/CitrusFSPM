@@ -1,0 +1,32 @@
+schema_version = 1
+
+[profile]
+id = "miyagawa_evergreen_provisional_P067"
+kind = "assumed_lifespan"
+description = "Provisional evergreen lifecycle scenario using the existing 730-day authority assumption"
+decision_id = "P067"
+evidence_type = "user_approved_assumption"
+target_cultivar = "Miyagawa-wase; lifespan is unmeasured and uncalibrated for this target"
+biological_validation = false
+
+[application]
+seasons = ["spring", "summer", "autumn"]
+authority_source_id = "H01"
+lifespan_authority_parameter_id = "leaf_lifespan_days"
+approved_lifespan_days = 730.0
+senescence_authority_parameter_id = "annual_leaf_senescence_window_days"
+approved_senescence_window_days = 30.0
+expansion_authority_parameter_id = "leaf_maturation_days"
+approved_expansion_days = 35.0
+expansion_curve = "linear"
+senescence_curve = "linear"
+age_origin = "Known new leaf born_on represents sprouting; initial mature leaf ages remain an unknown interval"
+daily_event_policy = "First daily state with age_days >= assumed lifespan; ceil(lifespan) for an integer-day birth, without annual reset"
+uncertainty_policy = "Unquantified assumption; no reported SD, inferred organ-level distribution, random sampling or survival probability"
+provenance = "P067 user-approved 730-day provisional evergreen trial. Retains the existing H01 35-day expansion and P057 last-30-day linear capacity decline. All flush cohorts share this deterministic assumption; not a measured Miyagawa lifespan or a fitted survival curve."
+abscission_destination = "Litter after external authorised sugar/starch exchange; no automatic additional resorption"
+
+[authority]
+parameters = "config/parameters.toml"
+evidence_ledger = "evidence/parameter_ledger.json"
+scope = "Explicit scenario selection only; preserves the separate Kinnow observed profile and changes no authority value"

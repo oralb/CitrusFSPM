@@ -1,0 +1,112 @@
+{
+  "title": "Fruit Photosynthesis and Assimilate Translocation and Partitioning: Their Characteristics and Role in Sugar Accumulation in Developing Citrus unshiu Fruit",
+  "citation": "Chen et al. 2002, Acta Botanica Sinica 44(2):158–163",
+  "url": "https://www.jipb.net/CN/Y2002/V44/I2/158",
+  "doi": null,
+  "sha256": "738a2dab3665968a10257bae4cac94ebb03b724bbedfe13713102e70b1925029",
+  "source_page_1based": 3,
+  "printed_page": 160,
+  "figure": 1,
+  "render": {
+    "dpi": 400,
+    "full_page_crop_x": 80,
+    "full_page_crop_y": 330,
+    "width": 1200,
+    "height": 1450,
+    "pixel_origin": "top left of cropped PNG",
+    "full_page_pixel_transform": "x_full=x_crop+80; y_full=y_crop+330"
+  },
+  "axes": {
+    "DW": {
+      "ticks_pixel_y_value": [
+        [
+          630,
+          0
+        ],
+        [
+          536,
+          4
+        ],
+        [
+          442,
+          8
+        ],
+        [
+          349,
+          12
+        ],
+        [
+          255,
+          16
+        ],
+        [
+          162,
+          20
+        ],
+        [
+          68,
+          24
+        ]
+      ],
+      "slope_value_per_pixel": -0.04273168845718038,
+      "intercept_value": 26.90725474463349,
+      "maximum_tick_fit_residual_pixel": 0.4644901073743511
+    },
+    "FW": {
+      "ticks_pixel_y_value": [
+        [
+          1189,
+          0
+        ],
+        [
+          1123,
+          20
+        ],
+        [
+          1056,
+          40
+        ],
+        [
+          991,
+          60
+        ],
+        [
+          925,
+          80
+        ],
+        [
+          858,
+          100
+        ],
+        [
+          793,
+          120
+        ],
+        [
+          727,
+          140
+        ],
+        [
+          662,
+          160
+        ]
+      ],
+      "slope_value_per_pixel": -0.30341052351633996,
+      "intercept_value": 360.62102197222384,
+      "maximum_tick_fit_residual_pixel": 0.9715971344292668
+    }
+  },
+  "x_kind": "printed calendar sampling labels; no DAFB interpolation",
+  "environment": "2000 orchard study, Huangyang Zhejiang China; 22-year-old Miyagawa wase",
+  "full_bloom_date": null,
+  "rootstock": null,
+  "drying_method": "not located in supplied paper",
+  "figure_error_bars": "definition and n not specified",
+  "mean_or_individual_marker_semantics": "plotted central values; exact statistical aggregation not stated in Fig1",
+  "physiological_mapping": "raw four anatomical tissues retained; approved P020/P021 derived candidates are separate in TWO_POOL_INITIALIZATION_CONTRACT.json",
+  "whole_fruit": "independently plotted; no sum normalization or residual reallocation",
+  "reading_uncertainty": "manual marker/bar location sensitivity plus ±1-pixel axis displacement; no source biological variance, CI or independent error assumption",
+  "visual_qa": "The plotted markers were visually checked against the source figure and an overlay. A second blind digitization was not performed.",
+  "source_table_sha256": "0ad21a5363fc590fa39702dd40b058d4d29cc4490228115a287866b863106dc4",
+  "use_in_this_study": "Only whole-fruit DW entered the 2016 fit. FW is an unfitted same-source comparison. Both years use the same five original sample dates."
+}

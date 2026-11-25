@@ -1,0 +1,11 @@
+# Named orange-property transfer for the Namwon single-fruit irrigation experiment.
+latitude = 33.276944444444446
+longitude = 126.70416666666667
+rind_k = 0.40
+pulp_k = 0.58
+rind_density = 800.0
+pulp_density = 1030.0
+rind_cp = 3300.0
+pulp_cp = 3661.0
+shortwave_reflectance = 0.63
+emissivity = 0.98

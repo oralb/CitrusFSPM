@@ -1,0 +1,20 @@
+{
+  "three_version": "0.180.0",
+  "three_revision": "r180",
+  "upstream": "https://github.com/mrdoob/three.js/tree/r180",
+  "package_url": "https://registry.npmjs.org/three/-/three-0.180.0.tgz",
+  "package_integrity": "sha512-o+qycAMZrh+TsE01GqWUxUIKR1AL0S8pq7zDkYOQw8GqfX8b8VoCKYUoHbhiX5j+7hr8XsuHDVU6+gkQJQKg9w==",
+  "license": "MIT",
+  "license_file": "THREE_LICENSE.txt",
+  "bundle_sha256": "215f24376a720e8719ecd88c2654b89e4daedb8967836f3d28db7987e0614a87",
+  "entry_sha256": "56c292971bf4f8eb5313257192c1a340959bf41dcfa559836078543237c1b021",
+  "bundler": "esbuild 0.25.11",
+  "build_command": "esbuild three_entry.js --bundle --minify --format=iife --legal-comments=inline --outfile=three-r180.bundle.js",
+  "bundled_exports": [
+    "THREE",
+    "OrbitControls",
+    "RoomEnvironment"
+  ],
+  "textures": "Original deterministic botanical textures baked by citrus_materials.js.",
+  "runtime": "Bundled library is embedded by Julia; no development tools/network required for viewing"
+}

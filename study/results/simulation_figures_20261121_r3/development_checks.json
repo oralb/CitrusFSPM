@@ -1,0 +1,16 @@
+{
+  "expanding_leaf_day_records": 85773,
+  "expanding_leaf_ids": 270,
+  "max_area_excess_over_thermal_potential_m2": 5.334274688628682e-17,
+  "largest_leaf_area_shortfall_cm2": 1.235990476633475e-12,
+  "completed_expansion_windows": 270,
+  "completed_with_shortfall_above_0_01_cm2": 0,
+  "largest_bud_paid_fraction_lag": 0.0,
+  "checked_peel_colour_records": 5323,
+  "checked_buds": 32,
+  "checked_bud_days": 960,
+  "flower_day_attempt_order_verified": true,
+  "unpaid_attempts": 38,
+  "petals_and_expiry_booked_once": true,
+  "latest_inclusive_dafb": 27
+}

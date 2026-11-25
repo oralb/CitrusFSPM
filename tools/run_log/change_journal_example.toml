@@ -1,0 +1,33 @@
+# Editable intent, not execution evidence. Use these exact flags or edit the
+# requested values to match your command. Default values come from the current
+# CLI. This example changes only numerical test scope, not a biological rule.
+schema_version = 1
+title = "Two-day distribution smoke test"
+author = "User / LLM draft — replace with the actual recorder"
+recorded_at_utc = "2026-11-15T00:00:00Z" # Replace when preparing the journal.
+
+[[changes]]
+option = "days"
+expected_default = "1461"
+requested = "2"
+reason = "Use the included 48-hour weather fixture for a short execution check."
+
+[[changes]]
+option = "rays"
+expected_default = "2000"
+requested = "96"
+reason = "Small numerical smoke-test ray budget; not a canopy convergence result."
+
+[[changes]]
+option = "threads"
+expected_default = "1"
+requested = "4"
+reason = "Exercise the deterministic independent-band scheduling option."
+
+# Optional proposals are separate from executable changes. They do not grant
+# approval or create a CLI option. Remove this example if no proposal is needed.
+# [[proposals]]
+# id = "future-physiology-review"
+# description = "Describe a proposed unsupported physiological change here."
+# reason = "Describe the evidence or question that requires separate review."
+# status = "PENDING_NOT_EXECUTABLE"

@@ -1,0 +1,117 @@
+<section id="daily-growth" class="data-section" aria-labelledby="daily-heading">
+  <style>
+    #daily-growth{border-top:1px solid #dedee2;color:#1d1d1f;background:white}
+    #daily-growth .series-fields{display:flex;gap:18px;align-items:end;flex-wrap:wrap;margin:18px 0 6px}
+    #daily-growth label{display:grid;gap:5px;font-size:13px;font-weight:600}
+    #daily-growth input,#daily-growth select,#daily-growth button{font:inherit;padding:7px 10px;border:1px solid #b7bdc4;border-radius:6px;color:#192329;background:#fff}
+    #daily-growth svg{display:block;width:100%;height:auto;max-height:270px;margin-top:12px}
+    #daily-growth output{display:block;font-variant-numeric:tabular-nums;margin:10px 0;color:#184f50}
+    #daily-growth table{border-collapse:collapse;font-variant-numeric:tabular-nums;margin:10px 0;width:min(560px,100%)}
+    #daily-growth th,#daily-growth td{text-align:right;padding:6px 8px;border-bottom:1px solid #dedee2}
+    #daily-growth th:first-child,#daily-growth td:first-child{text-align:left}
+    #daily-growth .series-files{font-size:13px;margin-top:12px}
+  </style>
+  <h2 id="daily-heading">Five years of growth in Namwon</h2>
+  <div class="series-fields">
+    <label>Variable<select id="growth-variable">
+      <option value="total_dry_mass_g">Whole-tree dry mass (g)</option>
+      <option value="leaf_area_m2">Leaf area (m²)</option>
+      <option value="leaf_count">Leaves (number)</option>
+      <option value="fruit_count">Attached fruit (number)</option>
+      <option value="total_c_g">Whole-tree carbon (g C)</option>
+    </select></label>
+    <label>Saved date (KST)<input id="growth-date" type="date"></label>
+    <button id="show-canopy" type="button">Show saved canopy</button>
+  </div>
+  <svg id="growth-series" viewBox="0 0 800 210" role="img" aria-label="Daily simulated growth over five years"></svg>
+  <output id="daily-value" aria-live="polite"></output>
+  <table aria-label="Simulated harvest by year"><thead><tr><th>Year</th><th>Fruit harvested per tree</th></tr></thead><tbody id="annual-harvest"></tbody></table>
+  <p class="series-files"><a href="csv/daily.csv" download>All daily states (CSV)</a> · <a href="csv/annual_summary.csv" download>Annual summaries (CSV)</a> · <a href="source.json">Run provenance</a></p>
+</section>
+<script>
+document.addEventListener("DOMContentLoaded", async () => {
+  const find = id => document.getElementById(id);
+  const dates = find("growth-date"), variable = find("growth-variable"), output = find("daily-value");
+  const svg = find("growth-series"), showCanopy = find("show-canopy");
+  try {
+    const read = async entry => parseCSV(await inflate(entry));
+    const [records, annual, scenes] = await Promise.all([
+      read(DATA.optional_csv["daily.csv"]), read(DATA.optional_csv["annual_summary.csv"]), read(DATA.frames_csv)
+    ]);
+    const indexed = new Map(records.map((r, i) => [r.date, i]));
+    dates.min = records[0].date;
+    dates.max = records.at(-1).date;
+    dates.value = dates.max;
+    for (const row of annual) {
+      const tr = find("annual-harvest").insertRow();
+      tr.insertCell().textContent = row.year;
+      tr.insertCell().textContent = row.harvest_count;
+    }
+    const make = (tag, attrs, content) => {
+      const el = document.createElementNS("http://www.w3.org/2000/svg", tag);
+      for (const [k, v] of Object.entries(attrs)) el.setAttribute(k, v);
+      if (content !== undefined) el.textContent = content;
+      svg.append(el);
+      return el;
+    };
+    const x = index => 55 + 679 * index / (records.length - 1);
+    const format = value => Number(value).toLocaleString("en-US", {maximumFractionDigits:3});
+    let marker, y, nearest;
+    function selectDate() {
+      const index = indexed.get(dates.value);
+      if (index === undefined) return;
+      const record = records[index], value = Number(record[variable.value]);
+      const hourlyLink = find("hourly-link");
+      if (hourlyLink) hourlyLink.dataset.date = record.date;
+      marker.setAttribute("cx", x(index));
+      marker.setAttribute("cy", y(value));
+      output.textContent = record.date + " · " + variable.selectedOptions[0].textContent + " · " + format(value);
+      nearest = scenes.reduce((best, scene) =>
+        Math.abs(indexed.get(scene.date) - index) < Math.abs(indexed.get(best.date) - index) ? scene : best);
+      showCanopy.textContent = (nearest.date === record.date ? "Show canopy" : "Nearest saved canopy") + " · " + nearest.date;
+    }
+    function draw() {
+      const values = records.map(r => Number(r[variable.value]));
+      const maximum = Math.max(1, ...values);
+      const counts = variable.value === "leaf_count" || variable.value === "fruit_count";
+      const high = counts ? 2 * Math.ceil(maximum / 2) : maximum;
+      y = value => 164 - 136 * value / high;
+      svg.replaceChildren();
+      for (const fraction of [0, 0.5, 1]) {
+        const val = high * fraction, at = y(val);
+        make("line",{x1:55,x2:734,y1:at,y2:at,stroke:"#dde3e4"});
+        make("text",{x:50,y:at+4,"text-anchor":"end","font-size":12,fill:"#465056"},format(val));
+      }
+      for (const row of records) {
+        if (!row.date.endsWith("-01-01")) continue;
+        const at = x(indexed.get(row.date));
+        make("text",{x:at,y:188,"text-anchor":"middle","font-size":13,fill:"#465056"},row.date.slice(0,4));
+      }
+      make("path", {d:values.map((v,i)=>(i?"L":"M")+x(i).toFixed(2)+","+y(v).toFixed(2)).join(" "),
+        fill:"none",stroke:"#176762","stroke-width":"1.8"});
+      marker = make("circle",{r:4,fill:"#a34f13",stroke:"white","stroke-width":1});
+      selectDate();
+    }
+    svg.addEventListener("click", event => {
+      const point = new DOMPoint(event.clientX,event.clientY).matrixTransform(svg.getScreenCTM().inverse());
+      const i = Math.max(0, Math.min(records.length - 1, Math.round((point.x - 55) * (records.length - 1) / 679)));
+      dates.value = records[i].date;
+      selectDate();
+    });
+    dates.addEventListener("change", selectDate);
+    variable.addEventListener("change", draw);
+    showCanopy.addEventListener("click", async () => {
+      const viewer = window.__citrusViewer;
+      if (!viewer) return;
+      find("growth-tab").click();
+      viewer.stopPlayback();
+      await viewer.choose(Number(nearest.frame));
+      find("tree").scrollIntoView({block:"start"});
+    });
+    draw();
+  } catch (error) {
+    output.textContent = "Daily growth could not be loaded: " + error.message;
+    console.error(error);
+  }
+});
+</script>

@@ -1,0 +1,66 @@
+{
+  "version": "0.1.0",
+  "julia": "1.12.7",
+  "tests_passed": 347,
+  "testsets": 18,
+  "normal_entry_cold_run": {
+    "site": "Namwon",
+    "dates_KST": [
+      "2016-02-14",
+      "2016-02-16"
+    ],
+    "start_tree": "newly planted nursery tree",
+    "air_offset_C": -10,
+    "hours": 72,
+    "leaf_hours": 1800,
+    "min_leaf_C": -7.158601565868594,
+    "extrapolated_leaf_hours": 914,
+    "illuminated_extrapolated_leaf_hours": 264,
+    "max_abs_leaf_energy_residual_W_m2": 9.996969563275115e-08,
+    "shoot_temperature_sources": [
+      "air_temperature_proxy"
+    ],
+    "root_temperatures_supplied": 0
+  },
+  "Manifest.toml_sha256": "3b5504d377e34e486bda36d5001dbf499045d705079161168d8a3fd1264cafd7",
+  "fresh_archive_example": {
+    "duration_h": 48.0,
+    "accepted_steps": 597,
+    "final_leaf_count": 25,
+    "global_carbon_residual_g": 5.000166947155549e-14,
+    "global_water_residual_g": -2.078337502098293e-12,
+    "organ_frost_mode": "history",
+    "frost_leaf_response_lower_C": -12.0,
+    "platform": "macOS Apple silicon; pinned Julia and dependencies in existing offline depot"
+  },
+  "scenario_input_checks": {
+    "february_relative_minus10_hours_changed": 72,
+    "december_absolute_0_day_minus10_night_hours_changed": 72,
+    "other_weather_fields_identical": true
+  },
+  "archived_predecessor_sha256": {
+    "study/manuscript_figures/frost_air_temperature.jl": "bf5cff5c69f101041b1e3e338b16776134b09d041bdc0727f0dcd4b35aac93dc",
+    "src/frost/organ_frost.jl": "032230e66ac750f94dbee227405a9217c852a32ea373d6b4a98a78339fa3573e",
+    "src/frost/frost_crop.jl": "7a9e341f12e591c9df111e13d0cc11ab3e4de2dd927478637a4d0f9968cbeb9f"
+  },
+  "march_planting_warm_comparison": {
+    "start_KST": "2015-03-01",
+    "end_exclusive_KST": "2015-08-28",
+    "matched_leaf_hours": 269496,
+    "maximum_absolute_difference": {
+      "leaf_temperature_C": 2.0752486307173967e-07,
+      "net_assimilation_umol_m2_s": 1.5481237625181166e-07,
+      "leaf_water_potential_mpa": 1.2997977000273053e-10
+    },
+    "comparison": "same planting and forcing, before and after integration of frost into the default crop runner"
+  },
+  "winter_viewer": {
+    "offline_chrome_treatments_opened": 12,
+    "hours_per_treatment": 72,
+    "organ_hours": 180576,
+    "mapped_floral_sites_per_treatment": 32,
+    "desktop_viewport_width_px": 1200,
+    "mobile_viewport_width_px": 410,
+    "empty_sparse_log_canopy_export_passed": true
+  }
+}

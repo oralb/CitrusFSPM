@@ -1,0 +1,8 @@
+dafb,cci_mean,cci_digitization_low,cci_digitization_high,x_pixel,y_pixel,date_methods_and_panel_B,experimental_se,source_pdf_page,figure,panel,observation_kind,unit,cultivar,environment
+130,-21.0958904109589,-21.369863013698627,-20.821917808219176,131,500,2017-09-06,,7,3,B,digitized mean open square,"CCI = 1000*a/(L*b), source Hunter Lab",Aoshima,on-tree commercial orchard Takamatsu Japan2017
+144,-19.93150684931507,-20.205479452054796,-19.65753424657534,229,483,2017-09-20,,7,3,B,digitized mean open square,"CCI = 1000*a/(L*b), source Hunter Lab",Aoshima,on-tree commercial orchard Takamatsu Japan2017
+159,-19.315068493150683,-19.58904109589041,-19.041095890410958,334,474,2017-10-05,,7,3,B,digitized mean open square,"CCI = 1000*a/(L*b), source Hunter Lab",Aoshima,on-tree commercial orchard Takamatsu Japan2017
+175,-12.534246575342465,-12.808219178082194,-12.26027397260274,445,375,2017-10-21,,7,3,B,digitized mean open square,"CCI = 1000*a/(L*b), source Hunter Lab",Aoshima,on-tree commercial orchard Takamatsu Japan2017
+193,-0.9589041095890405,-1.2328767123287658,-0.6849315068493151,562,206,2017-11-07,,7,3,B,digitized mean open square,"CCI = 1000*a/(L*b), source Hunter Lab",Aoshima,on-tree commercial orchard Takamatsu Japan2017
+204,3.493150684931507,3.219178082191781,3.7671232876712333,639,141,2017-11-18,,7,3,B,digitized mean open square,"CCI = 1000*a/(L*b), source Hunter Lab",Aoshima,on-tree commercial orchard Takamatsu Japan2017
+222,5.068493150684931,4.794520547945206,5.342465753424658,764,118,2017-12-06,,7,3,B,digitized mean open square,"CCI = 1000*a/(L*b), source Hunter Lab",Aoshima,on-tree commercial orchard Takamatsu Japan2017

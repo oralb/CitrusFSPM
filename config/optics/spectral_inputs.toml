@@ -1,0 +1,668 @@
+source_csv_sha256 = "f0f6dc631e5f3e46a3b2b6b9d98ca16a7f42e49018eacd00421b7ea867382a51"
+normal_specular_fraction = 0.04008795056011185
+
+[[cases]]
+id = "joint_low_reading_endpoints"
+
+[[cases.bands]]
+id = "band_01"
+lower_nm = 400
+upper_nm = 410
+representative_nm = 405.4054054054054
+diffuse_reflectance = 0.0
+reflectance = 0.04008795056011185
+transmittance = 0.0
+horizontal_ppfd = 1.0
+central_pair_resolved = false
+
+[[cases.bands]]
+id = "band_02"
+lower_nm = 410
+upper_nm = 420
+representative_nm = 416.2162162162162
+diffuse_reflectance = 0.0
+reflectance = 0.04008795056011185
+transmittance = 0.0
+horizontal_ppfd = 1.0
+central_pair_resolved = false
+
+[[cases.bands]]
+id = "band_03"
+lower_nm = 420
+upper_nm = 430
+representative_nm = 424.3243243243243
+diffuse_reflectance = 0.0
+reflectance = 0.04008795056011185
+transmittance = 0.0
+horizontal_ppfd = 1.0
+central_pair_resolved = false
+
+[[cases.bands]]
+id = "band_04"
+lower_nm = 430
+upper_nm = 440
+representative_nm = 435.13513513513516
+diffuse_reflectance = 0.0
+reflectance = 0.04008795056011185
+transmittance = 0.0
+horizontal_ppfd = 1.0
+central_pair_resolved = false
+
+[[cases.bands]]
+id = "band_05"
+lower_nm = 440
+upper_nm = 450
+representative_nm = 445.94594594594594
+diffuse_reflectance = 0.0
+reflectance = 0.04008795056011185
+transmittance = 0.0
+horizontal_ppfd = 1.0
+central_pair_resolved = false
+
+[[cases.bands]]
+id = "band_06"
+lower_nm = 450
+upper_nm = 460
+representative_nm = 454.05405405405406
+diffuse_reflectance = 0.0
+reflectance = 0.04008795056011185
+transmittance = 0.0
+horizontal_ppfd = 1.0
+central_pair_resolved = false
+
+[[cases.bands]]
+id = "band_07"
+lower_nm = 460
+upper_nm = 470
+representative_nm = 464.8648648648649
+diffuse_reflectance = 0.0
+reflectance = 0.04008795056011185
+transmittance = 0.0
+horizontal_ppfd = 1.0
+central_pair_resolved = false
+
+[[cases.bands]]
+id = "band_08"
+lower_nm = 470
+upper_nm = 480
+representative_nm = 475.6756756756757
+diffuse_reflectance = 0.0
+reflectance = 0.04008795056011185
+transmittance = 0.0
+horizontal_ppfd = 1.0
+central_pair_resolved = false
+
+[[cases.bands]]
+id = "band_09"
+lower_nm = 480
+upper_nm = 490
+representative_nm = 483.7837837837838
+diffuse_reflectance = 0.0
+reflectance = 0.04008795056011185
+transmittance = 0.0
+horizontal_ppfd = 1.0
+central_pair_resolved = false
+
+[[cases.bands]]
+id = "band_10"
+lower_nm = 490
+upper_nm = 500
+representative_nm = 494.5945945945946
+diffuse_reflectance = 0.0
+reflectance = 0.04008795056011185
+transmittance = 0.0
+horizontal_ppfd = 1.0
+central_pair_resolved = false
+
+[[cases.bands]]
+id = "band_11"
+lower_nm = 500
+upper_nm = 510
+representative_nm = 505.4054054054054
+diffuse_reflectance = 0.0
+reflectance = 0.04008795056011185
+transmittance = 0.0
+horizontal_ppfd = 1.0
+central_pair_resolved = false
+
+[[cases.bands]]
+id = "band_12"
+lower_nm = 510
+upper_nm = 520
+representative_nm = 516.2162162162163
+diffuse_reflectance = 0.027827648114901255
+reflectance = 0.06680004529317876
+transmittance = 0.004488330341113178
+horizontal_ppfd = 1.0
+central_pair_resolved = true
+
+[[cases.bands]]
+id = "band_13"
+lower_nm = 520
+upper_nm = 530
+representative_nm = 524.3243243243244
+diffuse_reflectance = 0.07091561938958707
+reflectance = 0.10816070810566944
+transmittance = 0.018850987432675104
+horizontal_ppfd = 1.0
+central_pair_resolved = true
+
+[[cases.bands]]
+id = "band_14"
+lower_nm = 530
+upper_nm = 540
+representative_nm = 535.1351351351351
+diffuse_reflectance = 0.09245960502692999
+reflectance = 0.1288410395119148
+transmittance = 0.029622980251346465
+horizontal_ppfd = 1.0
+central_pair_resolved = true
+
+[[cases.bands]]
+id = "band_15"
+lower_nm = 540
+upper_nm = 550
+representative_nm = 540.5405405405405
+diffuse_reflectance = 0.11400359066427289
+reflectance = 0.14952137091816015
+transmittance = 0.03859964093357282
+horizontal_ppfd = 1.0
+central_pair_resolved = true
+
+[[cases.bands]]
+id = "band_16"
+lower_nm = 550
+upper_nm = 560
+representative_nm = 554.0540540540541
+diffuse_reflectance = 0.13734290843806105
+reflectance = 0.17192506327492593
+transmittance = 0.047576301615798955
+horizontal_ppfd = 1.0
+central_pair_resolved = true
+
+[[cases.bands]]
+id = "band_17"
+lower_nm = 560
+upper_nm = 570
+representative_nm = 564.8648648648649
+diffuse_reflectance = 0.11938958707360861
+reflectance = 0.15469145376972146
+transmittance = 0.04219030520646316
+horizontal_ppfd = 1.0
+central_pair_resolved = true
+
+[[cases.bands]]
+id = "band_18"
+lower_nm = 570
+upper_nm = 580
+representative_nm = 575.6756756756756
+diffuse_reflectance = 0.1014362657091562
+reflectance = 0.13745784426451704
+transmittance = 0.035008976660682256
+horizontal_ppfd = 1.0
+central_pair_resolved = true
+
+[[cases.bands]]
+id = "band_19"
+lower_nm = 580
+upper_nm = 590
+representative_nm = 583.7837837837837
+diffuse_reflectance = 0.08886894075403949
+reflectance = 0.1253943176108739
+transmittance = 0.029622980251346465
+horizontal_ppfd = 1.0
+central_pair_resolved = true
+
+[[cases.bands]]
+id = "band_20"
+lower_nm = 590
+upper_nm = 600
+representative_nm = 594.5945945945946
+diffuse_reflectance = 0.0763016157989228
+reflectance = 0.11333079095723078
+transmittance = 0.026032315978456122
+horizontal_ppfd = 1.0
+central_pair_resolved = true
+
+[[cases.bands]]
+id = "band_21"
+lower_nm = 600
+upper_nm = 610
+representative_nm = 605.4054054054054
+diffuse_reflectance = 0.06732495511669659
+reflectance = 0.10471398620462855
+transmittance = 0.02064631956912022
+horizontal_ppfd = 1.0
+central_pair_resolved = true
+
+[[cases.bands]]
+id = "band_22"
+lower_nm = 610
+upper_nm = 620
+representative_nm = 616.2162162162163
+diffuse_reflectance = 0.05655296229802514
+reflectance = 0.09437382050150589
+transmittance = 0.015260323159784539
+horizontal_ppfd = 1.0
+central_pair_resolved = true
+
+[[cases.bands]]
+id = "band_23"
+lower_nm = 620
+upper_nm = 630
+representative_nm = 624.3243243243244
+diffuse_reflectance = 0.05296229802513465
+reflectance = 0.090927098600465
+transmittance = 0.015260323159784539
+horizontal_ppfd = 1.0
+central_pair_resolved = true
+
+[[cases.bands]]
+id = "band_24"
+lower_nm = 630
+upper_nm = 640
+representative_nm = 637.8378378378378
+diffuse_reflectance = 0.04039497307001796
+reflectance = 0.07886357194682188
+transmittance = 0.011669658886894085
+horizontal_ppfd = 1.0
+central_pair_resolved = true
+
+[[cases.bands]]
+id = "band_25"
+lower_nm = 640
+upper_nm = 650
+representative_nm = 645.9459459459459
+diffuse_reflectance = 0.026032315978456014
+reflectance = 0.06507668434265831
+transmittance = 0.006283662477558405
+horizontal_ppfd = 1.0
+central_pair_resolved = true
+
+[[cases.bands]]
+id = "band_26"
+lower_nm = 650
+upper_nm = 660
+representative_nm = 656.7567567567568
+diffuse_reflectance = 0.017055655296229804
+reflectance = 0.056459879590056085
+transmittance = 0.0026929982046678402
+horizontal_ppfd = 1.0
+central_pair_resolved = true
+
+[[cases.bands]]
+id = "band_27"
+lower_nm = 660
+upper_nm = 670
+representative_nm = 664.8648648648648
+diffuse_reflectance = 0.009874326750448833
+reflectance = 0.0495664357879743
+transmittance = 0.0
+horizontal_ppfd = 1.0
+central_pair_resolved = true
+
+[[cases.bands]]
+id = "band_28"
+lower_nm = 670
+upper_nm = 680
+representative_nm = 675.6756756756756
+diffuse_reflectance = 0.00807899461400359
+reflectance = 0.047843074837453856
+transmittance = 0.0
+horizontal_ppfd = 1.0
+central_pair_resolved = true
+
+[[cases.bands]]
+id = "band_29"
+lower_nm = 680
+upper_nm = 690
+representative_nm = 683.7837837837837
+diffuse_reflectance = 0.017055655296229804
+reflectance = 0.056459879590056085
+transmittance = 0.0026929982046678402
+horizontal_ppfd = 1.0
+central_pair_resolved = true
+
+[[cases.bands]]
+id = "band_30"
+lower_nm = 690
+upper_nm = 700
+representative_nm = 694.5945945945946
+diffuse_reflectance = 0.07091561938958707
+reflectance = 0.10816070810566944
+transmittance = 0.024236983842010784
+horizontal_ppfd = 1.0
+central_pair_resolved = false
+
+[[cases]]
+id = "joint_high_reading_endpoints"
+
+[[cases.bands]]
+id = "band_01"
+lower_nm = 400
+upper_nm = 410
+representative_nm = 405.4054054054054
+diffuse_reflectance = 0.018850987432675045
+reflectance = 0.058183240540576525
+transmittance = 0.011669658886894085
+horizontal_ppfd = 1.0
+central_pair_resolved = false
+
+[[cases.bands]]
+id = "band_02"
+lower_nm = 410
+upper_nm = 420
+representative_nm = 416.2162162162162
+diffuse_reflectance = 0.018850987432675045
+reflectance = 0.058183240540576525
+transmittance = 0.011669658886894085
+horizontal_ppfd = 1.0
+central_pair_resolved = false
+
+[[cases.bands]]
+id = "band_03"
+lower_nm = 420
+upper_nm = 430
+representative_nm = 424.3243243243243
+diffuse_reflectance = 0.018850987432675045
+reflectance = 0.058183240540576525
+transmittance = 0.011669658886894085
+horizontal_ppfd = 1.0
+central_pair_resolved = false
+
+[[cases.bands]]
+id = "band_04"
+lower_nm = 430
+upper_nm = 440
+representative_nm = 435.13513513513516
+diffuse_reflectance = 0.018850987432675045
+reflectance = 0.058183240540576525
+transmittance = 0.011669658886894085
+horizontal_ppfd = 1.0
+central_pair_resolved = false
+
+[[cases.bands]]
+id = "band_05"
+lower_nm = 440
+upper_nm = 450
+representative_nm = 445.94594594594594
+diffuse_reflectance = 0.018850987432675045
+reflectance = 0.058183240540576525
+transmittance = 0.011669658886894085
+horizontal_ppfd = 1.0
+central_pair_resolved = false
+
+[[cases.bands]]
+id = "band_06"
+lower_nm = 450
+upper_nm = 460
+representative_nm = 454.05405405405406
+diffuse_reflectance = 0.018850987432675045
+reflectance = 0.058183240540576525
+transmittance = 0.011669658886894085
+horizontal_ppfd = 1.0
+central_pair_resolved = false
+
+[[cases.bands]]
+id = "band_07"
+lower_nm = 460
+upper_nm = 470
+representative_nm = 464.8648648648649
+diffuse_reflectance = 0.018850987432675045
+reflectance = 0.058183240540576525
+transmittance = 0.011669658886894085
+horizontal_ppfd = 1.0
+central_pair_resolved = false
+
+[[cases.bands]]
+id = "band_08"
+lower_nm = 470
+upper_nm = 480
+representative_nm = 475.6756756756757
+diffuse_reflectance = 0.018850987432675045
+reflectance = 0.058183240540576525
+transmittance = 0.011669658886894085
+horizontal_ppfd = 1.0
+central_pair_resolved = false
+
+[[cases.bands]]
+id = "band_09"
+lower_nm = 480
+upper_nm = 490
+representative_nm = 483.7837837837838
+diffuse_reflectance = 0.018850987432675045
+reflectance = 0.058183240540576525
+transmittance = 0.011669658886894085
+horizontal_ppfd = 1.0
+central_pair_resolved = false
+
+[[cases.bands]]
+id = "band_10"
+lower_nm = 490
+upper_nm = 500
+representative_nm = 494.5945945945946
+diffuse_reflectance = 0.018850987432675045
+reflectance = 0.058183240540576525
+transmittance = 0.011669658886894085
+horizontal_ppfd = 1.0
+central_pair_resolved = false
+
+[[cases.bands]]
+id = "band_11"
+lower_nm = 500
+upper_nm = 510
+representative_nm = 505.4054054054054
+diffuse_reflectance = 0.018850987432675045
+reflectance = 0.058183240540576525
+transmittance = 0.011669658886894085
+horizontal_ppfd = 1.0
+central_pair_resolved = false
+
+[[cases.bands]]
+id = "band_12"
+lower_nm = 510
+upper_nm = 520
+representative_nm = 516.2162162162163
+diffuse_reflectance = 0.05475763016157989
+reflectance = 0.09265045955098544
+transmittance = 0.02064631956912022
+horizontal_ppfd = 1.0
+central_pair_resolved = true
+
+[[cases.bands]]
+id = "band_13"
+lower_nm = 520
+upper_nm = 530
+representative_nm = 524.3243243243244
+diffuse_reflectance = 0.09066427289048473
+reflectance = 0.12711767856139433
+transmittance = 0.0314183123877918
+horizontal_ppfd = 1.0
+central_pair_resolved = true
+
+[[cases.bands]]
+id = "band_14"
+lower_nm = 530
+upper_nm = 540
+representative_nm = 535.1351351351351
+diffuse_reflectance = 0.11579892280071814
+reflectance = 0.1512447318686806
+transmittance = 0.0439856373429085
+horizontal_ppfd = 1.0
+central_pair_resolved = true
+
+[[cases.bands]]
+id = "band_15"
+lower_nm = 540
+upper_nm = 550
+representative_nm = 540.5405405405405
+diffuse_reflectance = 0.1319569120287253
+reflectance = 0.1667549804233646
+transmittance = 0.04937163375224418
+horizontal_ppfd = 1.0
+central_pair_resolved = true
+
+[[cases.bands]]
+id = "band_16"
+lower_nm = 550
+upper_nm = 560
+representative_nm = 554.0540540540541
+diffuse_reflectance = 0.14991023339317774
+reflectance = 0.18398858992856906
+transmittance = 0.060143626570915654
+horizontal_ppfd = 1.0
+central_pair_resolved = true
+
+[[cases.bands]]
+id = "band_17"
+lower_nm = 560
+upper_nm = 570
+representative_nm = 564.8648648648649
+diffuse_reflectance = 0.13734290843806105
+reflectance = 0.17192506327492593
+transmittance = 0.052962298025134635
+horizontal_ppfd = 1.0
+central_pair_resolved = true
+
+[[cases.bands]]
+id = "band_18"
+lower_nm = 570
+upper_nm = 580
+representative_nm = 575.6756756756756
+diffuse_reflectance = 0.11579892280071814
+reflectance = 0.1512447318686806
+transmittance = 0.04578096947935362
+horizontal_ppfd = 1.0
+central_pair_resolved = true
+
+[[cases.bands]]
+id = "band_19"
+lower_nm = 580
+upper_nm = 590
+representative_nm = 583.7837837837837
+diffuse_reflectance = 0.10502692998204667
+reflectance = 0.1409045661655579
+transmittance = 0.04039497307001794
+horizontal_ppfd = 1.0
+central_pair_resolved = true
+
+[[cases.bands]]
+id = "band_20"
+lower_nm = 590
+upper_nm = 600
+representative_nm = 594.5945945945946
+diffuse_reflectance = 0.09245960502692999
+reflectance = 0.1288410395119148
+transmittance = 0.03680430879712748
+horizontal_ppfd = 1.0
+central_pair_resolved = true
+
+[[cases.bands]]
+id = "band_21"
+lower_nm = 600
+upper_nm = 610
+representative_nm = 605.4054054054054
+diffuse_reflectance = 0.08168761220825854
+reflectance = 0.11850087380879212
+transmittance = 0.03321364452423692
+horizontal_ppfd = 1.0
+central_pair_resolved = true
+
+[[cases.bands]]
+id = "band_22"
+lower_nm = 610
+upper_nm = 620
+representative_nm = 616.2162162162163
+diffuse_reflectance = 0.06732495511669659
+reflectance = 0.10471398620462855
+transmittance = 0.027827648114901238
+horizontal_ppfd = 1.0
+central_pair_resolved = true
+
+[[cases.bands]]
+id = "band_23"
+lower_nm = 620
+upper_nm = 630
+representative_nm = 624.3243243243244
+diffuse_reflectance = 0.06373429084380611
+reflectance = 0.10126726430358768
+transmittance = 0.026032315978456122
+horizontal_ppfd = 1.0
+central_pair_resolved = true
+
+[[cases.bands]]
+id = "band_24"
+lower_nm = 630
+upper_nm = 640
+representative_nm = 637.8378378378378
+diffuse_reflectance = 0.05296229802513465
+reflectance = 0.090927098600465
+transmittance = 0.022441651705565557
+horizontal_ppfd = 1.0
+central_pair_resolved = true
+
+[[cases.bands]]
+id = "band_25"
+lower_nm = 640
+upper_nm = 650
+representative_nm = 645.9459459459459
+diffuse_reflectance = 0.04398563734290843
+reflectance = 0.08231029384786276
+transmittance = 0.018850987432675104
+horizontal_ppfd = 1.0
+central_pair_resolved = true
+
+[[cases.bands]]
+id = "band_26"
+lower_nm = 650
+upper_nm = 660
+representative_nm = 656.7567567567568
+diffuse_reflectance = 0.0296229802513465
+reflectance = 0.06852340624369921
+transmittance = 0.011669658886894085
+horizontal_ppfd = 1.0
+central_pair_resolved = true
+
+[[cases.bands]]
+id = "band_27"
+lower_nm = 660
+upper_nm = 670
+representative_nm = 664.8648648648648
+diffuse_reflectance = 0.020646319569120285
+reflectance = 0.05990660149109697
+transmittance = 0.009874326750448859
+horizontal_ppfd = 1.0
+central_pair_resolved = true
+
+[[cases.bands]]
+id = "band_28"
+lower_nm = 670
+upper_nm = 680
+representative_nm = 675.6756756756756
+diffuse_reflectance = 0.020646319569120285
+reflectance = 0.05990660149109697
+transmittance = 0.009874326750448859
+horizontal_ppfd = 1.0
+central_pair_resolved = true
+
+[[cases.bands]]
+id = "band_29"
+lower_nm = 680
+upper_nm = 690
+representative_nm = 683.7837837837837
+diffuse_reflectance = 0.03859964093357271
+reflectance = 0.07714021099630143
+transmittance = 0.017055655296229877
+horizontal_ppfd = 1.0
+central_pair_resolved = true
+
+[[cases.bands]]
+id = "band_30"
+lower_nm = 690
+upper_nm = 700
+representative_nm = 694.5945945945946
+diffuse_reflectance = 0.13734290843806105
+reflectance = 0.17192506327492593
+transmittance = 0.058348294434470316
+horizontal_ppfd = 1.0
+central_pair_resolved = false

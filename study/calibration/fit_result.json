@@ -1,0 +1,94 @@
+{
+  "status": "direct coupled model fits, finite numerical search",
+  "target": "equal-weight calendar-date whole-fruit dry mass at five sampling dates, g DW per attached fruit",
+  "fitted": [
+    "vmax",
+    "transport_clock"
+  ],
+  "vmax": 0.00515,
+  "clock": 0.025,
+  "rmse": 1.461991630607205,
+  "old_vmax": 0.005224,
+  "old_clock": 0.1886,
+  "old_rmse": 6.967628259020007,
+  "trials": 14,
+  "folder_name": "v0.00515000_s0.0250000",
+  "target_dates": [
+    "2000-07-30",
+    "2000-09-01",
+    "2000-09-22",
+    "2000-10-14",
+    "2000-11-04"
+  ],
+  "target_g": [
+    6.054191,
+    10.968335,
+    13.574968,
+    16.352528,
+    19.087356
+  ],
+  "predicted_g": [
+    6.3461925666867876,
+    10.096215603790883,
+    12.475047547474244,
+    14.697696337487656,
+    16.65981657694256
+  ],
+  "prior_predicted_g": [
+    3.944431668413167,
+    5.538847847014699,
+    6.6558211619257435,
+    7.886361046774888,
+    9.639698790347081
+  ],
+  "jacobian_at": [
+    0.00515,
+    0.025
+  ],
+  "scaled_jacobian_singular_values": [],
+  "scaled_jacobian_condition": null,
+  "scaled_sensitivity_col_cosine": null,
+  "derivative_method": [
+    "one sided",
+    "unavailable"
+  ],
+  "excluded_trials": 13,
+  "post_sampling_failures": 7,
+  "local_sensitivities": {
+    "vmax": {
+      "method": "one sided",
+      "nominal_step": 3.5e-05,
+      "bracketing_parameter_pairs": [
+        [
+          0.005115,
+          0.025
+        ],
+        [
+          0.00515,
+          0.025
+        ]
+      ],
+      "dry_mass_derivative_by_date": [
+        2069.2295122972605,
+        1490.0276042848425,
+        1445.7707623395345,
+        1356.1343910949406,
+        -526.0843568420985
+      ]
+    },
+    "transport_clock": {
+      "method": "unavailable",
+      "nominal_step": 0.00105,
+      "bracketing_parameter_pairs": [],
+      "dry_mass_derivative_by_date": null
+    }
+  },
+  "lowest_rmse_among_completed_seasons": {
+    "vmax": 0.0058,
+    "clock": 0.12,
+    "rmse": 1.9208536911876444,
+    "harvested_fruit": 26,
+    "completed_seasons_checked": 3,
+    "folder_name": "v0.00580000_s0.1200000"
+  }
+}

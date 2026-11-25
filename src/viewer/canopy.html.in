@@ -1,0 +1,387 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>CitrusFSPM</title>
+<style>
+/* The tree is the main artifact. All fonts and rendering assets work offline. */
+:root{--ink:#1d1d1f;--muted:#6e6e73;--line:#dedee2;--blue:#0066cc;--blue-dark:#0066cc;--paper:#f5f5f7;--white:#fff;--stage:#fff;--stage-ink:#1d1d1f;--stage-muted:#62676e;--stage-line:#d9dde1;--stage-button:#f0f1f3}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:60px}
+body{margin:0;background:var(--paper);color:var(--ink);font:14px/1.5 system-ui,-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo",sans-serif;-webkit-font-smoothing:antialiased}
+button,select,input{font:inherit}
+button,a,select,input{ -webkit-tap-highlight-color:transparent }
+a{color:var(--blue);text-decoration:none}
+a:hover{text-decoration:underline}
+button,select{min-height:44px;border:1px solid var(--line);border-radius:10px;background:var(--white);color:var(--ink);padding:9px 15px}
+button{cursor:pointer;transition:background .15s,transform .12s}
+button:active{transform:scale(.97)}
+button:hover{background:var(--paper)}
+button.primary{background:var(--blue);border-color:var(--blue);color:var(--white);border-radius:999px}
+button.primary:hover{background:#0071e3}
+button:disabled,select:disabled{opacity:.42;cursor:default;transform:none}
+:focus-visible{outline:3px solid #0071e3;outline-offset:4px}
+select{width:100%;max-width:100%;text-overflow:ellipsis}
+input[type=range]{accent-color:var(--blue);cursor:pointer;min-width:0;min-height:36px}
+input[type=range]:disabled{cursor:default}
+p{margin:0}
+h1,h2,h3{font-weight:600;letter-spacing:-.035em}
+.site-header{height:56px;background:var(--white);border-bottom:1px solid #ececee}
+.nav-inner{max-width:1440px;padding:0 40px;height:100%;margin:auto;display:flex;align-items:center;justify-content:space-between;gap:24px}
+.wordmark{color:var(--ink);font-size:19px;font-weight:600;letter-spacing:-.7px}
+.site-nav{display:flex;align-items:center;gap:28px;font-size:12px}
+.site-nav a{color:var(--muted);padding:12px 0}
+.hero{text-align:center;background:var(--white);padding:24px 24px 28px}
+.eyebrow{font-size:11px;font-weight:600;letter-spacing:.12em;color:var(--muted);text-transform:uppercase}
+h1{font-size:48px;line-height:1.1;margin:7px 0 8px;letter-spacing:-1.7px}
+.subtitle{font-size:19px;line-height:1.45;letter-spacing:-.45px}
+.notice{max-width:880px;margin:12px auto 0;color:var(--muted);font-size:11px;line-height:1.6}
+.workspace{background:var(--stage);color:var(--stage-ink)}
+.stage-heading{max-width:1440px;margin:auto;padding:22px 40px 0;display:flex;align-items:center;justify-content:space-between;gap:16px}
+.date-label{color:var(--stage-muted);font-size:10px;letter-spacing:.12em}
+.date{font-size:25px;font-weight:600;letter-spacing:-.7px;font-variant-numeric:tabular-nums;line-height:1.35}
+.geometry-time{font-size:11px;color:var(--stage-muted);margin-top:5px}.playback-controls{display:flex;align-items:center;flex-wrap:wrap;gap:10px;margin-top:18px;font-size:12px;color:var(--stage-muted)}.playback-controls input[type=number]{width:76px;min-height:44px;padding:8px 10px;border:1px solid var(--stage-line);border-radius:10px;background:var(--stage-button);color:var(--stage-ink)}.playback-controls select{width:148px;min-height:44px;background:var(--stage-button);color:var(--stage-ink);border-color:var(--stage-line)}.day-night-toggle{display:flex;align-items:center;gap:9px;margin-left:12px;min-height:44px;cursor:pointer}.day-night-toggle input{width:17px;height:17px;accent-color:var(--blue-dark)}.playback-readout{font-size:10px;color:var(--stage-muted);margin-top:10px;line-height:1.6}
+.counts{font-size:12px;color:var(--stage-muted);margin-top:4px}
+.stage-actions{display:flex;flex-wrap:wrap;justify-content:flex-end;align-items:center;gap:8px}
+.stage-actions button{border-radius:999px;background:var(--stage-button);border-color:transparent;color:var(--stage-ink);font-size:12px;padding:9px 18px}
+.stage-actions button:hover{background:#e0e4e8}
+.stage-actions button:first-child{background:var(--stage-ink);color:var(--white)}
+.stage-actions a{color:var(--blue-dark);font-size:12px;margin-left:10px;min-height:44px;display:flex;align-items:center}
+.stage-legend{max-width:1440px;margin:12px auto 0;padding:0 40px;display:flex;align-items:center;gap:12px;color:var(--stage-muted);font-size:10px}.stage-legend[hidden],#stage-colour-swatch[hidden]{display:none}#stage-colour-swatch{display:block;flex:0 0 80px;height:4px;border-radius:3px;background:linear-gradient(90deg,#192c79,#279b8c,#f0d35a)}
+.view{position:relative;min-width:0;max-width:1600px;margin:auto;background:#fff}
+#canvas{width:100%;height:clamp(420px,57vh,740px);display:block;touch-action:none}
+.mode{position:absolute;left:40px;top:12px;color:var(--stage-muted);font-size:11px;pointer-events:none}
+.view-bottom{position:absolute;bottom:17px;left:40px;right:40px;display:flex;align-items:flex-end;justify-content:space-between;gap:16px;pointer-events:none;color:var(--stage-muted)}
+.scale{font-size:11px;font-variant-numeric:tabular-nums}
+.scale:before{content:"";display:block;width:40px;border:1px solid currentColor;border-top:0;height:5px;margin-bottom:7px;opacity:.65}
+.status{font-size:10px;text-align:right}
+.mode,.view-bottom>div{color:#535b64;background:rgba(255,255,255,.88);border-radius:7px;padding:6px 9px;text-shadow:none}
+.loading{position:absolute;inset:0;display:grid;place-items:center;background:var(--stage);font-size:15px;z-index:3}
+.loading[hidden]{display:none}
+.timeline{max-width:1440px;margin:auto;padding:0 40px 24px}
+.timeline-main{display:flex;align-items:center;gap:18px;padding-top:14px;border-top:1px solid var(--stage-line)}
+.timeline-main input{flex:1;min-width:60px;accent-color:var(--blue-dark)}
+.timeline button{border-radius:999px;min-width:88px;font-size:12px}
+.timeline button:not(.primary){background:var(--stage-button);border-color:transparent;color:var(--stage-ink)}
+#frame-label{color:var(--stage-muted);font-size:11px;white-space:nowrap;font-variant-numeric:tabular-nums}
+.events{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
+.events:empty{display:none}
+.events button{font-size:10px;padding:5px 11px;min-height:32px;color:var(--stage-muted)!important;background:transparent!important;border:1px solid var(--stage-line)!important}
+.events button[aria-current=true]{border-color:var(--blue-dark)!important;color:var(--blue-dark)!important}
+.interaction-hint{margin-top:13px;font-size:10px;color:var(--stage-muted);text-align:center}
+.data-section{max-width:1280px;margin:auto;padding:44px 40px 48px}
+.section-heading{display:flex;align-items:baseline;justify-content:space-between;gap:20px;margin-bottom:24px}
+h2{font-size:28px;line-height:1.25;margin:0}
+.section-heading p{font-size:12px;color:var(--muted)}
+.metrics{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px}
+.metric{border-left:1px solid var(--line);padding-left:24px}
+.metric:first-child{border-left:0;padding-left:0}
+.metric span{display:block;font-size:11px;color:var(--muted);margin-bottom:8px}
+.metric strong{font-size:32px;font-weight:600;letter-spacing:-1px;font-variant-numeric:tabular-nums}
+.metric small{font-size:13px;color:var(--muted);margin-left:6px}
+.controls-section{background:var(--white);padding:48px 40px 56px}
+.controls-inner{max-width:1200px;margin:auto}
+.controls-grid{display:grid;grid-template-columns:1fr 1fr 1.2fr;gap:32px}
+.control-panel{min-width:0}
+.control-panel+.control-panel{border-left:1px solid var(--line);padding-left:32px}
+h3{font-size:17px;margin:0 0 22px;letter-spacing:-.3px}
+.field{margin:0 0 18px}
+.field:last-child{margin-bottom:0}
+.field label{display:flex;justify-content:space-between;gap:12px;font-size:12px;font-weight:600;margin-bottom:7px}
+.field input[type=range]{width:100%;margin:0}
+.help{font-size:11px;line-height:1.65;color:var(--muted);margin-top:8px}
+.row{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+#focus{margin-top:10px;width:100%;color:var(--blue);background:var(--paper);border:0}
+#inspector{font-size:12px;line-height:1.85;overflow-wrap:anywhere}
+#inspector>div{padding:3px 0;border-bottom:1px solid #f0f0f2}
+.source-empty{color:var(--muted)}
+.back-to-tree{font-size:12px;white-space:nowrap}
+details{font-size:12px;margin-top:16px}
+summary{cursor:pointer;color:var(--blue);padding:5px 0}
+pre{white-space:pre-wrap;overflow-wrap:anywhere;font-size:10px;max-height:230px;overflow:auto;background:var(--paper);padding:12px;border-radius:8px}
+footer{max-width:1280px;margin:auto;padding:32px 40px 42px;color:var(--muted);font-size:11px;line-height:1.7}
+footer p+p{margin-top:9px}
+footer strong{font-weight:600;color:#515155}
+.footer-brand{margin-top:26px;border-top:1px solid var(--line);padding-top:16px;display:flex;justify-content:space-between;gap:16px;font-size:10px}
+.footer-brand strong{font-size:12px}
+.error{color:#b1321f}
+/* This gradient encodes measured values; it is not decorative stage lighting. */
+#light-legend{font-size:10px;background:linear-gradient(90deg,#192c79,#279b8c,#f0d35a);color:white;padding:4px 8px;border-radius:4px;margin-top:8px}
+#light-legend[hidden]{display:none}
+
+.wood-actions{display:flex;flex-wrap:wrap;gap:8px}#wood-stage-legend[hidden]{display:none}#wood-colour-swatch{display:block;flex:0 0 180px;height:29px}#wood-colour-swatch svg{width:180px;height:29px}#wood-colour-swatch[hidden]{display:none}.wood-carbon-panel{margin-top:32px;padding-top:28px;border-top:1px solid var(--line)}.wood-carbon-panel .section-heading{margin-bottom:9px;align-items:center}.wood-carbon-panel h3{margin:0}.wood-carbon-panel button{font-size:11px;min-height:44px}.wood-carbon-values{display:flex;gap:12px 24px;flex-wrap:wrap;margin-top:13px;font-size:12px}.wood-carbon-values span:before{content:"";display:inline-block;width:9px;height:9px;margin-right:7px;border-radius:2px;background:var(--segment-color)}.wood-total-bar{display:flex;width:100%;height:22px;border-radius:5px;overflow:hidden;background:var(--paper);margin:14px 0 5px}.wood-total-bar>span{min-width:0}.wood-axis-table{width:100%;border-collapse:collapse;font-size:11px;margin-top:12px;font-variant-numeric:tabular-nums}.wood-axis-table th,.wood-axis-table td{text-align:right;padding:8px 6px;border-bottom:1px solid var(--line)}.wood-axis-table th:first-child,.wood-axis-table td:first-child{text-align:left}.wood-axis-scroll{overflow:auto;max-height:320px}.wood-axis-table button{background:none;border:0;color:var(--blue);padding:4px 0}.wood-axis-bar{height:6px;background:var(--paper);border-radius:3px;min-width:70px}.wood-axis-bar span{display:block;height:100%;border-radius:3px}.wood-carbon-panel [hidden]{display:none}
+@media(min-width:1600px){.mode{left:calc((100% - 1360px)/2)}.view-bottom{left:calc((100% - 1360px)/2);right:calc((100% - 1360px)/2)}}
+@media(max-width:900px){.nav-inner,.stage-heading{padding-left:24px;padding-right:24px}.timeline{padding-left:24px;padding-right:24px}.mode{left:24px}.view-bottom{left:24px;right:24px}.data-section,.controls-section,footer{padding-left:24px;padding-right:24px}.controls-grid{grid-template-columns:1fr 1fr;gap:28px}.source-panel{grid-column:1/-1;border-left:0!important;border-top:1px solid var(--line);padding:24px 0 0!important}.controls-grid h3{margin-bottom:16px}.metrics{gap:16px}.metric{padding-left:16px}.metric strong{font-size:28px}.stage-actions a{display:none}}
+@media(max-width:600px){.wood-carbon-panel .section-heading{align-items:flex-start;gap:12px}.wood-carbon-values{gap:9px 16px;font-size:11px}.wood-axis-table{font-size:10px}#wood-stage-legend{flex-wrap:wrap}#wood-colour-swatch{flex-basis:180px}.geometry-time{width:100%;font-size:10px;margin-top:-3px}.playback-controls{gap:8px;font-size:11px}.day-night-toggle{margin-left:0;width:100%}.playback-readout{font-size:9px}.playback-controls input[type=number]{width:64px}.playback-controls select{width:140px}.stage-legend{padding:0 20px;font-size:9px;gap:10px}#stage-colour-swatch{flex-basis:45px}html{scroll-padding-top:12px}.site-header{height:50px}.nav-inner{padding:0 20px}.wordmark{font-size:17px}.site-nav{gap:20px;font-size:11px}.site-nav .nav-data{display:none}.hero{padding:23px 24px 24px}h1{font-size:36px;letter-spacing:-1px}.eyebrow{font-size:9px}.subtitle{font-size:16px}.notice{font-size:10px;max-width:340px;margin-top:10px}.stage-heading{padding:21px 20px 0;align-items:flex-start;flex-direction:column;gap:14px}.stage-date{display:flex;align-items:baseline;flex-wrap:wrap;column-gap:16px}.date-label{display:none}.date{font-size:22px}
+.counts{font-size:11px;margin:0}.stage-actions{justify-content:flex-start;gap:7px;width:100%}.stage-actions button{padding:8px 14px;min-height:44px;font-size:11px;flex:1}.mode{left:20px;top:15px;font-size:10px}#canvas{height:clamp(340px,49vh,510px)}.view-bottom{left:20px;right:20px;bottom:15px;gap:10px}.scale{font-size:9px}.status{font-size:9px;white-space:nowrap}.timeline{padding:0 20px 21px}.timeline-main{gap:10px}.timeline button{min-width:64px;min-height:44px;padding:8px 12px;font-size:11px}#frame-label{font-size:10px}.events{gap:6px;flex-wrap:nowrap;overflow-x:auto;margin-top:14px;padding-bottom:5px}.events button{white-space:nowrap;min-height:44px;flex:0 0 auto}.interaction-hint{font-size:9px;margin-top:9px}.data-section{padding:32px 24px 36px}.section-heading{margin-bottom:24px;gap:12px;align-items:flex-start}.section-heading p{font-size:10px;max-width:130px;text-align:right}h2{font-size:23px}.metrics{grid-template-columns:1fr 1fr;gap:26px 18px}.metric{border-left:0;padding:0}.metric span{font-size:10px;margin-bottom:5px}.metric strong{font-size:29px}.metric small{font-size:11px}.controls-section{padding:36px 24px 40px}.controls-grid{grid-template-columns:1fr;gap:28px}.control-panel+.control-panel{border-left:0;border-top:1px solid var(--line);padding:25px 0 0}.source-panel{grid-column:auto}.field label{font-size:12px}.help{font-size:11px}.back-to-tree{font-size:11px}footer{padding:27px 24px 32px;font-size:10px}.footer-brand{flex-direction:column;gap:3px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}button{transition:none}}
+.solar-section{background:#fff;border-top:1px solid var(--line);padding:28px 40px 34px}
+.solar-inner{max-width:1280px;margin:0 auto;display:grid;grid-template-columns:210px minmax(230px,1fr) minmax(250px,1fr);gap:clamp(22px,4vw,56px);align-items:center}
+.solar-compass{display:block;width:100%;max-width:210px;height:auto}
+.solar-heading h2{margin:0 0 4px;font-size:24px;letter-spacing:-.025em}
+.solar-site{margin:0 0 18px;color:var(--muted);font-variant-numeric:tabular-nums}
+.solar-heading .help{margin:8px 0 0;max-width:42ch}
+.solar-date{margin:0;font-weight:650;font-variant-numeric:tabular-nums}
+.solar-readout{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:14px 0}
+.solar-events{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;border-top:1px solid var(--line);padding-top:12px;margin:14px 0 0}
+.solar-events dt,.solar-readout dt{color:var(--muted);font-size:11px}
+.solar-events dd,.solar-readout dd{margin:2px 0 0;font-weight:650;font-variant-numeric:tabular-nums}
+.solar-hour{display:block;font-weight:650}.solar-hour span{font-weight:400;color:var(--muted);display:block}
+.solar-hour-input{width:100%;margin:10px 0 0;accent-color:var(--blue)}
+@media(max-width:850px){.solar-inner{grid-template-columns:175px minmax(0,1fr);gap:18px 26px}.solar-values{grid-column:2}.solar-compass{grid-row:span 2}}
+@media(max-width:540px){.solar-section{padding:24px}.solar-inner{grid-template-columns:minmax(0,1fr);gap:13px}.solar-heading{grid-row:1}.solar-values{grid-column:1}.solar-compass{grid-row:2;justify-self:center;max-width:190px}.solar-site{margin-bottom:9px}}
+
+#leaf-ppfd-availability:empty{display:none}
+#stage-colour-swatch{display:grid;height:auto;flex:0 0 min(170px,42%);color:var(--stage-muted);gap:3px;background:none}
+.ppfd-scale-bar{height:5px;border-radius:3px;background:linear-gradient(90deg,#192c79,#279b8c,#f0d35a)}
+.ppfd-ticks{display:flex;justify-content:space-between;gap:5px;font-variant-numeric:tabular-nums}
+.ppfd-unit{text-align:center}
+#show-leaf-ppfd[aria-pressed=true]{color:var(--blue);border-color:var(--blue)}
+#show-leaf-temperature[aria-pressed=true]{color:var(--blue);border-color:var(--blue)}
+#temperature-swatch{display:grid;flex:0 0 min(170px,42%);gap:3px}
+#temperature-swatch[hidden]{display:none}
+.temperature-scale-bar{height:5px;border-radius:3px;background:linear-gradient(90deg,#3054ac,#efbd55,#af302d);background:linear-gradient(90deg in srgb-linear,#3054ac,#efbd55,#af302d)}
+
+/* Each native disclosure remains independently keyboard-operable when closed. */
+.viewer-layout{max-width:1840px;margin:0 auto;padding:24px 24px 0;display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:20px;align-items:start}
+.viewer-main{min-width:0;display:grid;gap:18px}
+.viewer-panel{margin:0;background:var(--white);border:1px solid var(--line);border-radius:14px;min-width:0}
+.panel-toggle{min-height:48px;padding:13px 18px;color:var(--ink);font-size:13px;font-weight:600;list-style:none;display:flex;align-items:center;gap:10px;border-radius:14px}
+.panel-toggle::-webkit-details-marker{display:none}
+.panel-toggle:before{content:"";width:7px;height:7px;border-right:1.5px solid currentColor;border-bottom:1.5px solid currentColor;transform:rotate(-45deg);transition:transform .15s;flex:none;margin-right:2px}
+.viewer-panel[open]>.panel-toggle:before{transform:rotate(45deg)}
+.viewer-panel[open]>.panel-toggle{border-bottom:1px solid var(--line);border-radius:14px 14px 0 0}
+.panel-toggle:hover{background:var(--paper)}
+.panel-toggle:focus-visible{outline-offset:3px}
+.panel-toggle-state{margin-left:auto;color:var(--muted);font-size:11px;font-weight:400}
+.panel-toggle-state:after{content:"Show"}
+.viewer-panel[open]>.panel-toggle .panel-toggle-state:after{content:"Hide"}
+.settings-panel{width:304px;position:sticky;top:16px}
+.settings-panel:not([open]){width:132px}
+.settings-panel .controls-section{padding:22px 18px 24px;background:transparent;max-height:calc(100vh - 96px);overflow:auto;scrollbar-gutter:stable}
+.settings-panel .controls-inner{max-width:none}
+.settings-panel .section-heading{display:block;margin-bottom:22px}
+.settings-panel h2{font-size:19px;letter-spacing:-.4px}
+.settings-panel .back-to-tree{display:inline-block;margin-top:7px;font-size:11px}
+.settings-panel .controls-grid{display:grid;grid-template-columns:minmax(0,1fr);gap:24px}
+.settings-panel .control-panel+.control-panel{border-left:0;border-top:1px solid var(--line);padding:22px 0 0}
+.settings-panel .source-panel{grid-column:auto}
+.settings-panel h3{font-size:15px;margin-bottom:16px}
+.settings-panel .field label{flex-wrap:wrap;gap:3px 8px}
+.settings-panel .field label span{font-weight:400;color:var(--muted)}
+.settings-panel select{font-size:12px;padding-left:10px;padding-right:25px}
+.settings-panel .help{font-size:10px}
+/* Source records and summary values share an independent right disclosure. */
+.records-panel{width:340px;position:sticky;top:16px}
+.records-panel:not([open]){width:132px}
+.records-body{padding:22px 20px 24px;max-height:calc(100vh - 96px);overflow:auto;scrollbar-gutter:stable;min-width:0}
+.records-panel h2,.records-panel h3{font-size:19px;line-height:1.3;letter-spacing:-.4px;margin:0 0 14px}
+.records-panel .section-heading{display:block;margin-bottom:18px}
+.records-panel .section-heading p{font-size:11px;max-width:none;text-align:left;margin-top:6px}
+.records-panel .data-section{max-width:none;margin:24px 0 0;padding:22px 0 0;border-top:1px solid var(--line)}
+.records-panel .metrics{grid-template-columns:repeat(2,minmax(0,1fr));gap:20px 12px}
+.records-panel .metric{min-width:0;padding:0;border:0}
+.records-panel .metric span{font-size:10px;margin-bottom:5px}
+.records-panel .metric strong{font-size:25px;letter-spacing:-.7px;overflow-wrap:anywhere}
+.records-panel .metric small{font-size:11px;margin-left:4px}
+.records-panel .wood-carbon-panel{margin-top:24px;padding-top:22px}
+.records-panel .wood-actions{margin-top:12px;gap:7px}
+.records-panel .wood-actions button{flex:1;padding:8px 10px}
+.records-panel .wood-carbon-values{gap:8px 14px;font-size:11px}
+.records-panel .help{font-size:10px;overflow-wrap:anywhere}
+.records-panel svg,.records-panel canvas,.records-panel img{max-width:100%}
+.records-panel #wood-axis-details>summary{min-height:44px;display:flex;align-items:center}
+.viewer-main .workspace{border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.viewer-main .stage-heading{padding:22px 24px 0;align-items:flex-start;flex-wrap:wrap}
+.viewer-main .stage-actions{justify-content:flex-start}
+.viewer-main .stage-actions a{margin-left:4px}
+.viewer-main .stage-legend{padding-left:24px;padding-right:24px}
+.viewer-main .timeline{padding-left:24px;padding-right:24px}
+.viewer-main .mode{left:24px}
+.viewer-main .view-bottom{left:24px;right:24px}
+.viewer-main #canvas{height:clamp(410px,55vh,680px)}
+.sun-panel .solar-section{border:0;background:transparent;padding:19px 24px 23px}
+.sun-panel .solar-inner{max-width:none;grid-template-columns:155px minmax(0,1fr) minmax(0,1fr);gap:22px;align-items:center}
+.sun-panel .solar-compass{max-width:155px}
+.sun-panel .solar-heading h2{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+.sun-panel .solar-site{font-size:12px;margin-bottom:12px;overflow-wrap:anywhere}
+.sun-panel .solar-heading .help{max-width:none;font-size:10px}
+.sun-panel .solar-values .help{font-size:10px}
+.sun-panel .solar-date{font-size:12px}
+.sun-panel .solar-readout{margin:10px 0;gap:10px}
+.sun-panel .solar-events{margin-top:10px;padding-top:10px;gap:8px}
+.solar-hour-input[type=time]{display:block;width:148px;max-width:100%;min-height:44px;padding:8px 12px;margin:8px 0 0;border:1px solid var(--line);border-radius:9px;background:var(--white);color:var(--ink);font-size:17px;font-variant-numeric:tabular-nums}
+.solar-hour-input[type=time]:disabled{background:var(--paper);color:var(--muted)}
+.sun-panel .solar-hour{font-size:12px}
+.sun-panel .solar-hour span{font-size:11px;margin-top:3px}
+@media(min-width:1200px) and (max-width:1400px){.settings-panel{width:260px}.records-panel{width:300px}.viewer-layout{padding-left:18px;padding-right:18px;gap:16px}}
+@media(min-width:901px) and (max-width:1199px){.viewer-layout{grid-template-columns:auto minmax(0,1fr);padding:18px 18px 0;gap:16px}.settings-panel{width:260px}.records-panel,.records-panel:not([open]){grid-column:2;width:100%;position:static}.records-body{max-height:none;overflow:visible}.sun-panel .solar-inner{grid-template-columns:140px minmax(0,1fr);gap:14px 20px}.sun-panel .solar-compass{grid-row:span 2;max-width:140px}.sun-panel .solar-values{grid-column:2}.sun-panel .solar-heading{grid-row:auto}.viewer-main .date{font-size:23px}.viewer-main .stage-heading{gap:13px}}
+@media(min-width:1200px) and (max-width:1400px){.sun-panel .solar-inner{grid-template-columns:130px minmax(0,1fr);gap:14px 20px}.sun-panel .solar-compass{grid-row:span 2;max-width:130px}.sun-panel .solar-values{grid-column:2}}
+@media(max-width:900px){.viewer-layout{grid-template-columns:minmax(0,1fr);padding:18px 20px 0;gap:14px}.viewer-main{gap:14px}.settings-panel,.settings-panel:not([open]),.records-panel,.records-panel:not([open]){width:100%;position:static}.records-body{max-height:none;overflow:visible;padding:20px 22px 24px}.settings-panel .controls-section{max-height:none;overflow:visible;padding:20px 22px 24px}.settings-panel .controls-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:24px}.settings-panel .control-panel+.control-panel{border-top:0;padding-top:0}.settings-panel .source-panel{grid-column:1/-1;border-top:1px solid var(--line);padding-top:22px}.settings-panel .section-heading{display:flex;align-items:center;margin-bottom:20px}.settings-panel .back-to-tree{margin:0}.sun-panel .solar-inner{grid-template-columns:150px minmax(0,1fr) minmax(0,1fr);gap:18px}.sun-panel .solar-compass{grid-row:auto;max-width:150px}.sun-panel .solar-values{grid-column:auto}}
+@media(max-width:650px){.records-body{padding:20px 16px 22px}.viewer-layout{padding:12px 12px 0;gap:12px}.viewer-main{gap:12px}.panel-toggle{min-height:46px;padding:12px 15px}.sun-panel .solar-section{padding:16px}.sun-panel .solar-inner{grid-template-columns:130px minmax(0,1fr);gap:15px}.sun-panel .solar-compass{grid-row:1;grid-column:1;max-width:130px;align-self:center}.sun-panel .solar-heading{grid-row:1;grid-column:2}.sun-panel .solar-values{grid-column:1/-1}.sun-panel .solar-site{font-size:11px;margin-bottom:10px}.sun-panel .solar-hour{font-size:11px}.sun-panel .solar-hour-input{width:135px}.sun-panel .solar-readout{display:inline-grid;width:48%;margin-right:2%;vertical-align:top}.sun-panel .solar-events{display:inline-grid;width:48%;margin-top:10px;padding-top:0;border-top:0;vertical-align:top}.sun-panel .solar-events dd,.sun-panel .solar-readout dd{font-size:12px}.sun-panel .solar-events dt,.sun-panel .solar-readout dt{font-size:9px}.sun-panel .solar-values>.help:last-child{margin-top:0}.settings-panel .controls-section{padding:20px 16px 22px}.settings-panel .controls-grid{grid-template-columns:minmax(0,1fr);gap:22px}.settings-panel .control-panel+.control-panel{border-top:1px solid var(--line);padding-top:22px}.settings-panel .source-panel{grid-column:auto}.viewer-main .stage-heading{padding:20px 16px 0}.viewer-main .stage-legend{padding-left:16px;padding-right:16px}.viewer-main .timeline{padding-left:16px;padding-right:16px}.viewer-main .mode{left:16px}.viewer-main .view-bottom{left:16px;right:16px}.viewer-main #canvas{height:clamp(330px,49vh,510px)}.viewer-main .date{font-size:21px}.viewer-main .stage-actions button{padding-left:10px;padding-right:10px}.viewer-main .status{white-space:normal}}
+@media(max-width:360px){.sun-panel .solar-inner{grid-template-columns:105px minmax(0,1fr);gap:10px}.sun-panel .solar-compass{max-width:105px}.sun-panel .solar-hour-input{width:120px}.viewer-main .stage-actions{gap:5px}.viewer-main .stage-actions button{padding-left:8px;padding-right:8px}}
+@media(prefers-reduced-motion:reduce){.panel-toggle:before{transition:none}}
+
+.cracking-demo{margin:16px 24px 0;padding:16px;border:1px solid #e2d9ce;border-radius:12px;background:#fdfbf7;color:var(--ink);font-size:12px}
+.cracking-demo[hidden],.cracking-demo [hidden]{display:none}
+.cracking-demo header{display:flex;flex-wrap:wrap;align-items:baseline;gap:3px 14px;margin-bottom:8px}
+.cracking-demo h2{margin:0;font-size:21px}
+.cracking-demo header p,.cracking-caption,.cracking-footnote{color:#655849;line-height:1.45}
+.cracking-body{display:grid;grid-template-columns:155px minmax(0,1fr);align-items:center;gap:16px}
+.cracking-figure{margin:0;text-align:center}
+.cracking-figure canvas{display:block;width:100%;max-width:180px;height:auto;margin:auto}
+.cracking-caption{display:flex;justify-content:center;flex-wrap:wrap;gap:2px 9px;font-size:10px}
+.cracking-caption span:before{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--tissue-colour);border:1px solid #9b7e4c;margin-right:3px}
+.cracking-controls input{display:block;width:100%;margin:2px 0}
+.cracking-events{display:flex;gap:5px;flex-wrap:wrap;margin:3px 0 8px}
+.cracking-events button{border:1px solid #e2d9ce;border-radius:7px;background:var(--white);min-height:36px;padding:4px 8px;font-size:11px}
+.cracking-events button[aria-current=true]{background:#fff0dd;border-color:#af6d29}
+.cracking-layers{display:grid;gap:5px;line-height:1.4;font-variant-numeric:tabular-nums}
+.cracking-controls .cracking-layers strong{font-weight:600}
+.cracking-footnote{margin:9px 0 0}
+@media(max-width:650px){.cracking-demo{margin:12px 16px 0;padding:12px}.cracking-body{grid-template-columns:minmax(0,1fr);gap:8px}.cracking-figure canvas{max-width:135px}.cracking-events button{min-height:44px}}
+.viewer-tabs,.fruit-menu{display:flex;gap:6px;flex-wrap:wrap}
+.viewer-tabs{border-bottom:1px solid var(--line);padding:0 4px}
+.viewer-tabs button{padding:12px 20px;min-height:46px;border:0;border-bottom:3px solid transparent;background:transparent;color:var(--muted);font-weight:600}
+.viewer-tabs button[aria-selected=true]{border-color:#397360;color:var(--ink)}
+.fruit-panel{padding:22px 24px}.fruit-panel [hidden],.fruit-panel[hidden],#sun-panel[hidden]{display:none!important}
+.fruit-heading,.fruit-toolbar{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.fruit-heading h2{margin:0;font-size:23px}.fruit-heading p{margin:5px 0 14px;color:var(--muted);font-size:12px}
+.fruit-toolbar{padding:12px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.fruit-toolbar select{width:auto;min-width:135px;max-width:100%;padding:8px 10px;min-height:40px}
+.fruit-menu button,.fruit-toolbar>button,.fruit-list button{padding:9px 12px;border:1px solid var(--line);border-radius:7px;background:var(--white);font-size:12px;min-height:40px}
+.fruit-menu button[aria-pressed=true]{background:#ecf3ee;border-color:#699682;color:#245342}
+.fruit-selection{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.fruit-status{display:flex;gap:12px;align-items:baseline;flex-wrap:wrap;margin:14px 0 10px;font-size:12px}.fruit-status span{color:var(--muted)}
+.fruit-list-wrap{overflow:auto;max-height:260px;margin-top:14px}.fruit-list{width:100%;border-collapse:collapse;font-size:12px;white-space:nowrap}
+.fruit-list th,.fruit-list td{text-align:left;padding:9px 10px;border-bottom:1px solid var(--line)}
+.fruit-list th{font-weight:600;background:var(--paper);position:sticky;top:0}
+.fruit-list tr[aria-selected=true]{background:#f0f6f2}.fruit-list button{padding:5px 0;border:0;background:transparent;color:#24614c}
+.fruit-metrics{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:15px 0}
+.fruit-metrics dt{font-size:11px;color:var(--muted)}.fruit-metrics dd{margin:5px 0 0;font-size:19px;font-weight:600;font-variant-numeric:tabular-nums}
+.fruit-dates{display:flex;flex-wrap:wrap;gap:7px 24px;font-size:12px}.fruit-dates p{margin:4px 0}.fruit-dates strong{font-weight:600}
+.fruit-chart-heading{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:14px;font-size:12px}
+.fruit-chart-heading select{width:auto;max-width:65%;padding:6px 9px}.fruit-chart{display:block;width:100%;max-height:230px;font-family:inherit;font-size:12px;fill:var(--muted)}
+.fruit-time-label{font-size:12px}.fruit-panel input[type=range]{width:100%}.fruit-panel .cracking-demo{margin:12px 0 0}
+.fruit-empty{padding:18px 0;color:var(--muted);font-size:13px;line-height:1.5}
+@media(max-width:650px){.fruit-panel{padding:18px 16px}.fruit-toolbar{align-items:stretch}.fruit-menu{width:100%}.fruit-menu button{flex:1;min-height:44px;padding:8px}.fruit-metrics{grid-template-columns:repeat(2,minmax(0,1fr))}.fruit-selection{width:100%}.fruit-selection select{flex:1}.fruit-list th,.fruit-list td{padding:8px}.viewer-tabs button{flex:1}}
+
+</style>
+</head>
+<body>
+<header class="site-header"><div class="nav-inner"><a class="wordmark" href="#top" aria-label="CitrusFSPM home">CitrusFSPM</a><nav class="site-nav" aria-label="Viewer navigation"><a href="#tree">Tree</a><a href="#controls">Settings</a><a class="nav-data" href="#data">Growth data</a></nav></div></header>
+__VIEWER_SECTIONS__
+<main id="top" data-view-home>
+<section class="hero" aria-labelledby="title"><div class="eyebrow">A growing tree, in view</div><h1 id="title">CitrusFSPM</h1><p class="subtitle">Explore a citrus tree through time.</p><p id="notice" class="notice"></p></section>
+<div id="viewer-layout" class="viewer-layout">
+<details id="settings-panel" class="viewer-panel settings-panel" open>
+<summary id="settings-panel-toggle" class="panel-toggle"><span>Settings</span><span class="panel-toggle-state" aria-hidden="true"></span></summary>
+<aside id="controls" class="controls-section" aria-labelledby="controls-heading"><div class="controls-inner"><div class="section-heading"><h2 id="controls-heading">Explore the tree</h2><a class="back-to-tree" href="#tree">View tree ↗</a></div><div class="controls-grid">
+<section class="control-panel"><h3>Surface and light</h3><div class="field"><label for="leaf-mode">Leaf display</label><select id="leaf-mode"><option value="natural">Surface and veins</option><option value="transparent">Translucent inspection</option><option value="hidden">Hidden</option></select></div><div class="field"><label for="color-mode">Leaf colour</label><select id="color-mode"><option value="natural">Display material</option><option value="age">Recorded leaf age</option><option value="light" id="light-option">Ray-traced absorbed PPFD</option><option value="temperature" id="temperature-option" hidden disabled>Modeled leaf temperature</option></select><div id="light-legend" hidden>0 → 1,000+ μmol m⁻² s⁻¹</div><p id="light-data-note" class="help" hidden></p><p id="temperature-data-note" class="help" hidden></p></div></section>
+<section class="control-panel"><h3>Branches and organs</h3><div class="field"><label for="wood-color">Branch colour</label><select id="wood-color"><option value="natural">Bark material</option><option value="nsc">Recorded stem NSC fraction</option><option value="nsc_older">Recorded stem NSC · older branches</option></select><p id="wood-data-note" class="help"></p></div><div class="field"><label for="organ">Organs in this frame</label><select id="organ"></select><button id="focus">Focus selected organ ↗</button><p class="help">Move the camera closer while keeping source dimensions. Use the Flowers and Fruit buttons to find frames containing those organs.</p></div></section>
+</div></div></aside>
+</details>
+<div id="viewer-main" class="viewer-main">
+<nav class="viewer-tabs" role="tablist" aria-label="Viewer mode">
+  <button id="growth-tab" role="tab" data-viewer-tab="growth" aria-selected="true" aria-controls="tree">Tree growth</button>
+  <button id="fruit-tab" role="tab" data-viewer-tab="fruit" aria-selected="false" aria-controls="fruit-panel" tabindex="-1">Fruit</button>
+</nav>
+<section id="fruit-panel" class="viewer-panel fruit-panel" role="tabpanel" aria-labelledby="fruit-tab" hidden>
+  <div class="fruit-heading"><div><h2>Fruit explorer</h2><p id="fruit-summary"></p></div><button id="fruit-show-all">Show all on tree</button></div>
+  <p id="fruit-empty" class="fruit-empty">This run has no recorded fruit. Tree growth remains available in the Tree growth tab.</p>
+  <div id="fruit-content" hidden>
+    <div class="fruit-toolbar">
+      <div class="fruit-menu" aria-label="Fruit information">
+        <button data-fruit-view="overview" aria-pressed="true">All fruit</button>
+        <button data-fruit-view="development" aria-pressed="false">Growth &amp; ripening</button>
+        <button data-fruit-view="cracking" aria-pressed="false">Cracking</button>
+      </div>
+      <div class="fruit-selection"><label for="fruit-select">Fruit</label><select id="fruit-select" aria-label="Select recorded fruit"></select><button id="fruit-focus">Focus fruit</button></div>
+    </div>
+    <div class="fruit-status"><strong id="fruit-state"></strong><span id="fruit-record-time"></span></div>
+    <div id="fruit-overview" class="fruit-list-wrap">
+      <table class="fruit-list"><thead><tr><th>Fruit</th><th>Bearing branch</th><th>State</th><th>Days after bloom</th><th>Fresh mass (g)</th><th>Cracking records</th></tr></thead><tbody id="fruit-list"></tbody></table>
+    </div>
+    <div id="fruit-development" hidden>
+      <dl class="fruit-metrics"><div><dt>Days after full bloom</dt><dd id="fruit-age"></dd></div><div><dt>Fresh mass · g</dt><dd id="fruit-fresh"></dd></div><div><dt>Dry mass · g</dt><dd id="fruit-dry"></dd></div><div><dt>Diameter · mm</dt><dd id="fruit-diameter"></dd></div></dl>
+      <div class="fruit-dates"><p>Bearing branch <strong id="fruit-bearing-branch"></strong></p><p>Bloom <strong id="fruit-bloom-date"></strong></p><p>Recorded harvest <strong id="fruit-harvest-date"></strong></p><p>Recorded maturity <strong id="fruit-maturity-state"></strong></p></div>
+      <div class="fruit-chart-heading"><label for="fruit-metric">Fruit history</label><select id="fruit-metric"><option value="fresh_mass_g">Fresh mass (g)</option><option value="dry_mass_g">Dry mass (g)</option><option value="water_g">Water (g)</option><option value="diameter_mm">Diameter (mm)</option><option value="dafb">Days after full bloom</option></select></div>
+      <svg id="fruit-growth-chart" class="fruit-chart" viewBox="0 0 640 230" role="img" aria-label="Selected fruit growth history"></svg>
+      <label class="fruit-time-label" for="fruit-growth-time">Jump to a saved fruit state</label><input id="fruit-growth-time" type="range" min="0" max="0" value="0" step="1">
+      <p id="fruit-ripening-note" class="help"></p>
+    </div>
+    <div id="fruit-cracking" hidden><p id="fruit-cracking-empty" class="fruit-empty">No cracking simulation is recorded for this fruit. Select a fruit with cracking records in All fruit.</p></div>
+  </div>
+</section>
+<details id="sun-panel" class="viewer-panel sun-panel" open>
+<summary id="sun-panel-toggle" class="panel-toggle"><span>Sun path</span><span class="panel-toggle-state" aria-hidden="true"></span></summary>
+<section id="sun-path" class="solar-section" aria-labelledby="solar-heading">
+<div class="solar-inner">
+  <canvas id="solar-compass" class="solar-compass" width="444" height="444" role="img" aria-label="Sun path compass with north at top and east at right"></canvas>
+  <div class="solar-heading">
+    <h2 id="solar-heading">Sun path</h2>
+    <p id="solar-site" class="solar-site"></p>
+    <label for="hour" class="solar-hour">Display lighting time (KST) <span id="hour-label">12:00</span></label>
+    <input id="hour" class="solar-hour-input" type="time" value="12:00" step="60" aria-describedby="light-note">
+    <p id="light-note" class="help"></p>
+  </div>
+  <div class="solar-values">
+    <p id="solar-now" class="solar-date"></p>
+    <p id="solar-status" class="help"></p>
+    <dl class="solar-readout">
+      <div><dt>Elevation</dt><dd id="solar-elevation">—</dd></div>
+      <div><dt>Azimuth</dt><dd id="solar-azimuth">—</dd></div>
+    </dl>
+    <dl class="solar-events" aria-label="Estimated geometric Sun event times, KST">
+      <div><dt>Rise</dt><dd id="solar-rise">—</dd></div>
+      <div><dt>Solar noon</dt><dd id="solar-noon">—</dd></div>
+      <div><dt>Set</dt><dd id="solar-set">—</dd></div>
+    </dl>
+    <p class="help">Estimated geometric path and events · horizon at the rim, zenith at the centre</p>
+  </div>
+</div>
+</section>
+</details>
+<section id="tree" class="workspace" aria-label="Interactive citrus tree">
+<div class="stage-heading"><div class="stage-date"><div class="date-label">PLAYBACK TIME</div><div id="playback-time" class="date"></div><div id="geometry-time" class="geometry-time">Saved state · <span id="date"></span><span id="geometry-legacy-hour"></span><span id="retained-geometry-time"></span></div><div id="counts" class="counts"></div></div><div class="stage-actions"><button id="whole">Whole tree</button><button id="bloom">Flowers</button><button id="fruit">Fruit</button><button id="show-leaf-ppfd" aria-pressed="false" aria-describedby="leaf-ppfd-availability">Leaf PPFD</button><button id="show-leaf-temperature" aria-pressed="false" hidden>Leaf temperature</button><a href="#sun-path">Sun path ↑</a><a href="#controls">Settings ←</a><a href="#records">Records →</a></div></div>
+<p id="leaf-ppfd-availability" class="stage-legend"></p>
+<div id="stage-legend" class="stage-legend" hidden><span id="stage-colour-swatch" aria-label="PPFD scale in micromoles per square metre per second"><span class="ppfd-scale-bar"></span><span class="ppfd-ticks"><span>0</span><span>500</span><span>1,000+</span></span><span class="ppfd-unit">μmol m⁻² s⁻¹</span></span><span id="temperature-swatch" aria-label="Leaf temperature scale in degrees Celsius" hidden><span class="temperature-scale-bar"></span><span class="ppfd-ticks"><span id="temperature-min"></span><span id="temperature-mid"></span><span id="temperature-max"></span></span></span><span id="stage-legend-text"></span></div>
+<div id="wood-stage-legend" class="stage-legend" hidden><span id="wood-colour-swatch" aria-hidden="true"><svg viewBox="0 0 180 29"><defs><linearGradient id="wood-nsc-gradient"><stop offset="0%" stop-color="#433b76"/><stop offset="10%" stop-color="#248e98"/><stop offset="35%" stop-color="#e6bc4b"/><stop offset="100%" stop-color="#f3edc6"/></linearGradient></defs><rect x="3" y="1" width="174" height="6" rx="2" fill="url(#wood-nsc-gradient)"/><g fill="currentColor" font-size="9"><text x="3" y="23">0</text><text x="20" y="23" text-anchor="middle">10</text><text x="64" y="23" text-anchor="middle">35</text><text x="177" y="23" text-anchor="end">100%</text></g><path d="M3 8v3 M20 8v3 M64 8v3 M177 8v3" stroke="currentColor" stroke-width=".6"/></svg></span><span id="wood-stage-text"></span></div>
+<section id="cracking-demo" class="cracking-demo" aria-labelledby="cracking-title" hidden>
+  <header><h2 id="cracking-title">Fruit cracking demonstration</h2><p id="cracking-description"></p><label id="rind-relaxation-control" hidden>Rind adaptation time <select id="rind-relaxation"><option value="24">24 h</option><option value="48" selected>48 h</option><option value="72">72 h</option></select></label></header>
+  <div id="cracking-body" class="cracking-body">
+    <figure class="cracking-figure"><canvas id="cracking-section" width="360" height="310" role="img" aria-label="Illustrative fruit cross section"></canvas><figcaption class="cracking-caption"><span style="--tissue-colour:#f79f42">Pulp</span><span style="--tissue-colour:#fff0c8">Albedo</span><span style="--tissue-colour:#c96b28">Flavedo</span></figcaption></figure>
+    <div class="cracking-controls">
+      <label for="cracking-hour">Demonstration time · <output id="cracking-time"></output></label>
+      <input id="cracking-hour" type="range" min="0" max="0" step="1" value="0" aria-label="Hourly fruit cracking state">
+      <div id="cracking-events" class="cracking-events" aria-label="Fruit cracking events"><button id="focus-cracking-fruit">Focus fruit</button></div>
+      <div class="cracking-layers"><p><strong>Albedo</strong> <span id="cracking-albedo"></span></p><p><strong>Flavedo</strong> <span id="cracking-flavedo"></span></p><p id="cracking-rain"></p><p id="cracking-water" hidden></p></div>
+    </div>
+  </div>
+  <p id="cracking-note" class="cracking-footnote"></p>
+</section>
+<div class="view"><canvas id="canvas" aria-label="Interactive citrus tree: drag to rotate and scroll to zoom"></canvas><div id="camera-label" class="mode">Whole tree · source dimensions</div><div class="view-bottom"><div id="scale" class="scale"></div><div id="render-status" class="status">Starting WebGL</div></div><div id="loading" class="loading" role="status">Loading the tree…</div></div>
+<div class="timeline"><div class="timeline-main"><button id="play" class="primary" aria-pressed="false">▶ Play</button><input id="time" type="range" min="0" max="0" step="1" value="0" aria-label="Saved geometry frame"><span id="frame-label"></span><button id="last">Last</button></div><div class="playback-controls"><label for="playback-step">Advance by</label><input id="playback-step" type="number" min="1" step="1" value="1" inputmode="numeric" aria-label="Playback interval, positive integer"><select id="playback-unit" aria-label="Playback interval unit"><option value="hour">Hours</option><option value="day" selected>Days</option><option value="month">Months</option><option value="year">Years</option></select><label class="day-night-toggle" for="animate-day-night"><input id="animate-day-night" type="checkbox">Animate day and night</label></div><p class="playback-readout"><span id="playback-light-time"></span> · <span id="playback-status" role="status"></span></p><p id="playback-help" class="playback-readout"></p><div id="events" class="events" aria-label="Jump to recorded bloom and harvest events"></div><p class="interaction-hint">Drag to rotate · Right-drag or two fingers to pan · Scroll or pinch to zoom · Select an organ to inspect its record in the Records panel</p></div>
+</section>
+</div>
+<details id="records-panel" class="viewer-panel records-panel" open>
+<summary id="records-panel-toggle" class="panel-toggle"><span>Records</span><span class="panel-toggle-state" aria-hidden="true"></span></summary>
+<aside id="records" class="records-body" aria-labelledby="records-panel-toggle">
+<section id="source-organ-record" class="record-section" aria-labelledby="source-record-heading"><h2 id="source-record-heading">Source organ record</h2><div id="inspector" class="source-empty" aria-live="polite">Select an organ to inspect its CSV values and source.</div></section>
+<section id="data" class="data-section" aria-labelledby="data-heading"><div class="section-heading"><h2 id="data-heading">Growth, recorded.</h2><p>Values from the saved geometry state</p></div><div class="metrics"><div class="metric"><span>Total carbon</span><strong id="carbon">—</strong><small>g C</small></div><div class="metric"><span>Total dry mass</span><strong id="mass">—</strong><small>g</small></div><div class="metric"><span>Leaf area</span><strong id="area">—</strong><small>m²</small></div><div class="metric"><span>Vegetative reserve carbon</span><strong id="reserve">—</strong><small>g C</small></div></div><section id="wood-carbon-panel" class="wood-carbon-panel" aria-labelledby="wood-carbon-heading"><div class="section-heading"><h3 id="wood-carbon-heading">Carbon stored in wood</h3><div class="wood-actions"><button id="show-wood-nsc">Show on branches</button><button id="show-older-wood-nsc">Highlight older branches</button></div></div><p id="wood-summary" class="help">No stem carbon record is assigned to this state.</p><p id="wood-age-summary" class="help"></p><div id="wood-carbon-chart"></div><details id="wood-axis-details" hidden><summary>Carbon by physiological stem organ</summary><div id="wood-axis-chart"></div></details><p id="wood-carbon-scope" class="help"></p></section></section>
+</aside>
+</details>
+</div>
+</main>
+<footer><p>Leaf and peel textures and plant shading are illustrative. The tree and its ground shadow are shown on a plain white background. Saved organ positions and recorded PPFD come from the simulation. Branch thickness uses the saved source radius.</p><p id="csv-info"></p><details><summary>Display scope and data provenance</summary><p>The background stays white. The displayed Sun lights the plant and casts a ground shadow above the horizon. The display uses saved sun directions where available and estimates other directions from date, time and coordinates. Fruit preserves the source centre and equatorial radius. Mandarin flattening, peel colour and the stem cap are display details. Recorded days after full bloom determine empirical Aoshima peel CCI, with an illustrative green-to-orange palette.</p><p>The five-petal flowers reference a photograph of Citrus unshiu. All flower parts share one original organ ID.</p><p>The HTML includes the rendering code and compressed copies of the exported CSV files. Open it without a network connection.</p><p>Three.js 0.180.0 · MIT · <a href="THREE_LICENSE.txt">License</a>. Flower reference: <a href="https://commons.wikimedia.org/wiki/File:Citrus_unshiu2.jpg">KENPEI / Citrus unshiu / CC BY-SA 3.0</a>.</p><p><button id="source-download">Download original source metadata (JSON)</button></p><pre id="provenance"></pre></details><div class="footer-brand"><strong>CitrusFSPM</strong><span>Offline 3D research viewer · Source-linked visualization</span></div></footer>
+<script>__THREE_BUNDLE__</script>
+<script id="csv-payload" type="application/json">__CSV_PAYLOAD__</script>
+<script>__VIEWER_TIMELINE__</script>
+<script>__CITRUS_MATERIALS__</script>
+<script>__SOLAR_VIEW__</script>
+<script>__FRUIT_EXPLORER__</script>
+<script>__VIEWER_SCRIPT__</script>
+</body>
+</html>

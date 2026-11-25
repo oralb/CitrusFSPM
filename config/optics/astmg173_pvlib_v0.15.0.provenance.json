@@ -1,0 +1,23 @@
+{
+  "schema_version": 1,
+  "asset": "astmg173_pvlib_v0.15.0.csv",
+  "asset_sha256": "91964ac23c0ec82dbbda4a7f160a5f5faf551dfe18ffae7e2446d74b57ee7859",
+  "source": {
+    "title": "ASTM G173-03 Reference Spectra Derived from SMARTS v. 2.9.2",
+    "provider_page": "https://www.nlr.gov/grid/solar-resource/spectra-am1.5",
+    "distribution_copy": "https://raw.githubusercontent.com/pvlib/pvlib-python/v0.15.0/pvlib/data/ASTMG173.csv",
+    "distribution_version": "pvlib-python v0.15.0",
+    "upstream_filename": "ASTMG173.csv",
+    "retrieval_timestamp": null
+  },
+  "local_changes": "Filename changed for explicit version identification. CSV bytes are unchanged.",
+  "model_use": {
+    "selected_column": "global",
+    "role": "Fixed global-tilted reference spectral shape for both direct and diffuse non-PAR shortwave. Not measured Namwon spectral irradiance.",
+    "normalization_intervals_nm": [[280, 400], [700, 4000]],
+    "represented_interval_nm": [700, 2475],
+    "omitted_energy": "UV and wavelengths above 2475 nm remain outside modeled band energy. No optical extrapolation to those wavelengths.",
+    "optical_proxy": "Gausman, Cardenas and Hart Figure 1 mature sweet-orange mean curves, transferred provisionally to Satsuma leaves."
+  },
+  "biological_validation": false
+}

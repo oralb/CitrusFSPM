@@ -1,0 +1,29 @@
+name = "CitrusFSPM"
+uuid = "3bdc78e3-1c84-47eb-b08d-d20e7565a67e"
+authors = ["Sun Woo Chung"]
+version = "0.1.0"
+
+[deps]
+Dates = "ade2ca70-3891-5945-98fb-dc099432e06a"
+LinearAlgebra = "37e2e46d-f89d-539d-b4ee-838fcccc9c8e"
+Random = "9a3f8284-a2c9-5f02-9a11-845980a1fd5c"
+SHA = "ea8e919c-243c-51af-8825-aaa63cd721ce"
+SparseArrays = "2f01184e-e22b-5df5-ae63-d93ebab69eaf"
+TOML = "fa267f1f-6049-4f14-aa54-33bafae1ed76"
+PlantGraphs = "615ad455-9aac-4340-9247-71ef610f781a"
+PlantGeomPrimitives = "7eef3cc5-4580-4ff0-8f6f-933507db6664"
+PlantGeomTurtle = "7d6e2781-1c99-4c66-97ec-106669f3e96e"
+PlantRayTracer = "78485975-e4aa-407d-b3bb-ded5a4265d05"
+
+[compat]
+julia = "1.12"
+PlantGraphs = "1"
+PlantGeomPrimitives = "1"
+PlantGeomTurtle = "1"
+PlantRayTracer = "1.0.1"
+
+[extras]
+Test = "8dfed614-e22c-5e08-85e1-65c5234f0b40"
+
+[targets]
+test = ["Test"]

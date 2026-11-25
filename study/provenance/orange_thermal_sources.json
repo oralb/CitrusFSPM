@@ -1,0 +1,27 @@
+{
+  "optical": {
+    "source": "Onwude, North, Cronje, Schouten and Defraeye (2024). Digital twins to quantify the impact of growing variability on the harvest quality of orange. Scientia Horticulturae 331, 113129.",
+    "doi": "10.1016/j.scienta.2024.113129",
+    "public_pdf": "https://edepot.wur.nl/656512",
+    "sha256": "47768f03d9e505c8d8148ce945994317cad990391282b48b1af9303cd18a97b8",
+    "location": "PDF page 7, radiation boundary immediately after Eq. 17; published Valencia orange modelling application.",
+    "orange_shortwave_reflectance": 0.63,
+    "orange_longwave_emissivity": 0.98,
+    "observational_status": "Values used in the citrus paper; not measured on the Miyagawa fruit or at the Namwon event."
+  },
+  "conductive": {
+    "source": "Birla, Wang, Tang and Tiwari (2008). Characterization of radio frequency heating of fresh fruits influenced by dielectric properties. Journal of Food Engineering.",
+    "doi": "10.1016/j.jfoodeng.2008.05.021",
+    "public_pdf": "https://wpcdn.web.wsu.edu/wp-labs/uploads/sites/1254/2016/04/tang160.pdf",
+    "sha256": "ae25c75ffb3467cbe423bda12bc0b26f4b31f971a630788479ba4c39bdaaf5bb",
+    "location": "Table 1, PDF page 3. Thermal properties tabulated for the model, credited there to Rehman 1995.",
+    "orange_peel": {"thermal_conductivity_W_m_K": 0.4, "density_kg_m3": 800, "specific_heat_J_kg_K": 3300},
+    "orange_pulp": {"thermal_conductivity_W_m_K": 0.58, "density_kg_m3": 1030, "specific_heat_J_kg_K": 3661}
+  },
+  "biological_context": {
+    "source": "Konno and Sugiura (2024). Field observations of clear summer day fruit surface temperatures in apple and satsuma mandarin. Journal of Agricultural Meteorology 80, 57–61.",
+    "doi": "10.2480/agrmet.D-23-00029",
+    "sha256": "c25337d5f0954bb77704c975a9461f102afb75a87b13215aee046f6c185b324a",
+    "observations": "Thermocouples at different orientations on detached outdoor fruit; clear-day warmest faces often southwest to west. Separate location, fruit size and exposure from the irrigation scenario."
+  }
+}

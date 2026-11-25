@@ -1,0 +1,489 @@
+{
+  "schema_version": 1,
+  "date": "2026-11-15",
+  "status": "Evidence review only; no physiology or forcing changes made",
+  "request": "User rejects unverified fruit low-temperature extrapolation and requests fruit data first",
+  "conclusion": {
+    "below10C_Citrus_unshiu_data_found": true,
+    "attached_below10C_flux_validation_found": false,
+    "search_scope": "Bounded English/Japanese primary-source search and local-cache review; no exhaustive absence claim",
+    "unchanged_current_coefficients_justified_below10C": false,
+    "reason": "Low-temperature evidence found concerns mature detached storage fruit. It does not independently identify attached-fruit growth/maintenance respiration or skin permeance.",
+    "physical_vs_biological": "283–323K is the stated interval of the original saturation-vapour-pressure approximation, not an observed Citrus respiration threshold. IAPWS resolves only physical vapour pressure at positive low temperatures.",
+    "winter_preharvest_status": "Withhold outdoor autumn/winter fruit-growth predictions with unchanged coefficients pending sufficient evidence and an explicit decision."
+  },
+  "sources": [
+    {
+      "id": "FishmanGenard1998",
+      "title": "A biophysical model of fruit growth: simulation of seasonal and diurnal dynamics of mass",
+      "doi": "10.1046/j.1365-3040.1998.00322.x",
+      "url": "https://doi.org/10.1046/j.1365-3040.1998.00322.x",
+      "local_pdf": "research/source_cache/R3_fishman_genard_user.pdf",
+      "sha256": "92f910447325f91e08688d24db12d89c20279efe82608d49ddb9ebba88c44631",
+      "organism": "Peach; final non-cell-division stage",
+      "page": 741,
+      "evidence_type": "Published equation and stated approximation interval",
+      "saturation_pressure_bar": "0.008048*exp(0.0547*(T_K-273.15))",
+      "stated_approximation_interval_K": [
+        283,
+        323
+      ],
+      "interpretation": "Interval belongs to the physical approximation used in Eq3. Permeance, internal humidity, growth and maintenance respiration and Q10 are separate physiological assumptions."
+    },
+    {
+      "id": "MizunoTaniguchi1972",
+      "title": "Influence of Temperature on the Storage of Satsuma Orange",
+      "doi": "10.2503/jjshs.41.207",
+      "url": "https://www.jstage.jst.go.jp/article/jjshs1925/41/2/41_2_207/_pdf",
+      "local_pdf": "Phase1/source_cache_low_temperature/Mizuno1972.pdf",
+      "sha256": "89be40034902549a0818c5ca85fb4c8c6361ce171511f2608ca504c9bcbc1f9c",
+      "organism": "Citrus unshiu Marc.; Hayashi satsuma strain, 8-year-old trees",
+      "attached": false,
+      "harvest_date": "1968-11-27",
+      "stage": "Mature harvested fruit; storage",
+      "temperatures_C": [
+        2,
+        6,
+        10,
+        20
+      ],
+      "relative_humidity_percent": [
+        80,
+        90
+      ],
+      "pretreatment": "Orthocide500-fold dilution5min; one night20C; newspaper cover during storage",
+      "sample_size": "2C180fruit; other temperatures120fruit; respiration10fruit in3L closed vessel30min,1mL gas for GC; weight-loss/decay60fruit per treatment",
+      "data_locations": {
+        "p208": "Methods; Fig1 weight loss (%) vs storage days",
+        "p209": "Fig2 fruit-temperature equilibration; Fig3 first7days and Fig4 extended-storage respiration"
+      },
+      "respiration_unit": "mg CO2 kg^-1 fruit h^-1",
+      "numerical_respiration_points": "Not digitized; primary graph retained",
+      "printed_inconsistency": "English abstract mentions2C/5C; Methods and figure legends use2C/6C. Preserved; listed temperatures follow Methods/figures.",
+      "transfer_limit": "Detached total respiration and mass loss do not identify attached growth/maintenance decomposition or surface permeance. Storage duration, dehydration and later chilling injury matter."
+    },
+    {
+      "id": "IzumiItoYoshida1990",
+      "title": "Changes in Fruit Quality of Satsuma Mandarin during Storage, after Harvest from Exterior and Interior Canopy of Trees",
+      "doi": "10.2503/jjshs.58.885",
+      "url": "https://www.jstage.jst.go.jp/article/jjshs1925/58/4/58_4_885/_pdf",
+      "local_pdf": "Phase1/source_cache_low_temperature/Izumi1990.pdf",
+      "sha256": "ae00608c1e291bbb0fd6f7eacb441ef40e840623f0a9ebabbe2a09e3b8f8c1ef",
+      "organism": "Citrus unshiu Marc. cv.Hayashi;21-year trees",
+      "attached": false,
+      "harvest_date": "1987-12-14",
+      "harvest_DAFB": 210,
+      "temperatures_C": [
+        5,
+        15
+      ],
+      "relative_humidity_printed": {
+        "5C": "82 +/-9%",
+        "15C": "80 +/-9%",
+        "uncertainty_definition": "Not identified in inspected Methods/Table1; do not assume SD/SE"
+      },
+      "pretreatment": "10days11+/-1C,70+/-7%RH; about3%mass loss; perforated polyethylene bags enclose trays during110-day storage",
+      "sample_size": "10trees;500fruits per canopy position; respiratory assay5fruit x3replicates; quality measurements10fruit",
+      "initial_mean_fresh_mass_g": {
+        "exterior_canopy": 105,
+        "interior_canopy": 70.6
+      },
+      "data_locations": {
+        "p886": "Methods; Table1 weight loss (%)",
+        "p888": "Fig2 total respiration,CO2 mg/kg/h"
+      },
+      "printed_inconsistency": "Methods curing11+/-1C; Fig3 caption10+/-1C. Preserved.",
+      "transfer_limit": "Mature detached fruit. Total respiration is not maintenance alone. Mass-loss percentages include pretreatment and do not alone give skin permeance."
+    },
+    {
+      "id": "Yano2014NightRegime",
+      "title": "Energy-Saving Night Temperature Regime for Satsuma Mandarins (Citrus unshiu Marc.) Grown in a Plastic House with Heating. II. Effect of Night Temperature on Fruit Water and Carbon Balances",
+      "doi": "10.2525/ecb.52.167",
+      "url": "https://www.jstage.jst.go.jp/article/ecb/52/3/52_167/_pdf",
+      "local_pdf": "Phase1/source_cache_low_temperature/Yano2014.pdf",
+      "sha256": "7839199f6700623a85a819300417736e703736b29898d0910bac689da75eac0e",
+      "organism": "Citrus unshiu Marc.;17-year trees,heated greenhouse,Kunisaki Japan",
+      "attached": true,
+      "full_bloom_date": "2010-01-05",
+      "harvest_date": "2010-07-05",
+      "treatments_day_night_C": [
+        [
+          28,
+          23
+        ],
+        [
+          28,
+          13
+        ]
+      ],
+      "treatment_window_DAFB": [
+        50,
+        123
+      ],
+      "short_term_observation_DAFB": [
+        60,
+        71,
+        100,
+        120
+      ],
+      "source_sink_unit": "2attached fruits,7nearest leaves on August2009 shoot;3trees/treatment",
+      "measurement_distinction": "Methods p168 estimates fruit transpiration and dark respiratory CO2 efflux from temperature using prior Yano2013 regressions. Not independent direct13C flux validation.",
+      "printed_inconsistency": "Temperature-regime prose says50–123DAFB, then control stopped121DAFB; retained.",
+      "data_locations": {
+        "p168": "Methods; Fig1 achieved air temperature; Table1 imported regressions"
+      },
+      "transcription_check": {
+        "Table1_dark_respiration_DAFB30_90": "Y=0.037X-0.29",
+        "Table1_dark_respiration_DAFB90_120": "Y=0.096X-0.022",
+        "X": "air temperature C",
+        "note": "Printed equations only, not adopted. Early equation is negative below7.8378C."
+      },
+      "transfer_limit": "No below10C treatment.13/23C are alternative night regimes with28C days; not year-round weather."
+    },
+    {
+      "id": "IAPWS_SR1_86_1992",
+      "title": "Revised Supplementary Release on Saturation Properties of Ordinary Water Substance",
+      "doi": null,
+      "url": "https://iapws.org/technical-guidance/release/Supp-sat",
+      "local_pdf": "Phase1/source_cache_low_temperature/IAPWS_Supp_sat.pdf",
+      "sha256": "a10d38d73339b0713c86cfac88f9adcba137202167ccdfa1cd58238c438361d7",
+      "domain": "Pure-water physical equilibrium",
+      "equation_page": 3,
+      "formula": "ln(p/pc)=(Tc/T)*(a1*tau+a2*tau^1.5+a3*tau^3+a4*tau^3.5+a5*tau^4+a6*tau^7.5);tau=1-T/Tc",
+      "constants": {
+        "Tc_K": 647.096,
+        "pc_MPa": 22.064,
+        "a": [
+          -7.85951783,
+          1.84408259,
+          -11.7866497,
+          22.6807411,
+          -15.9618719,
+          1.80122502
+        ]
+      },
+      "transfer_limit": "Physical candidate only; not applied. No Citrus respiration/permeance evidence."
+    },
+    {
+      "id": "WagnerPruss1993",
+      "title": "International Equations for the Saturation Properties of Ordinary Water Substance. Revised According to the International Temperature Scale of1990",
+      "doi": "10.1063/1.555926",
+      "url": "https://srd.nist.gov/jpcrdreprint/1.555926.pdf",
+      "local_pdf": null,
+      "access": "Fulltext parsed via web tool; direct local download403, no local copy claimed",
+      "validity_page": 787,
+      "validity_interval_K": [
+        273.16,
+        647.096
+      ],
+      "validity_definition": "IAPWS endorses vapour-liquid equilibrium triple point to critical point; not frozen fruit/ice and not biology."
+    }
+  ],
+  "printed_observations": {
+    "source": "IzumiItoYoshida1990",
+    "location": "p886Table1",
+    "type": "Printed table transcription; not digitization or model fit",
+    "variable": "Fruit weight loss (%)",
+    "uncertainty": "Not printed for individual entries",
+    "nonmonotonic_values_preserved": true,
+    "baseline_note": "Day0 includes curing loss; not pure cumulative transpiration of a continuously tracked fruit",
+    "rows": [
+      {
+        "storage_day": 0,
+        "temperature_C": 5,
+        "canopy_position": "exterior",
+        "weight_loss_percent": 2.7
+      },
+      {
+        "storage_day": 0,
+        "temperature_C": 5,
+        "canopy_position": "interior",
+        "weight_loss_percent": 2.9
+      },
+      {
+        "storage_day": 0,
+        "temperature_C": 15,
+        "canopy_position": "exterior",
+        "weight_loss_percent": 2.7
+      },
+      {
+        "storage_day": 0,
+        "temperature_C": 15,
+        "canopy_position": "interior",
+        "weight_loss_percent": 2.9
+      },
+      {
+        "storage_day": 15,
+        "temperature_C": 5,
+        "canopy_position": "exterior",
+        "weight_loss_percent": 5.3
+      },
+      {
+        "storage_day": 15,
+        "temperature_C": 5,
+        "canopy_position": "interior",
+        "weight_loss_percent": 6
+      },
+      {
+        "storage_day": 15,
+        "temperature_C": 15,
+        "canopy_position": "exterior",
+        "weight_loss_percent": 6.8
+      },
+      {
+        "storage_day": 15,
+        "temperature_C": 15,
+        "canopy_position": "interior",
+        "weight_loss_percent": 7.9
+      },
+      {
+        "storage_day": 30,
+        "temperature_C": 5,
+        "canopy_position": "exterior",
+        "weight_loss_percent": 8.7
+      },
+      {
+        "storage_day": 30,
+        "temperature_C": 5,
+        "canopy_position": "interior",
+        "weight_loss_percent": 7.4
+      },
+      {
+        "storage_day": 30,
+        "temperature_C": 15,
+        "canopy_position": "exterior",
+        "weight_loss_percent": 9
+      },
+      {
+        "storage_day": 30,
+        "temperature_C": 15,
+        "canopy_position": "interior",
+        "weight_loss_percent": 12.2
+      },
+      {
+        "storage_day": 45,
+        "temperature_C": 5,
+        "canopy_position": "exterior",
+        "weight_loss_percent": 11
+      },
+      {
+        "storage_day": 45,
+        "temperature_C": 5,
+        "canopy_position": "interior",
+        "weight_loss_percent": 8.3
+      },
+      {
+        "storage_day": 45,
+        "temperature_C": 15,
+        "canopy_position": "exterior",
+        "weight_loss_percent": 12.9
+      },
+      {
+        "storage_day": 45,
+        "temperature_C": 15,
+        "canopy_position": "interior",
+        "weight_loss_percent": 16.9
+      },
+      {
+        "storage_day": 60,
+        "temperature_C": 5,
+        "canopy_position": "exterior",
+        "weight_loss_percent": 13
+      },
+      {
+        "storage_day": 60,
+        "temperature_C": 5,
+        "canopy_position": "interior",
+        "weight_loss_percent": 10.2
+      },
+      {
+        "storage_day": 60,
+        "temperature_C": 15,
+        "canopy_position": "exterior",
+        "weight_loss_percent": 16.8
+      },
+      {
+        "storage_day": 60,
+        "temperature_C": 15,
+        "canopy_position": "interior",
+        "weight_loss_percent": 18.3
+      },
+      {
+        "storage_day": 75,
+        "temperature_C": 5,
+        "canopy_position": "exterior",
+        "weight_loss_percent": 13.6
+      },
+      {
+        "storage_day": 75,
+        "temperature_C": 5,
+        "canopy_position": "interior",
+        "weight_loss_percent": 8.5
+      },
+      {
+        "storage_day": 75,
+        "temperature_C": 15,
+        "canopy_position": "exterior",
+        "weight_loss_percent": 22
+      },
+      {
+        "storage_day": 75,
+        "temperature_C": 15,
+        "canopy_position": "interior",
+        "weight_loss_percent": 16.2
+      },
+      {
+        "storage_day": 90,
+        "temperature_C": 5,
+        "canopy_position": "exterior",
+        "weight_loss_percent": 14.7
+      },
+      {
+        "storage_day": 90,
+        "temperature_C": 5,
+        "canopy_position": "interior",
+        "weight_loss_percent": 10.6
+      },
+      {
+        "storage_day": 90,
+        "temperature_C": 15,
+        "canopy_position": "exterior",
+        "weight_loss_percent": 19.4
+      },
+      {
+        "storage_day": 90,
+        "temperature_C": 15,
+        "canopy_position": "interior",
+        "weight_loss_percent": 17.6
+      },
+      {
+        "storage_day": 110,
+        "temperature_C": 5,
+        "canopy_position": "exterior",
+        "weight_loss_percent": 19.2
+      },
+      {
+        "storage_day": 110,
+        "temperature_C": 5,
+        "canopy_position": "interior",
+        "weight_loss_percent": 13.9
+      },
+      {
+        "storage_day": 110,
+        "temperature_C": 15,
+        "canopy_position": "exterior",
+        "weight_loss_percent": 23.8
+      },
+      {
+        "storage_day": 110,
+        "temperature_C": 15,
+        "canopy_position": "interior",
+        "weight_loss_percent": 16.8
+      }
+    ]
+  },
+  "visual_QA": {
+    "inspected": [
+      "iapws-1.png",
+      "iapws-2.png",
+      "iapws-3.png",
+      "mizuno-2.png",
+      "mizuno-3.png",
+      "izumi-2.png",
+      "izumi-4.png",
+      "yano-2.png"
+    ],
+    "directory": "Phase1/source_cache_low_temperature",
+    "checked": "Original PDF renders checked for temperatures, methods and all32Table1 entries",
+    "respiration_digitization": "Not performed; no graph estimates represented as observations"
+  },
+  "controlled_environment_demonstration_candidate": {
+    "status": "Candidate only; not selected or run here",
+    "source_informed_levels": "28Cday/13Cnight or28Cday/23Cnight",
+    "source_window_DAFB": [
+      50,
+      123
+    ],
+    "meaning": "Warm controlled-environment engineering test can exercise event ordering,conservation,harvest and geometry without fruit sub10C exposure",
+    "limits": "Applying these levels through whole seasons/five years extends the source window and is an explicit synthetic forcing convention. It does not validate year-round physiology,alternate bearing or outdoor winter predictions.13C is not a general biological lower bound.",
+    "forcing_consistency": "Declare forcing; do not silently clip outdoor temperatures or suppress checks."
+  },
+  "parameter_actions": {
+    "adopted_coefficients": [],
+    "calibrated_coefficients": [],
+    "implemented_physiology_changes": [],
+    "required_before_outdoorwinter_claim": [
+      "Relevant attached-fruit5–10C respiration observations and identifiable growth/maintenance separation or justified calibration",
+      "Matched water loss,RH/VPD,surface area and stage evidence for permeance",
+      "Documented physical vapour-pressure expression over forcing range",
+      "Independent validation separate from calibration targets"
+    ]
+  },
+  "physical_diagnostic": {
+    "role": "Derived physical expression comparison, not physiology or implementation",
+    "rows": [
+      {
+        "temperature_C": 2,
+        "IAPWS_pressure_kPa": 0.7059688552381916,
+        "Fishman_approximation_kPa": 0.897841724426806,
+        "Fishman_relative_difference_percent": 27.178659195082624
+      },
+      {
+        "temperature_C": 5,
+        "IAPWS_pressure_kPa": 0.8725302220457369,
+        "Fishman_approximation_kPa": 1.0579557626938647,
+        "Fishman_relative_difference_percent": 21.251474844433304
+      },
+      {
+        "temperature_C": 6,
+        "IAPWS_pressure_kPa": 0.9353011652457787,
+        "Fishman_approximation_kPa": 1.1174379501412781,
+        "Fishman_relative_difference_percent": 19.473597560165288
+      },
+      {
+        "temperature_C": 10,
+        "IAPWS_pressure_kPa": 1.2281121508936101,
+        "Fishman_approximation_kPa": 1.3907435335700258,
+        "Fishman_relative_difference_percent": 13.242388535776662
+      },
+      {
+        "temperature_C": 13,
+        "IAPWS_pressure_kPa": 1.4979898213215666,
+        "Fishman_approximation_kPa": 1.6387578074620706,
+        "Fishman_relative_difference_percent": 9.39712567715012
+      },
+      {
+        "temperature_C": 20,
+        "IAPWS_pressure_kPa": 2.3391937366227546,
+        "Fishman_approximation_kPa": 2.4032897318176465,
+        "Fishman_relative_difference_percent": 2.7400892107137365
+      }
+    ]
+  },
+  "synthetic_weather_diagnostic": {
+    "role": "Derived future forcing, not observed weather or completed simulation",
+    "formula": "15+10*sin(2*pi*(DOY-105)/365.2425)+4*sin(2*pi*(hour-6)/24)",
+    "source_files": [
+      "research/evergreen_cycle_20261114/scenario.json",
+      "Phase1/scenario.toml",
+      "Phase1/run_phase1.jl"
+    ],
+    "window": [
+      "2028-08-23",
+      "2028-11-24"
+    ],
+    "hour_step": 1,
+    "first_hour_below9_85C": {
+      "date": "2028-10-21",
+      "hour": 0,
+      "temperature_C": 9.734056072926839
+    },
+    "hours_below9_85C": 329,
+    "minimum_record": {
+      "date": "2028-11-24",
+      "hour": 0,
+      "temperature_C": 4.467799641621664
+    },
+    "interpretation": "If fruit remain until November25 harvest,the supplied future forcing crosses the original physical approximation interval and lacks matched attached-fruit physiology."
+  }
+}

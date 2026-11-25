@@ -1,0 +1,243 @@
+{
+  "source": {
+    "authors": "Oscar W. Mitalo, William O. Asiche, Seung W. Kang, Hiroshi Ezura, Takashi Akagi, Yasutaka Kubo, Koichiro Ushijima",
+    "title": "Examining the Role of Low Temperature in Satsuma Mandarin Fruit Peel Degreening via Comparative Physiological and Transcriptomic Analysis",
+    "year": 2022,
+    "doi": "10.3389/fpls.2022.918226",
+    "primary_url": "https://www.frontiersin.org/journals/plant-science/articles/10.3389/fpls.2022.918226/full",
+    "pdf_download_url": "https://public-pages-files-2025.frontiersin.org/journals/plant-science/articles/10.3389/fpls.2022.918226/pdf",
+    "pdf_path": "research/source_cache/fruit_colour_20261114/Mitalo2022.pdf",
+    "pdf_sha256": "889acfac6cdfe767e0f1da7c743128ff43cf5942190f5facc040a21b9163dcc1",
+    "html_sha256": "5f8445d71989fd6c548b41b160757f352d48e5351028d57c5142638f9e1d59ee",
+    "source_pages": {
+      "plant_material": 2,
+      "methods": 3,
+      "results_text": 4,
+      "figure": 7
+    }
+  },
+  "series": {
+    "species": "Citrus unshiu",
+    "cultivar": "Aoshima",
+    "target_transfer": "Miyagawa-wase external colour display; explicit cultivar and condition transfer",
+    "location": "commercial orchard Takamatsu Japan",
+    "year": 2017,
+    "tissue": "peel",
+    "treatment": "on-tree maturation; no propylene or detached-storage treatment",
+    "clock": "days after full bloom as printed beneath Figure3A/C; not days after planting, fruit set or postharvest",
+    "measurement": "CR-200B chromameter; four equatorial sites; CCI from Hunter Lab1000a/Lb",
+    "reported_uncertainty": "Figure caption says mean ±SE of five fruit; methods describe CCImean of six replicate fruit. Kept separate; not resolved to one n.",
+    "raw_Hunter_L_a_b": null,
+    "measured_RGB": null
+  },
+  "digitization": {
+    "observations": 7,
+    "kind": "original figure open-square means, not fitted curve",
+    "source_page": 7,
+    "figure": "3",
+    "panel": "B",
+    "plot_axis": "left CCI axis only; temperature series not digitized",
+    "render_command": "pdftoppm -f7 -l7 -r180 -png -singlefile Mitalo2022.pdf Mitalo2022_page_07",
+    "page_pixels": [
+      1489,
+      1949
+    ],
+    "page_sha256": "5d47f1426ff5b67c471883dab97bbec261c248020240484db4c4391da4104beb",
+    "crop_xyxy": [
+      300,
+      330,
+      1180,
+      1020
+    ],
+    "axis_anchors": [
+      {
+        "crop_pixel_y": 46.0,
+        "cci": 10.0
+      },
+      {
+        "crop_pixel_y": 557.0,
+        "cci": -25.0
+      }
+    ],
+    "x_axis": "DAFB values transcribed from figure labels, not inferred from calendar or x pixels",
+    "point_coordinates": [
+      {
+        "dafb": 130,
+        "x_pixel": 131,
+        "y_pixel": 500
+      },
+      {
+        "dafb": 144,
+        "x_pixel": 229,
+        "y_pixel": 483
+      },
+      {
+        "dafb": 159,
+        "x_pixel": 334,
+        "y_pixel": 474
+      },
+      {
+        "dafb": 175,
+        "x_pixel": 445,
+        "y_pixel": 375
+      },
+      {
+        "dafb": 193,
+        "x_pixel": 562,
+        "y_pixel": 206
+      },
+      {
+        "dafb": 204,
+        "x_pixel": 639,
+        "y_pixel": 141
+      },
+      {
+        "dafb": 222,
+        "x_pixel": 764,
+        "y_pixel": 118
+      }
+    ],
+    "uncertainty": "Corner sensitivity to ±2px independently in mean y and each axis y; not experimental SE/CI and not accuracy certification. Mean symbols have finite width. Experimental error bars not digitized.",
+    "visual_QA": "Complete source pages2,3,4,7 and crop read; all seven overlay crosses inspected against open squares; no blind independent digitization",
+    "overlay_path": "research/source_cache/fruit_colour_20261114/Mitalo2022_fig3B_digitization_overlay.png",
+    "overlay_sha256": "868df9f8b2f3b8ef6d87f80d52d737a0138e9cf97ff3bf6d94f796800f696fbd"
+  },
+  "printed_inconsistencies_preserved": [
+    "Fig3A second fruit caption says30Sep, whereas methods and Fig3B/C use20Sep; all figure DAFBlabels give144.",
+    "PDFmethods p3 lists193,234,222DAFB; Figure3A/C and HTMLmethods list193,204,222. This series uses explicit figure DAFBlabels, without editing source.",
+    "Methods CCI n6 versus Figure3 caption n5 after panelC text; sample-size attribution unresolved.",
+    "Samples for on-tree assessment explicitly2017, but Fig3temperature-source URL containsyear2014. Temperature series is not used as a model forcing or fitted response."
+  ],
+  "implementation_boundary": {
+    "interpolation": "Piecewise linear interpolation of digitized means may be used as empirical source-trajectory assumption, not new observations.",
+    "before_130": "No source measurements; holding first green endpoint is a display extrapolation, not a predicted developmental observation.",
+    "after_222": "No source measurements; holding last orange endpoint is a display extrapolation; regreening/senescence excluded.",
+    "RGB": "CCI alone cannot uniquely recover L,a,b or RGB. Use explicitly illustrative palette; do not claim colorimetric reconstruction.",
+    "physiology": "No hormone/carotenoid state or feedback into carbon/water fluxes; CCI trajectory does not establish edible ripeness or temperature independence."
+  },
+  "observations": [
+    {
+      "dafb": 130,
+      "cci_mean": -21.0958904109589,
+      "cci_digitization_low": -21.369863013698627,
+      "cci_digitization_high": -20.821917808219176,
+      "x_pixel": 131,
+      "y_pixel": 500,
+      "date_methods_and_panel_B": "2017-09-06",
+      "experimental_se": null,
+      "source_pdf_page": 7,
+      "figure": "3",
+      "panel": "B",
+      "observation_kind": "digitized mean open square",
+      "unit": "CCI = 1000*a/(L*b), source Hunter Lab",
+      "cultivar": "Aoshima",
+      "environment": "on-tree commercial orchard Takamatsu Japan2017"
+    },
+    {
+      "dafb": 144,
+      "cci_mean": -19.93150684931507,
+      "cci_digitization_low": -20.205479452054796,
+      "cci_digitization_high": -19.65753424657534,
+      "x_pixel": 229,
+      "y_pixel": 483,
+      "date_methods_and_panel_B": "2017-09-20",
+      "experimental_se": null,
+      "source_pdf_page": 7,
+      "figure": "3",
+      "panel": "B",
+      "observation_kind": "digitized mean open square",
+      "unit": "CCI = 1000*a/(L*b), source Hunter Lab",
+      "cultivar": "Aoshima",
+      "environment": "on-tree commercial orchard Takamatsu Japan2017"
+    },
+    {
+      "dafb": 159,
+      "cci_mean": -19.315068493150683,
+      "cci_digitization_low": -19.58904109589041,
+      "cci_digitization_high": -19.041095890410958,
+      "x_pixel": 334,
+      "y_pixel": 474,
+      "date_methods_and_panel_B": "2017-10-05",
+      "experimental_se": null,
+      "source_pdf_page": 7,
+      "figure": "3",
+      "panel": "B",
+      "observation_kind": "digitized mean open square",
+      "unit": "CCI = 1000*a/(L*b), source Hunter Lab",
+      "cultivar": "Aoshima",
+      "environment": "on-tree commercial orchard Takamatsu Japan2017"
+    },
+    {
+      "dafb": 175,
+      "cci_mean": -12.534246575342465,
+      "cci_digitization_low": -12.808219178082194,
+      "cci_digitization_high": -12.26027397260274,
+      "x_pixel": 445,
+      "y_pixel": 375,
+      "date_methods_and_panel_B": "2017-10-21",
+      "experimental_se": null,
+      "source_pdf_page": 7,
+      "figure": "3",
+      "panel": "B",
+      "observation_kind": "digitized mean open square",
+      "unit": "CCI = 1000*a/(L*b), source Hunter Lab",
+      "cultivar": "Aoshima",
+      "environment": "on-tree commercial orchard Takamatsu Japan2017"
+    },
+    {
+      "dafb": 193,
+      "cci_mean": -0.9589041095890405,
+      "cci_digitization_low": -1.2328767123287658,
+      "cci_digitization_high": -0.6849315068493151,
+      "x_pixel": 562,
+      "y_pixel": 206,
+      "date_methods_and_panel_B": "2017-11-07",
+      "experimental_se": null,
+      "source_pdf_page": 7,
+      "figure": "3",
+      "panel": "B",
+      "observation_kind": "digitized mean open square",
+      "unit": "CCI = 1000*a/(L*b), source Hunter Lab",
+      "cultivar": "Aoshima",
+      "environment": "on-tree commercial orchard Takamatsu Japan2017"
+    },
+    {
+      "dafb": 204,
+      "cci_mean": 3.493150684931507,
+      "cci_digitization_low": 3.219178082191781,
+      "cci_digitization_high": 3.7671232876712333,
+      "x_pixel": 639,
+      "y_pixel": 141,
+      "date_methods_and_panel_B": "2017-11-18",
+      "experimental_se": null,
+      "source_pdf_page": 7,
+      "figure": "3",
+      "panel": "B",
+      "observation_kind": "digitized mean open square",
+      "unit": "CCI = 1000*a/(L*b), source Hunter Lab",
+      "cultivar": "Aoshima",
+      "environment": "on-tree commercial orchard Takamatsu Japan2017"
+    },
+    {
+      "dafb": 222,
+      "cci_mean": 5.068493150684931,
+      "cci_digitization_low": 4.794520547945206,
+      "cci_digitization_high": 5.342465753424658,
+      "x_pixel": 764,
+      "y_pixel": 118,
+      "date_methods_and_panel_B": "2017-12-06",
+      "experimental_se": null,
+      "source_pdf_page": 7,
+      "figure": "3",
+      "panel": "B",
+      "observation_kind": "digitized mean open square",
+      "unit": "CCI = 1000*a/(L*b), source Hunter Lab",
+      "cultivar": "Aoshima",
+      "environment": "on-tree commercial orchard Takamatsu Japan2017"
+    }
+  ],
+  "output_sha256": {
+    "mitalo2022_fig3b_cci.csv": "d3c4a51fabde2e92e4d59ebd4a486754a7d835639ad486a15fd06983ef0f9a48"
+  },
+  "biological_validation": false
+}

@@ -1,0 +1,100 @@
+{
+  "mode": "canopy",
+  "style_sha256": "4b2e3f70c7e389a3fdce2617c7c5b68c7f1fc265106c49707d1f364de27117fa",
+  "rendering_manifest_sha256": "b3d40582c670d2bac683f8842d91c6512fe7d30f2ec1cbe1a9c78b3420ef207b",
+  "python_packages": {
+    "mitsuba": "3.9.1",
+    "drjit": "1.5.0",
+    "numpy": "2.5.5",
+    "Pillow": "13.0.0"
+  },
+  "input_sha256": "a26015b21c1d17c21cc913f38fbd3310bfcbe31c1aa7b26911bc40893d4f949d",
+  "images": [
+    {
+      "file": "canopy_2015-03-01.png",
+      "width_m": 1.3422077057213033,
+      "pixels": 2400,
+      "sha256": "c770f7445adf0e52b8d571dc6ffa200c19cb70d34973f4d5cb466848dd255bab",
+      "date": "2015-03-01",
+      "state_sha256": "b9c94d7ee4910c9988b9130d951a53e20c50cd16f8277e160163e0154134f213",
+      "organs": {
+        "leaves": 25,
+        "buds": 0,
+        "flowers": 0,
+        "ovaries": 0,
+        "fruits": 0
+      }
+    },
+    {
+      "file": "canopy_2016-04-16.png",
+      "width_m": 1.3422077057213033,
+      "pixels": 2400,
+      "sha256": "e8ac7568a9f3614dff1c47d46c8a26f6a2130443290e76502b8f199324f6d405",
+      "date": "2016-04-16",
+      "state_sha256": "a78f9276d39b5e0f32d802aa7de5ef91426a3f9d9cafdb2cebb2e8a97d7a8f29",
+      "organs": {
+        "leaves": 151,
+        "buds": 0,
+        "flowers": 32,
+        "ovaries": 0,
+        "fruits": 0
+      }
+    },
+    {
+      "file": "canopy_2016-07-25.png",
+      "width_m": 1.3422077057213033,
+      "pixels": 2400,
+      "sha256": "06f54f85544e69e245de64b67f209931cd4c6b2ffc731e635c509731240973bb",
+      "date": "2016-07-25",
+      "state_sha256": "7c83cddb5e010379c0f091312dd51121fb3110812a9ac0af7e2d48db77e87786",
+      "organs": {
+        "leaves": 217,
+        "buds": 0,
+        "flowers": 0,
+        "ovaries": 0,
+        "fruits": 26
+      }
+    },
+    {
+      "file": "canopy_2016-11-14.png",
+      "width_m": 1.3422077057213033,
+      "pixels": 2400,
+      "sha256": "1d10d2fea4241efcb48c311f055e07e51e86e5660cdd18371ed9c2d7c4f04cef",
+      "date": "2016-11-14",
+      "state_sha256": "7ad89723ec7ef66f8ab01bca79ec21f7d3ce82a4a7eebe1cc5eef3e62e78e0ae",
+      "organs": {
+        "leaves": 239,
+        "buds": 0,
+        "flowers": 0,
+        "ovaries": 0,
+        "fruits": 26
+      }
+    }
+  ],
+  "detail_regions": {
+    "2015-03-01": [
+      0.4,
+      0.57,
+      0.5,
+      0.67
+    ],
+    "2016-04-16": [
+      0.5275,
+      0.4508333333333333,
+      0.6275,
+      0.5508333333333333
+    ],
+    "2016-07-25": [
+      0.5275,
+      0.4508333333333333,
+      0.6275,
+      0.5508333333333333
+    ],
+    "2016-11-14": [
+      0.5275,
+      0.4508333333333333,
+      0.6275,
+      0.5508333333333333
+    ]
+  }
+}

@@ -1,0 +1,71 @@
+# User-authorized Citrus transfer and empirical DAFB display scenario.
+# CCI means are digitized; RGB palette and linear interpolation are assumptions.
+[source]
+id = "Mitalo2022_Fig3B_Aoshima_2017"
+reference_stage = "full_bloom"
+cultivar = "Aoshima satsuma mandarin"
+target_cultivar = "Miyagawa-wase (explicit display extrapolation)"
+doi = "10.3389/fpls.2022.918226"
+conditions = "On-tree commercial orchard, Takamatsu, Japan, 2017; no isolated-fruit treatment mixed in"
+observation = "Digitized mean CCI from Fig3B; original instrument described as Hunter Lab"
+provenance = "study/provenance/mitalo2022_digitization_provenance.json"
+biological_validation = false
+
+[display]
+palette_description = "Illustrative green-yellow-orange sRGB-byte palette; not measured RGB, CIELAB reconstruction, carotenoid mass or internal maturity"
+interpolation = "Piecewise linear CCI in DAFB; piecewise linear display-byte RGB in CCI"
+outside_source_range = "Hold nearest CCI endpoint and flag extrapolation; no regreening or senescence rule"
+clock_policy = "Full-bloom origin required independently per fruit/cohort; missing origin never means DAFB0"
+source_csv_sha256 = "d3c4a51fabde2e92e4d59ebd4a486754a7d835639ad486a15fd06983ef0f9a48"
+
+[[points]]
+dafb = 130.0
+cci = -21.0958904109589
+
+[[points]]
+dafb = 144.0
+cci = -19.93150684931507
+
+[[points]]
+dafb = 159.0
+cci = -19.315068493150683
+
+[[points]]
+dafb = 175.0
+cci = -12.534246575342465
+
+[[points]]
+dafb = 193.0
+cci = -0.9589041095890405
+
+[[points]]
+dafb = 204.0
+cci = 3.493150684931507
+
+[[points]]
+dafb = 222.0
+cci = 5.068493150684931
+
+[[palette]]
+cci = -25.0
+rgb = [44, 96, 44]
+
+[[palette]]
+cci = -20.0
+rgb = [58, 112, 48]
+
+[[palette]]
+cci = -5.0
+rgb = [134, 158, 52]
+
+[[palette]]
+cci = 0.0
+rgb = [222, 190, 48]
+
+[[palette]]
+cci = 5.0
+rgb = [238, 122, 27]
+
+[[palette]]
+cci = 10.0
+rgb = [234, 95, 22]

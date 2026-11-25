@@ -1,0 +1,112 @@
+{
+  "status": "EXECUTED_EXPLICIT_ASSUMPTION_SOURCE_TISSUE_CONVERSION",
+  "source_partition_approval": "P051",
+  "conversion_authorization": "2026-11-14 user: treat as assumptions and seek Citrus then other-crop evidence",
+  "source_sha256": "465195fd46d2bfb18ed6e6112ced767dbd6c4e76cb6c08e334138f5d6fad3b74",
+  "configuration_sha256": "7bed77ecd8a8d00922d33208cda71d660120583ee47569394659ac1b11b9467c",
+  "residual_policy": "citrus_whole_tissue_constraint",
+  "partitions": [
+    {
+      "source_tissue_id": 1,
+      "source_tissue": "old_leaf",
+      "total_dry_mass_g": 11.386199724548137,
+      "soluble_sugar_dry_mass_g": 0.6536522064092449,
+      "starch_dry_mass_g": 0.7661084999850288,
+      "residual_structural_dry_mass_g": 9.966439018153864,
+      "sugar_carbon_g": 0.261460882563698,
+      "starch_carbon_g": 0.3404926666600128,
+      "residual_structural_carbon_g": 4.346488851064909,
+      "residual_carbon_fraction": 0.4361125215483466,
+      "transferred_whole_tissue_carbon_fraction": 0.4346,
+      "residual_parameter_role": "inferred_from_transferred_whole_tissue_C"
+    },
+    {
+      "source_tissue_id": 2,
+      "source_tissue": "old_stem",
+      "total_dry_mass_g": 3.916197819255444,
+      "soluble_sugar_dry_mass_g": 0.20992438380277018,
+      "starch_dry_mass_g": 0.1612769858723394,
+      "residual_structural_dry_mass_g": 3.5449964495803346,
+      "sugar_carbon_g": 0.08396975352110808,
+      "starch_carbon_g": 0.0716786603877064,
+      "residual_structural_carbon_g": 1.7006293524182656,
+      "residual_carbon_fraction": 0.4797266729617149,
+      "transferred_whole_tissue_carbon_fraction": 0.474,
+      "residual_parameter_role": "inferred_from_transferred_whole_tissue_C"
+    },
+    {
+      "source_tissue_id": 3,
+      "source_tissue": "trunk",
+      "total_dry_mass_g": 13.906164485423586,
+      "soluble_sugar_dry_mass_g": 0.3874782673957036,
+      "starch_dry_mass_g": 0.46497392087484435,
+      "residual_structural_dry_mass_g": 13.053712297153039,
+      "sugar_carbon_g": 0.15499130695828145,
+      "starch_carbon_g": 0.20665507594437527,
+      "residual_structural_carbon_g": 6.254906679261886,
+      "residual_carbon_fraction": 0.4791668865435356,
+      "transferred_whole_tissue_carbon_fraction": 0.4758,
+      "residual_parameter_role": "inferred_from_transferred_whole_tissue_C"
+    },
+    {
+      "source_tissue_id": 4,
+      "source_tissue": "root_crown",
+      "total_dry_mass_g": 37.15912134684753,
+      "soluble_sugar_dry_mass_g": 0.5077643910749351,
+      "starch_dry_mass_g": 3.4620299391472855,
+      "residual_structural_dry_mass_g": 33.189327016625306,
+      "sugar_carbon_g": 0.20310575642997405,
+      "starch_carbon_g": 1.538679972954349,
+      "residual_structural_carbon_g": 14.935197157481388,
+      "residual_carbon_fraction": 0.45,
+      "transferred_whole_tissue_carbon_fraction": null,
+      "residual_parameter_role": "explicit_fallback_assumption"
+    },
+    {
+      "source_tissue_id": 5,
+      "source_tissue": "roots",
+      "total_dry_mass_g": 9.6323166239253,
+      "soluble_sugar_dry_mass_g": 0.21333414983284046,
+      "starch_dry_mass_g": 0.8554885914278604,
+      "residual_structural_dry_mass_g": 8.563493882664599,
+      "sugar_carbon_g": 0.08533365993313619,
+      "starch_carbon_g": 0.3802171517457157,
+      "residual_structural_carbon_g": 3.8535722471990694,
+      "residual_carbon_fraction": 0.45,
+      "transferred_whole_tissue_carbon_fraction": null,
+      "residual_parameter_role": "explicit_fallback_assumption"
+    }
+  ],
+  "totals": {
+    "total_dry_mass_g": 76.0,
+    "soluble_sugar_dry_mass_g": 1.9721533985154942,
+    "starch_dry_mass_g": 5.7098779373073585,
+    "residual_structural_dry_mass_g": 68.31796866417714,
+    "sugar_carbon_g": 0.7888613594061977,
+    "starch_carbon_g": 2.537723527692159,
+    "residual_structural_carbon_g": 31.090794287425517,
+    "total_carbon_g": 34.41737917452387,
+    "effective_whole_carbon_fraction": 0.4528602522963667
+  },
+  "assumptions": {
+    "sugar": "Reported total-sugar assay mass is treated as glucose-equivalent effective soluble dry pool",
+    "starch": "Reported starch assay mass is treated as already polymer dry mass; no extra0.9 correction",
+    "residual": "Leaf/branch/trunk whole-tissue C fractions from Citrus sinensis are transferred and combined with Shimizu NSC to infer residual C; unmatched root_crown/mixed roots retain0.45. A mixed-study effective structural pool, not directly measured isolated cell-wall carbon.",
+    "sugar_availability": "All candidate sugar carbon enters the effective soluble pool; no export rate or immediate whole-pool mobilization implied"
+  },
+  "source_facts_preserved": {
+    "original_assay_convention_unresolved": true,
+    "raw_source_file_unchanged": true,
+    "root_crown_distinct": true,
+    "nsc_is_part_of_whole_DW": true
+  },
+  "not_implemented": [
+    "rootstock/scion split",
+    "functional hydraulic/anatomical mapping",
+    "initial geometry",
+    "calendar/weather",
+    "whole nursery growth simulation"
+  ],
+  "biological_validation": false,
+  "actual_nursery_simulation_run": false
+}

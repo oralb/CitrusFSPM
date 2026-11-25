@@ -1,0 +1,41 @@
+# Soil evidence for the Namwon experiments. The CLI accepts a separate numeric profile.
+[namwon_haengwon]
+place = "Namwon-eup, Seogwipo, Jeju"
+weather_latitude = 33.276944444444446
+weather_longitude = 126.70416666666667
+soil_series = "Haengwon series"
+orchard_texture = "silty loam (published wording)"
+selection = "Documented 20-year-old Miyagawa Wase orchard case within Namwon"
+orchard_doi = "10.7235/HORT.20240017"
+orchard_url = "https://www.hst-j.org/articles/xml/L2e2/"
+orchard_locator = "Kang et al. (2024), Methods, orchard and mulching treatments"
+orchard_html_sha256 = "ea7d5c511b354945a3266b1e38327eafc7a30bafe0006504a2dbcf381e9979c6"
+series_url = "https://soil.rda.go.kr/soilseriesKor/H/HAENGWONk.htm"
+series_html_sha256 = "851b761f113cea5bdf28faba889f886b7aa6e6aaf3ae3b03adb62761aeec83e9"
+type_pedon = "Seonheul-ri, Jocheon-eup. This is a separate site."
+hydraulic_status = "Orchard field capacity, retention, infiltration and drainage unconfirmed"
+
+[namwon_haengwon.water_retention_evidence]
+source_url = "https://agri.jeju.go.kr/files/board/2007%28375-393%29.pdf"
+source_pdf_sha256 = "a7d2ffc302eef9b6ec5c752a70834b593d6b8783cf6b021fd45aeabf00f3331e"
+locator = "Jeju Agricultural Research and Extension Services, 2007, Table 3 p. 380 (Haengwon sample) and Table 5 p. 390 (regional retention estimates by organic matter)"
+sample_organic_matter_g_kg = 185.83
+table_organic_matter_g_kg = [180.0, 190.0]
+table_suction_kPa = 30.0
+table_volumetric_water_percent = [48.6, 47.8]
+interpolated_theta_m3_m3 = 0.481336
+interpretation = "Linear interpolation of a regional empirical table at the organic matter of a separate same-series sample. Candidate at -30 kPa; direct field capacity of the modeled orchard is unknown."
+
+[namwon_haengwon.conductivity_evidence]
+source_url = "https://agri.jeju.go.kr/files/board/2005%28206-215%29.pdf"
+source_pdf_sha256 = "5adbed6153b4d825d3f5c58fac3ce4eff003b53c74a27786ac93ee27ad6c2e07"
+locator = "Jeju Agricultural Research and Extension Services, 2005, p. 211, Haengwon row under organic matter, bulk density and saturated hydraulic conductivity"
+organic_matter_g_kg = 172.0
+bulk_density_g_cm3 = 0.72
+saturated_hydraulic_conductivity_cm_h = 0.96
+saturated_hydraulic_conductivity_mm_h = 9.6
+interpretation = "Measured on a separate soil sample from the same series; site infiltration and drainage bounds have not been equated to this saturated conductivity."
+
+[profile_inputs]
+required = ["field_capacity_theta", "initial_theta", "retention_theta and retention_psi_mpa", "infiltration_limit_mm_h", "drainage_limit_mm_h", "effective root_depth_m", "ground_area_m2"]
+status = "Supply a documented complete profile for each site before using it in a regional crop run. A texture class alone does not identify these values."

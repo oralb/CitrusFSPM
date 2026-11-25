@@ -1,0 +1,149 @@
+{
+  "mode": "organs",
+  "style_sha256": "4b2e3f70c7e389a3fdce2617c7c5b68c7f1fc265106c49707d1f364de27117fa",
+  "rendering_manifest_sha256": "b3d40582c670d2bac683f8842d91c6512fe7d30f2ec1cbe1a9c78b3420ef207b",
+  "python_packages": {
+    "mitsuba": "3.9.1",
+    "drjit": "1.5.0",
+    "numpy": "2.5.5",
+    "Pillow": "13.0.0"
+  },
+  "input_sha256": "826507eacf0a2b5c90c261c3036f8bbf1d2a7830316592bb607b8e5a410c7510",
+  "images": [
+    {
+      "file": "leaf_1.png",
+      "width_m": 0.10754946985148119,
+      "pixels": 840,
+      "sha256": "74ae19aebd726970e27c440d5a0601c9c2dee53370a2db9070aa5d145c267e32",
+      "kind": "leaf",
+      "organ_id": 10201,
+      "date": "2015-03-29"
+    },
+    {
+      "file": "leaf_2.png",
+      "width_m": 0.10754946985148119,
+      "pixels": 840,
+      "sha256": "7e8b836acd9e5bce0d0ae5569a07d32fb1998f4371d542360379bdc7980d9124",
+      "kind": "leaf",
+      "organ_id": 10201,
+      "date": "2015-04-04"
+    },
+    {
+      "file": "leaf_3.png",
+      "width_m": 0.10754946985148119,
+      "pixels": 840,
+      "sha256": "5d20c59424cb59e3211cebc2446108d3353551d23b9fa01733ebe48124c5ecc7",
+      "kind": "leaf",
+      "organ_id": 10201,
+      "date": "2015-04-11"
+    },
+    {
+      "file": "leaf_4.png",
+      "width_m": 0.10754946985148119,
+      "pixels": 840,
+      "sha256": "f4c843b2e263ee27fffb09eb2bf1e6c17da8ae183815138bd6a2411e25aa69e8",
+      "kind": "leaf",
+      "organ_id": 10201,
+      "date": "2015-04-18"
+    },
+    {
+      "file": "leaf_5.png",
+      "width_m": 0.10754946985148119,
+      "pixels": 840,
+      "sha256": "4c2dd0a34d0c23db21a6c9b9fddaf251cacd154b32f7ffa7fa961a2ccc10cae5",
+      "kind": "leaf",
+      "organ_id": 10201,
+      "date": "2015-05-02"
+    },
+    {
+      "file": "flower_1.png",
+      "width_m": 0.03302370947800243,
+      "pixels": 840,
+      "sha256": "db17aaa8e7d6e2c847c95fa542df855a65d77780923eb19af1820bad9441de43",
+      "kind": "flower",
+      "organ_id": 2000001,
+      "date": "2016-03-18"
+    },
+    {
+      "file": "flower_2.png",
+      "width_m": 0.03302370947800243,
+      "pixels": 840,
+      "sha256": "6abfd19d47f450639a294d11f34ee27a970e008fa6a7a557a04962f44fa24567",
+      "kind": "flower",
+      "organ_id": 2000001,
+      "date": "2016-04-01"
+    },
+    {
+      "file": "flower_3.png",
+      "width_m": 0.03302370947800243,
+      "pixels": 840,
+      "sha256": "eb482fdcdc7bed3618ad12dc28ffe4ef81ad62619506acaf82a313c16f2eeb6f",
+      "kind": "flower",
+      "organ_id": 2000001,
+      "date": "2016-04-06"
+    },
+    {
+      "file": "flower_4.png",
+      "width_m": 0.03302370947800243,
+      "pixels": 840,
+      "sha256": "138907e1f046be46b9299a8a6964b894a78548dda140bd77ce4328bb7e6a95e9",
+      "kind": "flower",
+      "organ_id": 2000001,
+      "date": "2016-04-11"
+    },
+    {
+      "file": "flower_5.png",
+      "width_m": 0.03302370947800243,
+      "pixels": 840,
+      "sha256": "a3654dbd767103e0ee2813df9a1d1a2ed51bf68df14f3a75c2dfff1c65b8d0a6",
+      "kind": "flower",
+      "organ_id": 2000001,
+      "date": "2016-04-16"
+    },
+    {
+      "file": "fruit_1.png",
+      "width_m": 0.09753143513435436,
+      "pixels": 840,
+      "sha256": "ceba87e5f609fcd8d74864eb753eb7deef6f254162d5d535fb082efad4dbeb65",
+      "kind": "fruit",
+      "organ_id": 1000001,
+      "date": "2016-05-12"
+    },
+    {
+      "file": "fruit_2.png",
+      "width_m": 0.09753143513435436,
+      "pixels": 840,
+      "sha256": "bb77b2d8ba94d0a9ca63939af39bfa67552283b63ed6b249227d3122c4c5bda8",
+      "kind": "fruit",
+      "organ_id": 1000001,
+      "date": "2016-07-25"
+    },
+    {
+      "file": "fruit_3.png",
+      "width_m": 0.09753143513435436,
+      "pixels": 840,
+      "sha256": "e21ef264df0bcd4d952f4406b77149c9ccf030041699ee669a6be38c569cfc9b",
+      "kind": "fruit",
+      "organ_id": 1000001,
+      "date": "2016-10-08"
+    },
+    {
+      "file": "fruit_4.png",
+      "width_m": 0.09753143513435436,
+      "pixels": 840,
+      "sha256": "3df765f2a5854d9c723ddfdeee5f4c7264050013cb2734a431bef2b92df318e8",
+      "kind": "fruit",
+      "organ_id": 1000001,
+      "date": "2016-10-26"
+    },
+    {
+      "file": "fruit_5.png",
+      "width_m": 0.09753143513435436,
+      "pixels": 840,
+      "sha256": "be1301eadc31e6f513f2ef6ecc4f5fbc422b9ebbb5b2e305fb65544d0b412c68",
+      "kind": "fruit",
+      "organ_id": 1000001,
+      "date": "2016-11-25"
+    }
+  ]
+}

@@ -1,0 +1,84 @@
+# Temperatures in degrees C, death probabilities as fractions. Printed cohort means.
+# Temperature is the chamber treatment. Its use with field tissue temperature is a transfer.
+[sources.yamada1987]
+doi = "10.2503/jjshs.56.273"
+url = "https://www.jstage.jst.go.jp/article/jjshs1925/56/3/56_3_273/_pdf/-char/en"
+sha256 = "4c1b111a5cf7b384fb2b51779088d2ac410ea987794f69ee4884d37334a99432"
+locator = "p. 276 Table 3, irrigated controls, Nov 15, Dec 15, Jan 15; visually transcribed from printed table"
+material = "Three-year-old potted Miyagawa Wase on Poncirus trifoliata. Old/new leaves as labelled. Stem kill measured the next spring, leaf kill after three weeks. Stem age unreported."
+protocol = "Methods p. 274 refer to Yamada et al. (1985) as approximately the same freeze protocol. That paper specifies four hours and insulated pots. Four hours here is a protocol transfer."
+[sources.yamada1985]
+doi = "10.2503/jjshs.53.419"
+url = "https://www.jstage.jst.go.jp/article/jjshs1925/53/4/53_4_419/_pdf"
+sha256 = "6d4e4933bea6826321a4fa2d1f6e1f0dd216f0b4b8b876a9d24a752ecbf90d9a"
+locator = "p. 420 freeze method; p. 423 Tables 7-8"
+material = "The root-temperature treatments changed aboveground survival. Root mortality was not measured."
+[sources.nakagawa1975]
+doi = "10.2480/agrmet.31.149"
+url = "https://www.jstage.jst.go.jp/article/agrmet1943/31/3/31_3_149/_pdf"
+sha256 = "c6abd0a964b732ff8eb4836bf02720421598378378c362af9bcaf9d48f18c092"
+locator = "pp. 149–151. Table 1 (1974, 10–15 mm) and Table 2 (1975, 3–5 and 8–10 mm), early cultivar rows; percent frozen buds"
+material = "Potted Miyagawa Wase, two years in 1974 and three years in 1975. Wetted plants; 1 h at 0 C before and after 2 h setpoint. Separate untreated controls are not 0 C treatments. Bud length is measured stage, not age in days."
+[sources.konakahara1967]
+doi = "10.2503/jjshs.36.170"
+url = "https://www.jstage.jst.go.jp/article/jjshs1925/36/2/36_2_170/_pdf"
+sha256 = "d1e69b1d33f58143159c40993c0defd7f3deec0c808a958cfcf0eaeec4b3be34"
+locator = "p. 172 Table 1, Jan 28–Feb 3 1963; previous spring, summer and autumn flush cohorts; 3 h"
+material = "One-year-old Sugiyama satsuma nursery trees on trifoliate. Average ordinal injury from 1 (healthy) to 6 (killed); intermediate scores describe leaf scorch or shoot dieback."
+[sources.ebel2005]
+doi = "10.21273/JASHS.130.4.500"
+url = "https://journals.ashs.org/downloadpdf/journals/jashs/130/4/article-p500.pdf"
+locator = "pp. 500–502, 505. Alabama satsuma CHI500 counts hours at or below 10 C in 500 hours before a day. Active deacclimation was not fitted."
+application = "Exploratory transfer approved for the blended profile only. Count the 500 consecutive applied air temperatures before the onset of each organ's freezing event. Interpolate the November and January control probabilities. December is an independent table option. This is not a measured organ-specific rate."
+
+[winter]
+duration_h = 4
+[winter.november]
+temperature = [-10.0, -8.0, -6.0]
+leaf_old = [1.0, 1.0, 0.78]
+leaf_new = [1.0, 1.0, 0.21]
+shoot = [1.0, 0.76, 0.26]
+[winter.december]
+temperature = [-10.0, -8.0, -6.0]
+leaf_old = [1.0, 1.0, 1.0]
+leaf_new = [1.0, 0.39, 0.01]
+shoot = [0.47, 0.02, 0.01]
+[winter.january]
+temperature = [-12.0, -10.0, -8.0]
+leaf_old = [1.0, 1.0, 0.94]
+leaf_new = [1.0, 0.85, 0.00]
+shoot = [0.72, 0.11, 0.00]
+
+[bud]
+duration_h = 2
+[bud.short]
+length_mm = [3.0, 5.0]
+temperature = [-3.6, -2.5, -2.0]
+probability = [0.528, 0.310, 0.000]
+[bud.long]
+length_mm = [8.0, 10.0]
+temperature = [-3.4, -2.7, -1.7]
+probability = [0.976, 0.650, 0.038]
+[bud.late]
+length_mm = [10.0, 15.0]
+temperature = [-2.6]
+probability = [0.848]
+
+[sugiyama]
+duration_h = 3
+temperature = [-8.8, -7.8, -6.8, -5.3, -4.4]
+leaf_spring = [5, 1, 1, 1, 1]
+leaf_summer = [6, 1, 1, 1, 1]
+leaf_autumn = [6, 1, 1, 1, 1]
+shoot_spring = [2, 1, 1, 1, 1]
+shoot_summer = [2, 1, 1, 1, 1]
+shoot_autumn = [3, 1, 1, 1, 1]
+
+[canopy_cold_integration]
+thermal_predecessor = "study/manuscript_figures/frost_air_temperature.jl in the pre-package archive; dark January cold-air experiment with hydraulic minimum conductance, radiation and latent heat"
+biochemical_extension = "Author-approved extrapolation of the existing leaf response equations (absorbed PPFD, biochemical assimilation, hydraulic stomatal response and Q10 respiration) down to -12 degC"
+ordinary_leaf_bracket_C = [-5.0, 49.85]
+cold_leaf_bracket_C = [-12.0, -5.0]
+measured_precedence = "Organ input temperature and its stated source take precedence in the injury calculation"
+air_proxy = "In the live crop the effective hourly air input supplies shoot or flower-bud temperature when no organ temperature was supplied"
+floral_stage_scope = "Apply the all-flushing-bud assay to floral buds only at a matched stage. A model BBCH code alone does not assign a measured length"

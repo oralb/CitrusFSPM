@@ -1,0 +1,888 @@
+{
+  "csv_sha256": "35663a17ed2dbdf2540be04bea1079cddfd12332a6d1bd989ada8f1009a483ec",
+  "expected_rows": 96432,
+  "geometry_note": "Returned rounded coordinates identify the requested point; do not infer an exact grid-cell centre. Returned elevation is a grid average, not station elevation.",
+  "grid_resolution_source": "https://power.larc.nasa.gov/docs/services/",
+  "julia_version": "1.12.7",
+  "meteorology_grid_resolution_degrees": [
+    0.5,
+    0.625
+  ],
+  "no_heating_or_temperature_floor": true,
+  "no_interpolation": true,
+  "normalizer_sha256": "fea01f2e8751f2cec1b7fff65661b0e96c133299007261d03350fd09834db0f0",
+  "parameters": {
+    "ALLSKY_SFC_PAR_DIFF": {
+      "fill_count": 0,
+      "output_column": "par_diffuse_horizontal_Wh_m2",
+      "source_metadata": {
+        "units": "Wh/m^2",
+        "longname": "All Sky Surface Diffuse PAR"
+      },
+      "unusable_count": 0,
+      "usable_column": "par_diffuse_usable",
+      "usable_min_max": [
+        0.0,
+        341.42
+      ]
+    },
+    "ALLSKY_SFC_PAR_TOT": {
+      "fill_count": 0,
+      "output_column": "par_total_horizontal_Wh_m2",
+      "source_metadata": {
+        "units": "Wh/m^2",
+        "longname": "All Sky Surface Total PAR"
+      },
+      "unusable_count": 0,
+      "usable_column": "par_total_usable",
+      "usable_min_max": [
+        0.0,
+        456.1
+      ]
+    },
+    "ALLSKY_SFC_SW_DIFF": {
+      "fill_count": 0,
+      "output_column": "shortwave_diffuse_horizontal_Wh_m2",
+      "source_metadata": {
+        "units": "Wh/m^2",
+        "longname": "All Sky Surface Shortwave Diffuse Irradiance"
+      },
+      "unusable_count": 0,
+      "usable_column": "shortwave_diffuse_usable",
+      "usable_min_max": [
+        0.0,
+        584.12
+      ]
+    },
+    "ALLSKY_SFC_SW_DNI": {
+      "fill_count": 0,
+      "output_column": "shortwave_direct_normal_Wh_m2",
+      "source_metadata": {
+        "units": "Wh/m^2",
+        "longname": "All Sky Surface Shortwave Downward Direct Normal Irradiance"
+      },
+      "unusable_count": 0,
+      "usable_column": "shortwave_direct_normal_usable",
+      "usable_min_max": [
+        0.0,
+        1183.76
+      ]
+    },
+    "ALLSKY_SFC_SW_DWN": {
+      "fill_count": 0,
+      "output_column": "shortwave_global_horizontal_Wh_m2",
+      "source_metadata": {
+        "units": "Wh/m^2",
+        "longname": "All Sky Surface Shortwave Downward Irradiance"
+      },
+      "unusable_count": 0,
+      "usable_column": "shortwave_global_usable",
+      "usable_min_max": [
+        0.0,
+        1029.95
+      ]
+    },
+    "RH2M": {
+      "fill_count": 0,
+      "output_column": "relative_humidity_percent",
+      "source_metadata": {
+        "units": "%",
+        "longname": "Relative Humidity at 2 Meters"
+      },
+      "unusable_count": 0,
+      "usable_column": "humidity_usable",
+      "usable_min_max": [
+        33.48,
+        100.0
+      ]
+    },
+    "T2M": {
+      "fill_count": 0,
+      "output_column": "air_temperature_C",
+      "source_metadata": {
+        "units": "C",
+        "longname": "Temperature at 2 Meters"
+      },
+      "unusable_count": 0,
+      "usable_column": "temperature_usable",
+      "usable_min_max": [
+        -2.21,
+        32.67
+      ]
+    }
+  },
+  "qc_note": "No per-hour observation QC supplied. Usable flags check fill code and numerical range only; they are not biological/site validation.",
+  "requested_latitude": 33.276944444444446,
+  "requested_longitude": 126.70416666666667,
+  "rows": 96432,
+  "solar_grid_resolution_degrees": [
+    1,
+    1
+  ],
+  "solar_units_note": "Native hourly Wh/m^2 retained. Division by the one-hour duration gives the same numeric mean W/m^2. No broadband-to-PAR or energy-to-photon conversion applied.",
+  "source_kind": "Gridded reanalysis meteorology and satellite-derived solar/PAR; not AWS observations",
+  "sources": [
+    {
+      "url": "https://power.larc.nasa.gov/api/temporal/hourly/point?parameters=T2M,RH2M,ALLSKY_SFC_SW_DWN,ALLSKY_SFC_SW_DIFF,ALLSKY_SFC_SW_DNI,ALLSKY_SFC_PAR_TOT,ALLSKY_SFC_PAR_DIFF&community=RE&longitude=126.70416666666667&latitude=33.276944444444446&start=20141231&end=20141231&format=JSON&time-standard=UTC",
+      "file": "power_20141231_20141231_UTC_RE.json",
+      "retrieved_at_utc": "2026-11-15T02:31:35.495846+00:00",
+      "bytes": 4167,
+      "sha256": "949e21643c769ac36d5538d59ca96889389e06904ae71483828ea825cea8dea7",
+      "http_status": 200,
+      "header": {
+        "title": "NASA/POWER Source Native Resolution Hourly Data",
+        "api": {
+          "version": "v2.10.4",
+          "name": "POWER Hourly API"
+        },
+        "sources": [
+          "MERRA2",
+          "SYN1DEG",
+          "POWER"
+        ],
+        "fill_value": -999.0,
+        "time_standard": "UTC",
+        "start": "20141231",
+        "end": "20141231"
+      },
+      "parameters": {
+        "T2M": {
+          "units": "C",
+          "longname": "Temperature at 2 Meters"
+        },
+        "RH2M": {
+          "units": "%",
+          "longname": "Relative Humidity at 2 Meters"
+        },
+        "ALLSKY_SFC_SW_DWN": {
+          "units": "Wh/m^2",
+          "longname": "All Sky Surface Shortwave Downward Irradiance"
+        },
+        "ALLSKY_SFC_SW_DIFF": {
+          "units": "Wh/m^2",
+          "longname": "All Sky Surface Shortwave Diffuse Irradiance"
+        },
+        "ALLSKY_SFC_SW_DNI": {
+          "units": "Wh/m^2",
+          "longname": "All Sky Surface Shortwave Downward Direct Normal Irradiance"
+        },
+        "ALLSKY_SFC_PAR_TOT": {
+          "units": "Wh/m^2",
+          "longname": "All Sky Surface Total PAR"
+        },
+        "ALLSKY_SFC_PAR_DIFF": {
+          "units": "Wh/m^2",
+          "longname": "All Sky Surface Diffuse PAR"
+        }
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          126.704,
+          33.277,
+          47.21
+        ]
+      },
+      "messages": []
+    },
+    {
+      "url": "https://power.larc.nasa.gov/api/temporal/hourly/point?parameters=T2M,RH2M,ALLSKY_SFC_SW_DWN,ALLSKY_SFC_SW_DIFF,ALLSKY_SFC_SW_DNI,ALLSKY_SFC_PAR_TOT,ALLSKY_SFC_PAR_DIFF&community=RE&longitude=126.70416666666667&latitude=33.276944444444446&start=20150101&end=20151231&format=JSON&time-standard=UTC",
+      "file": "power_20150101_20151231_UTC_RE.json",
+      "retrieved_at_utc": "2026-11-15T02:31:37.472933+00:00",
+      "bytes": 1125878,
+      "sha256": "2d060b2f4a9f0e1f3820a9a1ea3e2f69637ed8ca89768d9abec73697d33860bd",
+      "http_status": 200,
+      "header": {
+        "title": "NASA/POWER Source Native Resolution Hourly Data",
+        "api": {
+          "version": "v2.10.4",
+          "name": "POWER Hourly API"
+        },
+        "sources": [
+          "MERRA2",
+          "SYN1DEG",
+          "POWER"
+        ],
+        "fill_value": -999.0,
+        "time_standard": "UTC",
+        "start": "20150101",
+        "end": "20151231"
+      },
+      "parameters": {
+        "T2M": {
+          "units": "C",
+          "longname": "Temperature at 2 Meters"
+        },
+        "RH2M": {
+          "units": "%",
+          "longname": "Relative Humidity at 2 Meters"
+        },
+        "ALLSKY_SFC_SW_DWN": {
+          "units": "Wh/m^2",
+          "longname": "All Sky Surface Shortwave Downward Irradiance"
+        },
+        "ALLSKY_SFC_SW_DIFF": {
+          "units": "Wh/m^2",
+          "longname": "All Sky Surface Shortwave Diffuse Irradiance"
+        },
+        "ALLSKY_SFC_SW_DNI": {
+          "units": "Wh/m^2",
+          "longname": "All Sky Surface Shortwave Downward Direct Normal Irradiance"
+        },
+        "ALLSKY_SFC_PAR_TOT": {
+          "units": "Wh/m^2",
+          "longname": "All Sky Surface Total PAR"
+        },
+        "ALLSKY_SFC_PAR_DIFF": {
+          "units": "Wh/m^2",
+          "longname": "All Sky Surface Diffuse PAR"
+        }
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          126.704,
+          33.277,
+          47.21
+        ]
+      },
+      "messages": []
+    },
+    {
+      "url": "https://power.larc.nasa.gov/api/temporal/hourly/point?parameters=T2M,RH2M,ALLSKY_SFC_SW_DWN,ALLSKY_SFC_SW_DIFF,ALLSKY_SFC_SW_DNI,ALLSKY_SFC_PAR_TOT,ALLSKY_SFC_PAR_DIFF&community=RE&longitude=126.70416666666667&latitude=33.276944444444446&start=20160101&end=20161231&format=JSON&time-standard=UTC",
+      "file": "power_20160101_20161231_UTC_RE.json",
+      "retrieved_at_utc": "2026-11-15T02:31:39.510480+00:00",
+      "bytes": 1129040,
+      "sha256": "cc46337e5cffb8e7a3aceb552755e5235c9accaea42466a5e6df19b9afb4e5be",
+      "http_status": 200,
+      "header": {
+        "title": "NASA/POWER Source Native Resolution Hourly Data",
+        "api": {
+          "version": "v2.10.4",
+          "name": "POWER Hourly API"
+        },
+        "sources": [
+          "MERRA2",
+          "SYN1DEG",
+          "POWER"
+        ],
+        "fill_value": -999.0,
+        "time_standard": "UTC",
+        "start": "20160101",
+        "end": "20161231"
+      },
+      "parameters": {
+        "T2M": {
+          "units": "C",
+          "longname": "Temperature at 2 Meters"
+        },
+        "RH2M": {
+          "units": "%",
+          "longname": "Relative Humidity at 2 Meters"
+        },
+        "ALLSKY_SFC_SW_DWN": {
+          "units": "Wh/m^2",
+          "longname": "All Sky Surface Shortwave Downward Irradiance"
+        },
+        "ALLSKY_SFC_SW_DIFF": {
+          "units": "Wh/m^2",
+          "longname": "All Sky Surface Shortwave Diffuse Irradiance"
+        },
+        "ALLSKY_SFC_SW_DNI": {
+          "units": "Wh/m^2",
+          "longname": "All Sky Surface Shortwave Downward Direct Normal Irradiance"
+        },
+        "ALLSKY_SFC_PAR_TOT": {
+          "units": "Wh/m^2",
+          "longname": "All Sky Surface Total PAR"
+        },
+        "ALLSKY_SFC_PAR_DIFF": {
+          "units": "Wh/m^2",
+          "longname": "All Sky Surface Diffuse PAR"
+        }
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          126.704,
+          33.277,
+          47.21
+        ]
+      },
+      "messages": []
+    },
+    {
+      "url": "https://power.larc.nasa.gov/api/temporal/hourly/point?parameters=T2M,RH2M,ALLSKY_SFC_SW_DWN,ALLSKY_SFC_SW_DIFF,ALLSKY_SFC_SW_DNI,ALLSKY_SFC_PAR_TOT,ALLSKY_SFC_PAR_DIFF&community=RE&longitude=126.70416666666667&latitude=33.276944444444446&start=20170101&end=20171231&format=JSON&time-standard=UTC",
+      "file": "power_20170101_20171231_UTC_RE.json",
+      "retrieved_at_utc": "2026-11-15T02:31:40.557741+00:00",
+      "bytes": 1127213,
+      "sha256": "eb44a6fce36124368ec45dd8cb8a81a5ab062ccdb6e859b2823353a38bf1c282",
+      "http_status": 200,
+      "header": {
+        "title": "NASA/POWER Source Native Resolution Hourly Data",
+        "api": {
+          "version": "v2.10.4",
+          "name": "POWER Hourly API"
+        },
+        "sources": [
+          "MERRA2",
+          "SYN1DEG",
+          "POWER"
+        ],
+        "fill_value": -999.0,
+        "time_standard": "UTC",
+        "start": "20170101",
+        "end": "20171231"
+      },
+      "parameters": {
+        "T2M": {
+          "units": "C",
+          "longname": "Temperature at 2 Meters"
+        },
+        "RH2M": {
+          "units": "%",
+          "longname": "Relative Humidity at 2 Meters"
+        },
+        "ALLSKY_SFC_SW_DWN": {
+          "units": "Wh/m^2",
+          "longname": "All Sky Surface Shortwave Downward Irradiance"
+        },
+        "ALLSKY_SFC_SW_DIFF": {
+          "units": "Wh/m^2",
+          "longname": "All Sky Surface Shortwave Diffuse Irradiance"
+        },
+        "ALLSKY_SFC_SW_DNI": {
+          "units": "Wh/m^2",
+          "longname": "All Sky Surface Shortwave Downward Direct Normal Irradiance"
+        },
+        "ALLSKY_SFC_PAR_TOT": {
+          "units": "Wh/m^2",
+          "longname": "All Sky Surface Total PAR"
+        },
+        "ALLSKY_SFC_PAR_DIFF": {
+          "units": "Wh/m^2",
+          "longname": "All Sky Surface Diffuse PAR"
+        }
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          126.704,
+          33.277,
+          47.21
+        ]
+      },
+      "messages": []
+    },
+    {
+      "url": "https://power.larc.nasa.gov/api/temporal/hourly/point?parameters=T2M,RH2M,ALLSKY_SFC_SW_DWN,ALLSKY_SFC_SW_DIFF,ALLSKY_SFC_SW_DNI,ALLSKY_SFC_PAR_TOT,ALLSKY_SFC_PAR_DIFF&community=RE&longitude=126.70416666666667&latitude=33.276944444444446&start=20180101&end=20181231&format=JSON&time-standard=UTC",
+      "file": "power_20180101_20181231_UTC_RE.json",
+      "retrieved_at_utc": "2026-11-15T02:31:41.658784+00:00",
+      "bytes": 1127157,
+      "sha256": "e87e8f8e17ec4c71c440304f510ad7dfcbcb846d41124b41ba04f95e15336f31",
+      "http_status": 200,
+      "header": {
+        "title": "NASA/POWER Source Native Resolution Hourly Data",
+        "api": {
+          "version": "v2.10.4",
+          "name": "POWER Hourly API"
+        },
+        "sources": [
+          "MERRA2",
+          "SYN1DEG",
+          "POWER"
+        ],
+        "fill_value": -999.0,
+        "time_standard": "UTC",
+        "start": "20180101",
+        "end": "20181231"
+      },
+      "parameters": {
+        "T2M": {
+          "units": "C",
+          "longname": "Temperature at 2 Meters"
+        },
+        "RH2M": {
+          "units": "%",
+          "longname": "Relative Humidity at 2 Meters"
+        },
+        "ALLSKY_SFC_SW_DWN": {
+          "units": "Wh/m^2",
+          "longname": "All Sky Surface Shortwave Downward Irradiance"
+        },
+        "ALLSKY_SFC_SW_DIFF": {
+          "units": "Wh/m^2",
+          "longname": "All Sky Surface Shortwave Diffuse Irradiance"
+        },
+        "ALLSKY_SFC_SW_DNI": {
+          "units": "Wh/m^2",
+          "longname": "All Sky Surface Shortwave Downward Direct Normal Irradiance"
+        },
+        "ALLSKY_SFC_PAR_TOT": {
+          "units": "Wh/m^2",
+          "longname": "All Sky Surface Total PAR"
+        },
+        "ALLSKY_SFC_PAR_DIFF": {
+          "units": "Wh/m^2",
+          "longname": "All Sky Surface Diffuse PAR"
+        }
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          126.704,
+          33.277,
+          47.21
+        ]
+      },
+      "messages": []
+    },
+    {
+      "url": "https://power.larc.nasa.gov/api/temporal/hourly/point?parameters=T2M,RH2M,ALLSKY_SFC_SW_DWN,ALLSKY_SFC_SW_DIFF,ALLSKY_SFC_SW_DNI,ALLSKY_SFC_PAR_TOT,ALLSKY_SFC_PAR_DIFF&community=RE&longitude=126.70416666666667&latitude=33.276944444444446&start=20190101&end=20191231&format=JSON&time-standard=UTC",
+      "file": "power_20190101_20191231_UTC_RE.json",
+      "retrieved_at_utc": "2026-11-15T02:31:43.523812+00:00",
+      "bytes": 1127011,
+      "sha256": "f3d2bf1fb6c95983fbdec40d888630b60b683a0bfeb9353fce9ae71da3d6d7a7",
+      "http_status": 200,
+      "header": {
+        "title": "NASA/POWER Source Native Resolution Hourly Data",
+        "api": {
+          "version": "v2.10.4",
+          "name": "POWER Hourly API"
+        },
+        "sources": [
+          "MERRA2",
+          "SYN1DEG",
+          "POWER"
+        ],
+        "fill_value": -999.0,
+        "time_standard": "UTC",
+        "start": "20190101",
+        "end": "20191231"
+      },
+      "parameters": {
+        "T2M": {
+          "units": "C",
+          "longname": "Temperature at 2 Meters"
+        },
+        "RH2M": {
+          "units": "%",
+          "longname": "Relative Humidity at 2 Meters"
+        },
+        "ALLSKY_SFC_SW_DWN": {
+          "units": "Wh/m^2",
+          "longname": "All Sky Surface Shortwave Downward Irradiance"
+        },
+        "ALLSKY_SFC_SW_DIFF": {
+          "units": "Wh/m^2",
+          "longname": "All Sky Surface Shortwave Diffuse Irradiance"
+        },
+        "ALLSKY_SFC_SW_DNI": {
+          "units": "Wh/m^2",
+          "longname": "All Sky Surface Shortwave Downward Direct Normal Irradiance"
+        },
+        "ALLSKY_SFC_PAR_TOT": {
+          "units": "Wh/m^2",
+          "longname": "All Sky Surface Total PAR"
+        },
+        "ALLSKY_SFC_PAR_DIFF": {
+          "units": "Wh/m^2",
+          "longname": "All Sky Surface Diffuse PAR"
+        }
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          126.704,
+          33.277,
+          47.21
+        ]
+      },
+      "messages": []
+    },
+    {
+      "url": "https://power.larc.nasa.gov/api/temporal/hourly/point?parameters=T2M,RH2M,ALLSKY_SFC_SW_DWN,ALLSKY_SFC_SW_DIFF,ALLSKY_SFC_SW_DNI,ALLSKY_SFC_PAR_TOT,ALLSKY_SFC_PAR_DIFF&community=RE&longitude=126.70416666666667&latitude=33.276944444444446&start=20200101&end=20201231&format=JSON&time-standard=UTC",
+      "file": "power_20200101_20201231_UTC_RE.json",
+      "retrieved_at_utc": "2026-11-15T02:31:44.632827+00:00",
+      "bytes": 1129778,
+      "sha256": "f9ddc0bde8df99e2edc79cfabc04a4f4a1c2d9b9f35a6c9d174bb186e672d2ea",
+      "http_status": 200,
+      "header": {
+        "title": "NASA/POWER Source Native Resolution Hourly Data",
+        "api": {
+          "version": "v2.10.4",
+          "name": "POWER Hourly API"
+        },
+        "sources": [
+          "MERRA2",
+          "SYN1DEG",
+          "POWER"
+        ],
+        "fill_value": -999.0,
+        "time_standard": "UTC",
+        "start": "20200101",
+        "end": "20201231"
+      },
+      "parameters": {
+        "T2M": {
+          "units": "C",
+          "longname": "Temperature at 2 Meters"
+        },
+        "RH2M": {
+          "units": "%",
+          "longname": "Relative Humidity at 2 Meters"
+        },
+        "ALLSKY_SFC_SW_DWN": {
+          "units": "Wh/m^2",
+          "longname": "All Sky Surface Shortwave Downward Irradiance"
+        },
+        "ALLSKY_SFC_SW_DIFF": {
+          "units": "Wh/m^2",
+          "longname": "All Sky Surface Shortwave Diffuse Irradiance"
+        },
+        "ALLSKY_SFC_SW_DNI": {
+          "units": "Wh/m^2",
+          "longname": "All Sky Surface Shortwave Downward Direct Normal Irradiance"
+        },
+        "ALLSKY_SFC_PAR_TOT": {
+          "units": "Wh/m^2",
+          "longname": "All Sky Surface Total PAR"
+        },
+        "ALLSKY_SFC_PAR_DIFF": {
+          "units": "Wh/m^2",
+          "longname": "All Sky Surface Diffuse PAR"
+        }
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          126.704,
+          33.277,
+          47.21
+        ]
+      },
+      "messages": []
+    },
+    {
+      "url": "https://power.larc.nasa.gov/api/temporal/hourly/point?parameters=T2M,RH2M,ALLSKY_SFC_SW_DWN,ALLSKY_SFC_SW_DIFF,ALLSKY_SFC_SW_DNI,ALLSKY_SFC_PAR_TOT,ALLSKY_SFC_PAR_DIFF&community=RE&longitude=126.70416666666667&latitude=33.276944444444446&start=20210101&end=20211231&format=JSON&time-standard=UTC",
+      "file": "power_20210101_20211231_UTC_RE.json",
+      "retrieved_at_utc": "2026-11-15T02:31:45.678410+00:00",
+      "bytes": 1127914,
+      "sha256": "313a30146bab9e7be963479fb379e6bff6a2eb34c292fc6a3c344d8c257e0474",
+      "http_status": 200,
+      "header": {
+        "title": "NASA/POWER Source Native Resolution Hourly Data",
+        "api": {
+          "version": "v2.10.4",
+          "name": "POWER Hourly API"
+        },
+        "sources": [
+          "MERRA2",
+          "SYN1DEG",
+          "POWER"
+        ],
+        "fill_value": -999.0,
+        "time_standard": "UTC",
+        "start": "20210101",
+        "end": "20211231"
+      },
+      "parameters": {
+        "T2M": {
+          "units": "C",
+          "longname": "Temperature at 2 Meters"
+        },
+        "RH2M": {
+          "units": "%",
+          "longname": "Relative Humidity at 2 Meters"
+        },
+        "ALLSKY_SFC_SW_DWN": {
+          "units": "Wh/m^2",
+          "longname": "All Sky Surface Shortwave Downward Irradiance"
+        },
+        "ALLSKY_SFC_SW_DIFF": {
+          "units": "Wh/m^2",
+          "longname": "All Sky Surface Shortwave Diffuse Irradiance"
+        },
+        "ALLSKY_SFC_SW_DNI": {
+          "units": "Wh/m^2",
+          "longname": "All Sky Surface Shortwave Downward Direct Normal Irradiance"
+        },
+        "ALLSKY_SFC_PAR_TOT": {
+          "units": "Wh/m^2",
+          "longname": "All Sky Surface Total PAR"
+        },
+        "ALLSKY_SFC_PAR_DIFF": {
+          "units": "Wh/m^2",
+          "longname": "All Sky Surface Diffuse PAR"
+        }
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          126.704,
+          33.277,
+          47.21
+        ]
+      },
+      "messages": []
+    },
+    {
+      "url": "https://power.larc.nasa.gov/api/temporal/hourly/point?parameters=T2M,RH2M,ALLSKY_SFC_SW_DWN,ALLSKY_SFC_SW_DIFF,ALLSKY_SFC_SW_DNI,ALLSKY_SFC_PAR_TOT,ALLSKY_SFC_PAR_DIFF&community=RE&longitude=126.70416666666667&latitude=33.276944444444446&start=20220101&end=20221231&format=JSON&time-standard=UTC",
+      "file": "power_20220101_20221231_UTC_RE.json",
+      "retrieved_at_utc": "2026-11-15T02:31:47.562900+00:00",
+      "bytes": 1127491,
+      "sha256": "cdb4580c8d963bb270bea5a82c8f8ab4b80318c09f0d9170a11f33a75bd6e2cd",
+      "http_status": 200,
+      "header": {
+        "title": "NASA/POWER Source Native Resolution Hourly Data",
+        "api": {
+          "version": "v2.10.4",
+          "name": "POWER Hourly API"
+        },
+        "sources": [
+          "MERRA2",
+          "SYN1DEG",
+          "POWER"
+        ],
+        "fill_value": -999.0,
+        "time_standard": "UTC",
+        "start": "20220101",
+        "end": "20221231"
+      },
+      "parameters": {
+        "T2M": {
+          "units": "C",
+          "longname": "Temperature at 2 Meters"
+        },
+        "RH2M": {
+          "units": "%",
+          "longname": "Relative Humidity at 2 Meters"
+        },
+        "ALLSKY_SFC_SW_DWN": {
+          "units": "Wh/m^2",
+          "longname": "All Sky Surface Shortwave Downward Irradiance"
+        },
+        "ALLSKY_SFC_SW_DIFF": {
+          "units": "Wh/m^2",
+          "longname": "All Sky Surface Shortwave Diffuse Irradiance"
+        },
+        "ALLSKY_SFC_SW_DNI": {
+          "units": "Wh/m^2",
+          "longname": "All Sky Surface Shortwave Downward Direct Normal Irradiance"
+        },
+        "ALLSKY_SFC_PAR_TOT": {
+          "units": "Wh/m^2",
+          "longname": "All Sky Surface Total PAR"
+        },
+        "ALLSKY_SFC_PAR_DIFF": {
+          "units": "Wh/m^2",
+          "longname": "All Sky Surface Diffuse PAR"
+        }
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          126.704,
+          33.277,
+          47.21
+        ]
+      },
+      "messages": []
+    },
+    {
+      "url": "https://power.larc.nasa.gov/api/temporal/hourly/point?parameters=T2M,RH2M,ALLSKY_SFC_SW_DWN,ALLSKY_SFC_SW_DIFF,ALLSKY_SFC_SW_DNI,ALLSKY_SFC_PAR_TOT,ALLSKY_SFC_PAR_DIFF&community=RE&longitude=126.70416666666667&latitude=33.276944444444446&start=20230101&end=20231231&format=JSON&time-standard=UTC",
+      "file": "power_20230101_20231231_UTC_RE.json",
+      "retrieved_at_utc": "2026-11-15T02:31:48.623127+00:00",
+      "bytes": 1127137,
+      "sha256": "fe9b47ce9b4fe4f52f980da0e96023dbfdf165b77506cab63232a98cc92ff27a",
+      "http_status": 200,
+      "header": {
+        "title": "NASA/POWER Source Native Resolution Hourly Data",
+        "api": {
+          "version": "v2.10.4",
+          "name": "POWER Hourly API"
+        },
+        "sources": [
+          "MERRA2",
+          "SYN1DEG",
+          "POWER"
+        ],
+        "fill_value": -999.0,
+        "time_standard": "UTC",
+        "start": "20230101",
+        "end": "20231231"
+      },
+      "parameters": {
+        "T2M": {
+          "units": "C",
+          "longname": "Temperature at 2 Meters"
+        },
+        "RH2M": {
+          "units": "%",
+          "longname": "Relative Humidity at 2 Meters"
+        },
+        "ALLSKY_SFC_SW_DWN": {
+          "units": "Wh/m^2",
+          "longname": "All Sky Surface Shortwave Downward Irradiance"
+        },
+        "ALLSKY_SFC_SW_DIFF": {
+          "units": "Wh/m^2",
+          "longname": "All Sky Surface Shortwave Diffuse Irradiance"
+        },
+        "ALLSKY_SFC_SW_DNI": {
+          "units": "Wh/m^2",
+          "longname": "All Sky Surface Shortwave Downward Direct Normal Irradiance"
+        },
+        "ALLSKY_SFC_PAR_TOT": {
+          "units": "Wh/m^2",
+          "longname": "All Sky Surface Total PAR"
+        },
+        "ALLSKY_SFC_PAR_DIFF": {
+          "units": "Wh/m^2",
+          "longname": "All Sky Surface Diffuse PAR"
+        }
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          126.704,
+          33.277,
+          47.21
+        ]
+      },
+      "messages": []
+    },
+    {
+      "url": "https://power.larc.nasa.gov/api/temporal/hourly/point?parameters=T2M,RH2M,ALLSKY_SFC_SW_DWN,ALLSKY_SFC_SW_DIFF,ALLSKY_SFC_SW_DNI,ALLSKY_SFC_PAR_TOT,ALLSKY_SFC_PAR_DIFF&community=RE&longitude=126.70416666666667&latitude=33.276944444444446&start=20240101&end=20241231&format=JSON&time-standard=UTC",
+      "file": "power_20240101_20241231_UTC_RE.json",
+      "retrieved_at_utc": "2026-11-15T02:31:49.614753+00:00",
+      "bytes": 1129825,
+      "sha256": "c485df5354870947028ec1b01eeb0e549ffe81b0d3e54ea44b25615c0b4879cb",
+      "http_status": 200,
+      "header": {
+        "title": "NASA/POWER Source Native Resolution Hourly Data",
+        "api": {
+          "version": "v2.10.4",
+          "name": "POWER Hourly API"
+        },
+        "sources": [
+          "MERRA2",
+          "SYN1DEG",
+          "POWER"
+        ],
+        "fill_value": -999.0,
+        "time_standard": "UTC",
+        "start": "20240101",
+        "end": "20241231"
+      },
+      "parameters": {
+        "T2M": {
+          "units": "C",
+          "longname": "Temperature at 2 Meters"
+        },
+        "RH2M": {
+          "units": "%",
+          "longname": "Relative Humidity at 2 Meters"
+        },
+        "ALLSKY_SFC_SW_DWN": {
+          "units": "Wh/m^2",
+          "longname": "All Sky Surface Shortwave Downward Irradiance"
+        },
+        "ALLSKY_SFC_SW_DIFF": {
+          "units": "Wh/m^2",
+          "longname": "All Sky Surface Shortwave Diffuse Irradiance"
+        },
+        "ALLSKY_SFC_SW_DNI": {
+          "units": "Wh/m^2",
+          "longname": "All Sky Surface Shortwave Downward Direct Normal Irradiance"
+        },
+        "ALLSKY_SFC_PAR_TOT": {
+          "units": "Wh/m^2",
+          "longname": "All Sky Surface Total PAR"
+        },
+        "ALLSKY_SFC_PAR_DIFF": {
+          "units": "Wh/m^2",
+          "longname": "All Sky Surface Diffuse PAR"
+        }
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          126.704,
+          33.277,
+          47.21
+        ]
+      },
+      "messages": []
+    },
+    {
+      "url": "https://power.larc.nasa.gov/api/temporal/hourly/point?parameters=T2M,RH2M,ALLSKY_SFC_SW_DWN,ALLSKY_SFC_SW_DIFF,ALLSKY_SFC_SW_DNI,ALLSKY_SFC_PAR_TOT,ALLSKY_SFC_PAR_DIFF&community=RE&longitude=126.70416666666667&latitude=33.276944444444446&start=20250101&end=20251231&format=JSON&time-standard=UTC",
+      "file": "power_20250101_20251231_UTC_RE.json",
+      "retrieved_at_utc": "2026-11-15T02:31:51.568666+00:00",
+      "bytes": 1127711,
+      "sha256": "3b57d42a0664742b90651dafc790676ca548a232c56939af03862eab18e16b6e",
+      "http_status": 200,
+      "header": {
+        "title": "NASA/POWER Source Native Resolution Hourly Data",
+        "api": {
+          "version": "v2.10.4",
+          "name": "POWER Hourly API"
+        },
+        "sources": [
+          "MERRA2",
+          "SYN1DEG",
+          "POWER"
+        ],
+        "fill_value": -999.0,
+        "time_standard": "UTC",
+        "start": "20250101",
+        "end": "20251231"
+      },
+      "parameters": {
+        "T2M": {
+          "units": "C",
+          "longname": "Temperature at 2 Meters"
+        },
+        "RH2M": {
+          "units": "%",
+          "longname": "Relative Humidity at 2 Meters"
+        },
+        "ALLSKY_SFC_SW_DWN": {
+          "units": "Wh/m^2",
+          "longname": "All Sky Surface Shortwave Downward Irradiance"
+        },
+        "ALLSKY_SFC_SW_DIFF": {
+          "units": "Wh/m^2",
+          "longname": "All Sky Surface Shortwave Diffuse Irradiance"
+        },
+        "ALLSKY_SFC_SW_DNI": {
+          "units": "Wh/m^2",
+          "longname": "All Sky Surface Shortwave Downward Direct Normal Irradiance"
+        },
+        "ALLSKY_SFC_PAR_TOT": {
+          "units": "Wh/m^2",
+          "longname": "All Sky Surface Total PAR"
+        },
+        "ALLSKY_SFC_PAR_DIFF": {
+          "units": "Wh/m^2",
+          "longname": "All Sky Surface Diffuse PAR"
+        }
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          126.704,
+          33.277,
+          47.21
+        ]
+      },
+      "messages": []
+    }
+  ],
+  "status": "COMPLETE_GRID_DATA_ACQUISITION",
+  "timestamp_convention": "Start of a one-hour interval [timestamp,timestamp+1h)",
+  "timestamp_source": "https://power.larc.nasa.gov/docs/faqs/other/",
+  "timestamp_start_kst": "2015-01-01T00:00:00",
+  "timestamp_stop_exclusive_kst": "2026-01-01T00:00:00",
+  "timezone": "Asia/Seoul; UTC+09:00"
+}

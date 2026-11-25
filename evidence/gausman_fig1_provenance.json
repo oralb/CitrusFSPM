@@ -1,0 +1,68 @@
+{
+  "asset": "gausman_fig1_optical_points.csv",
+  "asset_sha256": "5af7d73dccc26e1e6c8a3e2d98efb24355605e6e87deba5f6381e96ac3ff55bb",
+  "source": {
+    "authors": ["H. W. Gausman", "R. Cardenas", "W. G. Hart"],
+    "title": "Aerial photography for sensing plant anomalies",
+    "archive": "NASA Technical Reports Server",
+    "accession": "19720004624",
+    "record_url": "https://ntrs.nasa.gov/citations/19720004624",
+    "pdf_url": "https://ntrs.nasa.gov/api/citations/19720004624/downloads/19720004624.pdf",
+    "metadata_publication_date": "1970-01-01",
+    "pdf_sha256": "ae1486895e3ea5ebd71fa9593fe9df9e50b6912a410e8c79034330e327026477",
+    "pdf_page_one_based": 5,
+    "chapter_page_label": "24-5",
+    "report_page_label": "78",
+    "figure": "Figure 1",
+    "panel": "Single panel",
+    "measurement_description_page_one_based": 4,
+    "dimension_units": {"wavelength_nm": "nm", "source_optics_ordinate": "%", "csv_optical_values": "fraction"}
+  },
+  "source_material": {
+    "taxon": "Citrus sinensis (L.) Osbeck",
+    "organ": "leaf",
+    "phenological_state": "mature",
+    "measured_face": "adaxial",
+    "cultivar_in_figure": null,
+    "leaf_count": 10,
+    "statistics": "Authors describe the reflectance and transmittance curves as averages of measurements on the upper faces of ten leaves. Replicate dispersion is unspecified.",
+    "measurement_method": "Model DK-2A spectrophotometer and reflectance attachment, corrected for MgO standard reflectance. The figure caption describes diffuse reflectance, transmittance and absorptance.",
+    "printed_checks": {
+      "750_to_1350_nm": "The authors give approximate diffuse reflectance of 55%, transmittance of 40% and absorptance of 5% for the region. The digitized trace exhibits a rise near its longwave boundary.",
+      "550_nm_inconsistency": "The source text prints 10% reflectance, 2% transmittance and 90% absorptance. These rounded values sum to 102%. This statement remains as printed; 550 nm is outside this extraction."
+    }
+  },
+  "digitization": {
+    "tool": "digitize_gausman_fig1.py",
+    "renderer": "pdftoppm (Poppler 26.10.0)",
+    "render_dpi": 400,
+    "crop_xywh_in_full_render_pixels": [1025, 711, 1175, 900],
+    "raster_format": "8-bit P5 PGM",
+    "raster_sha256": "31e866c338bb1737d835faebf0361205f0af9d7e4315b90b64336c1b052b5b3b",
+    "coordinate_frame": "Zero-based pixel centers measured from upper-left corner of the 1175 by 900 raster crop. Add (1025, 711) for full-page raster coordinates.",
+    "axis_anchors": [
+      {"wavelength_nm": 500, "ordinate_R_percent": 100, "ordinate_T_percent": 0, "x_px": 136.5, "y_px": 96.5},
+      {"wavelength_nm": 2500, "ordinate_R_percent": 100, "ordinate_T_percent": 0, "x_px": 980.5, "y_px": 88.0},
+      {"wavelength_nm": 500, "ordinate_R_percent": 0, "ordinate_T_percent": 100, "x_px": 139.0, "y_px": 761.0},
+      {"wavelength_nm": 2500, "ordinate_R_percent": 0, "ordinate_T_percent": 100, "x_px": 984.0, "y_px": 757.5}
+    ],
+    "algorithm": "Interpolate a straight sampling line between the top and bottom x positions at each requested wavelength. Identify the uppermost and lowermost dark runs in the non-label region. The upper stroke uses the inverted right transmittance axis and the lower stroke uses the left reflectance axis. The curve point is the dark-run midpoint; absorptance is derived as 1 minus reflectance minus transmittance.",
+    "dark_pixel_threshold": 80,
+    "axis_allowance_px": 3.0,
+    "additional_stroke_allowance_px": 2.0,
+    "interval_scope": "Heuristic digitization allowances combining the entire detected stroke and the vertical axis and reading margins. Each wavelength additionally has about 7.11 nm horizontal reading allowance. Coordinate allowances are reported separately and the optical intervals do not propagate horizontal uncertainty through the local spectral slope. They describe image-reading uncertainty, with experimental sampling dispersion unspecified.",
+    "wide_ink_envelope_nodes_nm": [700, 710, 720, 730],
+    "wide_ink_envelope_context": "The red-edge curve is steep and diagonal hatching merges with the dark envelope. The recorded wider bounds reflect this display ambiguity.",
+    "coverage_nm": [700, 2475],
+    "points": 47,
+    "right_endpoint": "Interior points extend to 2475 nm. At 2500 nm the drawn vertical axis obscures the curve endpoint; no value was digitized there.",
+    "data_type": "Digitized point readings of published mean curves with derived complementary absorptance. Ray-tracing wavelength weights and interpolation require separate numerical assumptions."
+  },
+  "visual_qa": {
+    "review_date": "2026-11-15",
+    "reviewed_overlay_sha256": "9eebae8094a70e622128652feb2c058fbe89416968f04f8074bee3faead30740",
+    "result": "All 47 pairs visually align with the intended borders of the hatched absorptance region. Blue rings mark the upper transmittance edge, red rings the lower reflectance edge. Checked steep red-edge and water absorption band neighborhoods and the final interior point adjacent to the right ticks.",
+    "reproduction": "Run digitize_gausman_fig1.py with the identified PDF and an ignored cache directory. The raster PNG overlay is named gausman_fig1_visual_qa.png."
+  },
+  "transfer_scope": "User-authorized sweet-orange optical proxy for exploratory Satsuma leaf energy balance. Species transfer, leaf-face transfer if applicable, and values used outside the digitized domain must be disclosed."
+}

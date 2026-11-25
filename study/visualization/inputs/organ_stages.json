@@ -1,0 +1,268 @@
+{
+  "fruit": [
+    {
+      "id": 1000001,
+      "date": "2016-05-12",
+      "dafb": 26,
+      "radius_m": 0.007367179544586595,
+      "diameter_mm": 14.734359089173191,
+      "dry_mass_g": 0.2295947562815066,
+      "peel_cci": -21.0958904109589,
+      "peel_hex": "#376c2f",
+      "colour_domain": "held_below_domain",
+      "flower_id": 2000001,
+      "pedicel_length_m": 0.012,
+      "full_bloom": "2016-04-16",
+      "water_g": 1.361573026988906,
+      "fresh_g": 1.5911677832704125
+    },
+    {
+      "id": 1000001,
+      "date": "2016-07-25",
+      "dafb": 100,
+      "radius_m": 0.023456398963347853,
+      "diameter_mm": 46.9127979266957,
+      "dry_mass_g": 4.234622060674281,
+      "peel_cci": -21.0958904109589,
+      "peel_hex": "#376c2f",
+      "colour_domain": "held_below_domain",
+      "flower_id": 2000001,
+      "pedicel_length_m": 0.012,
+      "full_bloom": "2016-04-16",
+      "water_g": 47.12197438688543,
+      "fresh_g": 51.35659644755971
+    },
+    {
+      "id": 1000001,
+      "date": "2016-10-08",
+      "dafb": 175,
+      "radius_m": 0.029960111247445,
+      "diameter_mm": 59.92022249489,
+      "dry_mass_g": 7.9160261385250426,
+      "peel_cci": -12.534246575342465,
+      "peel_hex": "#608732",
+      "colour_domain": "source_knot",
+      "flower_id": 2000001,
+      "pedicel_length_m": 0.020000000000000004,
+      "full_bloom": "2016-04-16",
+      "water_g": 99.09843760023436,
+      "fresh_g": 107.0144637387594
+    },
+    {
+      "id": 1000001,
+      "date": "2016-10-26",
+      "dafb": 193,
+      "radius_m": 0.031100349496933667,
+      "diameter_mm": 62.200698993867334,
+      "dry_mass_g": 9.067365607259433,
+      "peel_cci": -0.9589041095890405,
+      "peel_hex": "#cdb831",
+      "colour_domain": "source_knot",
+      "flower_id": 2000001,
+      "pedicel_length_m": 0.022000000000000006,
+      "full_bloom": "2016-04-16",
+      "water_g": 110.63645806254453,
+      "fresh_g": 119.70382366980397
+    },
+    {
+      "id": 1000001,
+      "date": "2016-11-25",
+      "dafb": 223,
+      "radius_m": 0.033407237444290735,
+      "diameter_mm": 66.81447488858147,
+      "dry_mass_g": 11.768330119456778,
+      "peel_cci": 5.068493150684931,
+      "peel_hex": "#ee7a1b",
+      "colour_domain": "held_above_domain",
+      "flower_id": 2000001,
+      "pedicel_length_m": 0.022,
+      "full_bloom": "2016-04-16",
+      "water_g": 136.5975052437768,
+      "fresh_g": 148.36583536323357
+    }
+  ],
+  "leaf": [
+    {
+      "id": 10201,
+      "date": "2015-03-29",
+      "age_days": 1,
+      "area_m2": 0.00019998053566851098,
+      "thermal_gdd": 5.281249999999986,
+      "potential_area_m2": 0.00019998053566851643,
+      "max_area_m2": 0.00318573203037273,
+      "sugar_c_g": 0.0008617646020768385,
+      "starch_c_g": 0.000846630328812478,
+      "major": [
+        0.009809374873272688,
+        0.0,
+        -0.007103932086161798
+      ],
+      "minor": [
+        0.0,
+        0.005393346087558807,
+        0.0
+      ],
+      "born_on": "2015-03-28"
+    },
+    {
+      "id": 10201,
+      "date": "2015-04-04",
+      "age_days": 7,
+      "area_m2": 0.0009525541039514771,
+      "thermal_gdd": 41.758333333333326,
+      "potential_area_m2": 0.0009525541039514802,
+      "max_area_m2": 0.00318573203037273,
+      "sugar_c_g": 0.005712096879024284,
+      "starch_c_g": 0.0,
+      "major": [
+        0.021408798486714193,
+        0.0,
+        -0.015504214331774298
+      ],
+      "minor": [
+        0.0,
+        0.01177088867021069,
+        0.0
+      ],
+      "born_on": "2015-03-28"
+    },
+    {
+      "id": 10201,
+      "date": "2015-04-11",
+      "age_days": 14,
+      "area_m2": 0.001546016538813347,
+      "thermal_gdd": 70.52333333333326,
+      "potential_area_m2": 0.0015460165388133517,
+      "max_area_m2": 0.00318573203037273,
+      "sugar_c_g": 0.01126045618697617,
+      "starch_c_g": 0.0,
+      "major": [
+        0.027274357948126344,
+        0.0,
+        -0.019752042210668876
+      ],
+      "minor": [
+        0.0,
+        0.014995864020958646,
+        0.0
+      ],
+      "born_on": "2015-03-28"
+    },
+    {
+      "id": 10201,
+      "date": "2015-04-18",
+      "age_days": 21,
+      "area_m2": 0.0021737357064367372,
+      "thermal_gdd": 100.94874999999976,
+      "potential_area_m2": 0.0021737357064367455,
+      "max_area_m2": 0.00318573203037273,
+      "sugar_c_g": 0.017089997957180643,
+      "starch_c_g": 3.545554943000706e-07,
+      "major": [
+        0.032340805889215694,
+        0.0,
+        -0.023421154927488225
+      ],
+      "minor": [
+        0.0,
+        0.017781475493035884,
+        0.0
+      ],
+      "born_on": "2015-03-28"
+    },
+    {
+      "id": 10201,
+      "date": "2015-05-02",
+      "age_days": 35,
+      "area_m2": 0.0031857320303727214,
+      "thermal_gdd": 150.0,
+      "potential_area_m2": 0.00318573203037273,
+      "max_area_m2": 0.00318573203037273,
+      "sugar_c_g": 0.03575266291102261,
+      "starch_c_g": 0.007081808268551025,
+      "major": [
+        0.039151832060846194,
+        0.0,
+        -0.028353688140401415
+      ],
+      "minor": [
+        0.0,
+        0.02152628307043948,
+        0.0
+      ],
+      "born_on": "2015-03-28"
+    }
+  ],
+  "flower": [
+    {
+      "code": 51,
+      "name": "Bud swelling",
+      "feature": "Closed bud with light green scales",
+      "id": 2000001,
+      "date": "2016-03-18",
+      "thermal_fraction": 0.0,
+      "paid_fraction": 0.0,
+      "retained_c_g": 0.0,
+      "bud_on": "2016-03-18"
+    },
+    {
+      "code": 55,
+      "name": "Green bud",
+      "feature": "An individual flower bud can be seen; its floral parts are still enclosed",
+      "id": 2000001,
+      "date": "2016-04-01",
+      "thermal_fraction": 0.36481765599902016,
+      "paid_fraction": 0.36481765599902016,
+      "retained_c_g": 0.019800843097002817,
+      "bud_on": "2016-03-18"
+    },
+    {
+      "code": 56,
+      "name": "White bud",
+      "feature": "The extending white corolla is about half covered by the calyx",
+      "id": 2000001,
+      "date": "2016-04-06",
+      "thermal_fraction": 0.5805739832362123,
+      "paid_fraction": 0.5805739832362123,
+      "retained_c_g": 0.03151123351412866,
+      "bud_on": "2016-03-18"
+    },
+    {
+      "code": 59,
+      "name": "Balloon bud",
+      "feature": "The closed elongated corolla encloses a hollow space",
+      "id": 2000001,
+      "date": "2016-04-11",
+      "thermal_fraction": 0.8142753899825442,
+      "paid_fraction": 0.8142753899825442,
+      "retained_c_g": 0.04419561106669257,
+      "bud_on": "2016-03-18"
+    },
+    {
+      "code": 60,
+      "name": "First open flowers",
+      "feature": "The first flowers on the plant have opened",
+      "id": 2000001,
+      "date": "2016-04-16",
+      "thermal_fraction": 1.0,
+      "paid_fraction": 1.0,
+      "retained_c_g": 0.054276,
+      "bud_on": "2016-03-18"
+    }
+  ],
+  "flower_evidence": "../../provenance/flower_stage_morphology.json",
+  "thermal_evidence": "../../provenance/floral_stage_thermal_fractions.json",
+  "preopening_measurement": {
+    "authors": "Sudo et al., 2021",
+    "doi": "10.3390/agronomy11122441",
+    "url": "https://www.mdpi.com/2073-4395/11/12/2441",
+    "pdf_sha256": "8c5ac75f78c016f0c877edf03a8a7fc8aed81c9229931d94a76a744e71e753fe",
+    "locator": "Methods §2.3 and PDF p. 5, Table 2 diploid control row and Fig. 3B",
+    "material": "Diploid Miyagawa-Wase on trifoliate orange, Shizuoka, May 2014; sampled just before bloom, 20 samples per measurement",
+    "bud_length_mm": 19.0,
+    "bud_width_mm": 7.5,
+    "petals_per_flower_mean": 5.0,
+    "scope": "Printed means for the pre-opening bud, not a measured BBCH assignment, size series or development rate."
+  },
+  "fruit_colour": "Aoshima CCI used for Miyagawa display; hold the nearest 130–222 DAFB endpoint. RGB is illustrative."
+}

@@ -1,0 +1,77 @@
+# This is an executable SOFTWARE REVIEW FIXTURE, not the selected nursery's
+# planting date, first-bearing prediction, weather, or fitted citrus scenario.
+# Production parameters.toml remains authoritative and is never overwritten.
+[scope]
+mode = "lifecycle_only"
+biological_validation = false
+carbon_water_coupled = false
+start_date = "2027-01-01"
+end_date = "2029-12-31"
+description = "Three cycles of source-informed organ topology with explicit test timing and inventories"
+
+[weather]
+mean_C = 15.0
+amplitude_C = 10.0
+phase_doy = 105.0
+period_days = 365.2425
+status = "synthetic daily temperature; not Jeju observations or a climate forecast"
+
+[development]
+forcing_origin = "01-01"
+budburst_base_C = 7.6
+budburst_gdd = 109.0
+full_bloom_base_C = 6.9
+full_bloom_gdd = 310.8
+thermal_status = "existing authority values retained; Seo2025 full text/origin unresolved, Jan1 remains H01 assumption"
+summer_opportunity_doy = 180
+autumn_opportunity_doy = 240
+leaf_expansion_days = 35.0
+leaf_abscission_days = 730.0
+senescence_window_days = 30.0
+leaf_status = "730 and35 retained old H01 assumptions; 30-day linear loss is a software fixture only, pending physiological selection"
+fruit_set_delay_days = 7
+harvest_dafb = 220
+reproductive_status = "7-day conversion and220-DAFB removal are test endpoints, not measured fruit-set time or maturity; colour endpoint222 does not determine harvest"
+leaf_curve = "linear"
+stem_activity_window = [3, 1, 10, 31]
+root_activity_window = [2, 1, 11, 30]
+minimum_activity_temperature_C = 5.0
+activity_status = "calendar/air-temperature test flags only; not soil-temperature responses or biomass growth"
+renewal_status = "caller supplies bud inventory on previously created axes; no predicted bud number, induction, fate probability, or first fruiting age"
+
+# Five morphology categories are CITRUS2e pp96–97 facts. These example leaf/
+# flower counts and their equal occurrence are NOT a measured joint distribution.
+[[shoot_type]]
+name = "leafless_generative"
+label_en = "Leafless reproductive shoot"
+kind = "leafless_inflorescence"
+leaves = 0
+flowers = 3
+
+[[shoot_type]]
+name = "few_flowers_few_leaves"
+label_en = "Mixed shoot with few flowers and few leaves"
+kind = "leafy_inflorescence"
+leaves = 2
+flowers = 2
+
+[[shoot_type]]
+name = "many_flowers_few_leaves"
+label_en = "Mixed shoot with many flowers and few leaves"
+kind = "leafy_inflorescence"
+leaves = 2
+flowers = 6
+
+[[shoot_type]]
+name = "few_flowers_many_leaves"
+label_en = "Mixed shoot with few flowers and many leaves"
+kind = "leafy_inflorescence"
+leaves = 8
+flowers = 2
+
+[[shoot_type]]
+name = "vegetative"
+label_en = "Vegetative shoot"
+kind = "vegetative"
+leaves = 8
+flowers = 0

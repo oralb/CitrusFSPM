@@ -1,0 +1,6 @@
+# Each test file loads its own model modules in a fresh Julia process.
+root=normpath(joinpath(@__DIR__,".."))
+for file in ("fruit_canopy_clearance.jl","frost_injury.jl","frost_coupling.jl",
+             "organ_development.jl","thermal_plateaus.jl","canopy_fruit.jl","fruit_elasticity.jl","organ_temperature_defaults.jl")
+    run(`$(Base.julia_cmd()) --startup-file=no --project=$root $(joinpath(@__DIR__,file))`)
+end

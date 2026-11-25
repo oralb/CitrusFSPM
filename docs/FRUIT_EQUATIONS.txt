@@ -1,0 +1,194 @@
+Current fruit equations and selectable saturation pressure
+==========================================================
+The interactive CLI defaults to ashrae_hyland_wexler for saturation pressure.
+The explicit fishman_1998 option retains the original approximation and guard.
+Both pressure options use the P084 growth-respiration floor in test.30.
+The historical synthetic Phase1 entry and low-level API default to the
+Fishman saturation-pressure approximation.
+
+Source: Fishman & Genard (1998), A biophysical model of fruit growth:
+simulation of seasonal and diurnal dynamics of mass.
+DOI: https://doi.org/10.1046/j.1365-3040.1998.00322.x
+Original source species: peach. Current Citrus coefficients include separately
+labelled borrowed/provisional inputs. The study uses a single pair of
+active-transport coefficients fitted jointly to five mature-orchard dry masses.
+
+State and units
+---------------
+W = fruit water (g); D = fruit dry mass (g); t = elapsed hours from fruit
+initialization, not automatically days after full bloom; T = temperature (K).
+C_f = Z D / W is the fruit sugar/water mass ratio. The approved convention is
+M_soluble = Z * total D. There is no initial sugar offset or extra sugar state.
+
+1. Mass balances
+  dW/dt = U_x + U_p - E
+  R_m = q_m(T) D
+  R_g = q_g * max(U_s - R_m, 0) / (1 + q_g)
+  R_total = R_m + R_g
+  dD/dt = U_s - R_total
+
+The P084 model assumption bounds growth respiration at zero each solver step.
+At positive dry growth it recovers Fishman and Genard Eq. 12. When U_s <= R_m,
+R_g = 0 and the full substrate deficit reduces D. Positive growth in a later
+step incurs growth respiration again. These fluxes are g dry material per
+fruit per hour. allocation_daily.csv sums accepted steps across attached fruits
+in g C, including net_import_c_g, maintenance_respiration_c_g,
+growth_respiration_c_g, respiration_c_g and retained_growth_c_g.
+
+U_p is phloem solution mass treated as water in the original approximation;
+this is an inherited approximation, not a newly added solvent correction.
+
+2. Surface water exchange (original Eq. 3)
+  E = A * [18 p_sat / (83 T)] * g_v * (H_f - H_a)
+  A = a * (W + D + excluded tissue fresh mass)^b  [cm2]
+
+H_f and H_a are internal and ambient relative humidities as fractions.
+g_v is vapour conductance (cm/h). Negative E is retained when H_a > H_f;
+the equation does not silently clamp surface water gain to zero.
+
+2a. fishman_1998 (explicit legacy CLI option; historical/API default)
+  p_sat = 0.008048 * exp(0.0547 * (T - 273.15))  [bar]
+The source states 283-323 K (9.85-49.85 C) for this approximation. This option
+preserves that interval. It is not a Citrus growth or respiration threshold.
+
+2b. ashrae_hyland_wexler (interactive CLI default)
+The published tomato code Td2svp uses ASHRAE/Hyland-Wexler thermodynamic
+coefficients. For T in K and natural logarithms, pressure is calculated in Pa:
+
+  T <= 273.15 K (ice reference):
+  ln(p_Pa) = -5.6745359e3/T + 6.3925247 - 9.6778430e-3*T
+             + 6.2215701e-7*T^2 + 2.0747825e-9*T^3
+             - 9.4840240e-13*T^4 + 4.1635019*ln(T)
+
+  T > 273.15 K (liquid-water reference):
+  ln(p_Pa) = -5.8002206e3/T + 1.3914993 - 4.8640239e-2*T
+             + 4.1764768e-5*T^2 - 1.4452093e-8*T^3 + 6.5459673*ln(T)
+
+  p_sat = exp(ln(p_Pa)) / 100000  [bar]
+
+The declared implementation range is 223.15-323.15 K (-50 to 50 C), selected
+from the source code's accuracy discussion. The whole-plant numerical envelope
+of -5 to 49.85 C remains a separate limit. No temperature clipping or heating
+is implied by selecting this equation. The phase reference is not a fruit
+freezing, injury, supercooling or acclimation model. With companion fruit
+weather the crop run uses the individual energy balance for tissue temperature,
+peel evaporation and latent heat loss. Custom runs without fruit weather
+use the air-temperature fruit boundary.
+
+Source: De Visser, Molenaar & Struik (2026), DOI 10.1093/jxb/erag331,
+Supplementary Protocol S2: p.31 fruit call, pp.36-39 Td2svp and checks.
+The source's warm-branch comment says kPa, while its header, active call and
+numerical checks use Pa. The implementation retains the numerical Pa basis;
+the discrepancy is recorded in evidence/fruit_temperature_provenance.toml.
+These are physical coefficients, not transplanted tomato biological conductance.
+No new biological parameter was fitted or substituted.
+
+3. Osmotic and vascular terms
+  pi_f = 83 T rho_w C_f / M_sugar + pi_f_background
+  pi_p = 83 T rho_w C_p / M_sugar + pi_p_background
+  P_x = stem water potential; P_p = P_x + pi_p
+  U_x = K_x [P_x - P_f - sigma_x (pi_x - pi_f)]
+  U_p = K_p [P_p - P_f - sigma_p (pi_p - pi_f)]
+  K_x = A_x L_x; K_p = A_p L_p; pi_x = 0; sigma_x = 1
+
+4. Substrate supply and age inhibition
+  U_s = D v_max [C_p / (K_M + C_p)] f_age
+        + (1 - sigma_p) [(C_p + C_f)/2] U_p
+        + A_p p_s (C_p - C_f)
+  General CLI default (--fruit-active-clock fishman):
+    f_age = 1 / [1 + exp((t - t_star)/tau)]
+  Paper runs (--fruit-active-clock s2_miyagawa):
+    f_age = exp(-1.69e-6 * (24 * a * s * 1.4^((T_C-21)/10))^2)
+    a is days after full bloom; current-step temperature T_C is in Celsius.
+    The 2000 Huangyan study fits Vmax and s together on five sampling dates.
+    See study/calibration/fit_result.json for fitted values and direct errors.
+    The earlier Namwon reference used Vmax=0.005224 g gDW^-1 h^-1 and s=0.1886.
+    Only the active influx uses this age multiplier. See study/README.md.
+
+Convection and diffusion retain their signs. Active uptake is age-inhibited.
+The common stem/phloem boundary comes from the existing whole-plant solver.
+
+5. Maintenance respiration
+  q_m(T) = q_m_293 * Q10^((T - 293)/10)
+
+6. Original algebraic pressure approximation
+  K = K_x + K_p; G = rho_w V phi
+  N = K_x(P_x + pi_f) + K_p[P_p - sigma_p(pi_p - pi_f)] - E
+  If N >= K Y: P_f = Y + (N - K Y)/(K + G)
+  If 0 <= N < K Y: P_f = N/K
+  If N < 0: current code stops; the source does not specify a complete
+            shrinking closure that can be silently substituted.
+The approved pressure approximation omits the dry-material volume-rate term.
+
+6a. Individual elastic pressure in the canopy (default --fruit-water-model elastic)
+  dP_f = epsilon * [d ln V - phi * max(P_f - Y, 0) dt]
+  V = (W + D)/rho_fruit, using the existing constant fruit density.
+  epsilon = 8 MPa (80 bar), parameter fruit_bulk_modulus, assumption H01.
+At the first evaluation of a newly attached fruit use section 6 to initialize
+P_f. Signed water and dry-material fluxes change volume over each accepted
+substep. The solver integrates elastic strain from the log volume ratio and
+uses an implicit endpoint for the trapezoidal irreversible-extension term.
+P_f feeds back to both vascular pathways at the next evaluation and persists
+in the tree checkpoint. The supported water-potential range ends at loss of
+turgor. The individual flux-evaluation and hour-end stock pressures are
+identified separately in canopy_rind_hourly.csv. The option
+--fruit-water-model fishman evaluates section 6 throughout.
+Ortega (1985), https://doi.org/10.1104/pp.79.1.318
+
+Base fruit values before paper-specific overrides
+----------------------------------------------------
+area coefficient a=5.286; exponent b=0.6595; g_v=32.72727272727273 cm/h;
+H_f=0.98; xylem and phloem area fractions both 0.0273;
+L_x=L_p=0.00972 g cm^-2 bar^-1 h^-1; sigma_p=0.9;
+p_s=3.6e-5 g cm^-2 h^-1; v_max=0.003 g gDW^-1 h^-1;
+K_M=0.08 g sugar / g water; t_star=1138.8 h; tau=216.95 h;
+q_g=0.4; q_m_293=0.0003 h^-1; Q10=2;
+phi=0.01 bar^-1 h^-1; Y=5 bar; M_sugar=180 g/mol;
+fruit/phloem osmotic backgrounds=1.0/0.5 bar; Z=0.45.
+Fruit carbon fraction=0.4; display bulk density=0.95 g/cm3.
+These are the existing scenario values, not new estimates or validated
+low-temperature Citrus parameters. The authority ledger retains their provenance.
+
+Applied selection and remaining limits
+--------------------------------------
+Select --fruit-saturation-pressure ashrae_hyland_wexler or fishman_1998.
+The interactive default is ASHRAE. --minimum-temperature raw|13 independently
+selects unmodified weather or explicitly requested facility heating.
+The run records fruit_respiration_model, fruit_saturation_pressure_model, temperature_policy and
+fruit_low_temperature_physiology. Existing Q10, vapour conductance, age
+inhibition and growth parameters remain provisional at low temperature.
+Hours with attached fruit below the old 283 K bound are recorded; their
+numerical acceptance is not independent biological validation. A new equation
+or software version requires a new output directory; historical checkpoints
+cannot be continued under changed source or configuration identity.
+
+Code locations
+--------------
+src/components/SingleFruit/saturation_pressure.jl: selected physical relation and bounds.
+src/components/SingleFruit/fishman_scheme.jl: forcing selection, surface exchange,
+osmotic terms, age inhibition and maintenance/growth respiration.
+src/components/SingleFruit/SingleFruit.jl: vascular/sugar fluxes, pressure and P084 respiration.
+config/functional.toml: currently inherited values.
+evidence/low_temperature_evidence.json: original source interval and distinction
+between detached storage observations and attached fruit growth validation.
+
+evidence/fruit_temperature_provenance.toml: P080 selection, exact source hashes,
+phase/units conventions, retained biological coefficients and logging scope.
+
+Hourly fruit energy, evaporation and rind mechanics
+--------------------------------------------------
+The accepted fruit carries its internal temperature distribution, individual
+water and dry mass and three stress-free radii. Each surface cell sees direct,
+diffuse and reflected light through the canopy geometry. Heat crosses the rind
+and enters the pulp. Outward cuticular water loss E removes lambda E from the
+surface energy balance and the same E from fruit water. Pulp temperature enters
+the fruit transport and maintenance terms. Bulk fruit pressure and vascular
+supply are solved with the other organs and the root boundary.
+
+At the end of an hour R = [3 (fresh mass) / (4 pi bulk density)]^(1/3).
+For each assumed time constant tau in {24, 48, 72} hours,
+Rref(new) = Rref(old) + [1-exp(-1/tau)] [R-Rref(old)].
+Radial strain = (R-Rref(new))/Rref(new). The threshold flag persists once strain
+reaches 0.10. Both rind layers start at the establishment radius and share the
+same relaxation law and strain criterion. See study/canopy_irrigation/README.md
+for the interpretation of first crossings and the temperature sources.

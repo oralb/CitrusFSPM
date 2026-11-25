@@ -1,0 +1,34 @@
+# Exploratory Jeju soil contrast. Sources and assumptions are in PROFILE_EVIDENCE.md.
+# Volumetric water content is a fraction (m³/m³), and matric potential is signed MPa.
+
+[soils.volcanic]
+root_depth_m = 0.30
+ground_area_m2 = 6.9
+initial_theta = 0.492
+field_capacity_theta = 0.492
+infiltration_limit_mm_h = 10.3
+drainage_limit_mm_h = 10.3
+retention_theta = [
+  0.213, 0.243, 0.295, 0.306, 0.326, 0.353, 0.399, 0.405, 0.414,
+  0.425, 0.436, 0.446, 0.467, 0.492, 0.521, 0.543, 0.574, 0.744,
+]
+retention_psi_mpa = [
+  -1.5, -1.0, -0.5, -0.4, -0.3, -0.2, -0.1, -0.09, -0.08,
+  -0.07, -0.06, -0.05, -0.04, -0.03, -0.02, -0.015, -0.01, 0.0,
+]
+
+[soils.nonvolcanic]
+root_depth_m = 0.30
+ground_area_m2 = 6.9
+initial_theta = 0.387
+field_capacity_theta = 0.387
+infiltration_limit_mm_h = 4.6
+drainage_limit_mm_h = 4.6
+retention_theta = [
+  0.159, 0.182, 0.223, 0.236, 0.253, 0.276, 0.317, 0.320, 0.327,
+  0.335, 0.344, 0.348, 0.368, 0.387, 0.410, 0.427, 0.452, 0.544,
+]
+retention_psi_mpa = [
+  -1.5, -1.0, -0.5, -0.4, -0.3, -0.2, -0.1, -0.09, -0.08,
+  -0.07, -0.06, -0.05, -0.04, -0.03, -0.02, -0.015, -0.01, 0.0,
+]

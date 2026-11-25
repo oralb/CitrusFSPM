@@ -1,0 +1,30 @@
+{
+  "independent_runs": 2,
+  "accepted_hours": 16680,
+  "daily_midnight_states_compared": 696,
+  "flower_histories_compared": 32,
+  "common_leaf_hour_records": 6432,
+  "identical_daily_organ_counts_and_fate_dates": true,
+  "max_abs_difference": {
+    "leaf_area_m2": 0.0,
+    "total_c_g": 0.02040987587838572,
+    "water_residual_g": 1.0972144082188606e-08,
+    "carbon_residual_g": 2.675164978427347e-09,
+    "fruit_c_g": 0.009907707052548176,
+    "flower_c_g": 0.0,
+    "harvest_c_g": 0.009907707052548176
+  },
+  "max_abs_leaf_day_difference": {
+    "leaf_temperature_C": 0.2380524233347323,
+    "leaf_water_potential_mpa": 6.3212446232835395e-06,
+    "net_assimilation_umol_m2_s": 0.31339045323239123
+  },
+  "final_whole_tree_dry_mass_g": [
+    424.34594256183163,
+    424.3384025851492
+  ],
+  "largest_whole_tree_dry_mass_difference_g": 0.05463000972326881,
+  "final_checkpoint_sources_verified": 100,
+  "source_manifest_sha256": "3b5504d377e34e486bda36d5001dbf499045d705079161168d8a3fd1264cafd7",
+  "note": "Repeated the same inputs and scenario on the pinned Julia/Metal environment. Discrete outcomes are compared exactly. The recorded differences of continuous variables are reported directly. This comparison does not assign their cause."
+}

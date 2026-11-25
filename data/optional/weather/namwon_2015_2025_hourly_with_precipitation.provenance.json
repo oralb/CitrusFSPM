@@ -1,0 +1,487 @@
+{
+  "annual_precipitation_mm_kst": {
+    "2015": 1651.46,
+    "2016": 1657.85,
+    "2017": 1019.74,
+    "2018": 1697.92,
+    "2019": 1791.21,
+    "2020": 1561.5,
+    "2021": 1691.14,
+    "2022": 1284.71,
+    "2023": 1139.82,
+    "2024": 1886.4,
+    "2025": 1424.52
+  },
+  "invalid_or_missing_hours": 0,
+  "join_script_sha256": "ee9ac1ddc2c739b44b4437a7ebb069af7b11a9b3ecc69f920a1f66a6819fd15e",
+  "julia_version": "1.12.7",
+  "max_hourly_precipitation_kst": "2022-06-24T05:00:00",
+  "max_hourly_precipitation_mm": 77.54,
+  "meteorology_grid_resolution_degrees": [
+    0.5,
+    0.625
+  ],
+  "native_unit": "mm/hour",
+  "normalized_column": "precipitation_mm",
+  "normalized_unit": "mm per one-hour interval",
+  "original_fields_preserved": true,
+  "original_weather_file": "namwon_2015_2025_hourly.csv",
+  "original_weather_sha256": "35663a17ed2dbdf2540be04bea1079cddfd12332a6d1bd989ada8f1009a483ec",
+  "output_sha256": "7c3a2d89ee7d0c0319ef70ca269218887ea8a18a927448a91e8c46190d7e7f3c",
+  "parameter": "PRECTOTCORR",
+  "precipitating_hours": 36666,
+  "requested_latitude": 33.276944444444446,
+  "requested_longitude": 126.70416666666667,
+  "rows": 96432,
+  "source_kind": "NASA POWER MERRA-2 bias-corrected precipitation, gridded reanalysis",
+  "sources": [
+    {
+      "bytes": 917,
+      "file": "power_PRECTOTCORR_20141231_20141231_UTC_RE.json",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          126.704,
+          33.277,
+          47.21
+        ]
+      },
+      "header": {
+        "title": "NASA/POWER Source Native Resolution Hourly Data",
+        "api": {
+          "version": "v2.10.4",
+          "name": "POWER Hourly API"
+        },
+        "sources": [
+          "MERRA2"
+        ],
+        "fill_value": -999.0,
+        "time_standard": "UTC",
+        "start": "20141231",
+        "end": "20141231"
+      },
+      "http_status": 200,
+      "messages": [],
+      "parameters": {
+        "PRECTOTCORR": {
+          "units": "mm/hour",
+          "longname": "Precipitation Corrected"
+        }
+      },
+      "retrieved_at_utc": "2026-11-15T14:50:42.676",
+      "sha256": "c664ea9fcf4090b512811395186b182cb2ec32fae415c89c9691ec8337faf847",
+      "url": "https://power.larc.nasa.gov/api/temporal/hourly/point?parameters=PRECTOTCORR&community=RE&longitude=126.70416666666667&latitude=33.276944444444446&start=20141231&end=20141231&format=JSON&time-standard=UTC"
+    },
+    {
+      "bytes": 152380,
+      "file": "power_PRECTOTCORR_20150101_20151231_UTC_RE.json",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          126.704,
+          33.277,
+          47.21
+        ]
+      },
+      "header": {
+        "title": "NASA/POWER Source Native Resolution Hourly Data",
+        "api": {
+          "version": "v2.10.4",
+          "name": "POWER Hourly API"
+        },
+        "sources": [
+          "MERRA2"
+        ],
+        "fill_value": -999.0,
+        "time_standard": "UTC",
+        "start": "20150101",
+        "end": "20151231"
+      },
+      "http_status": 200,
+      "messages": [],
+      "parameters": {
+        "PRECTOTCORR": {
+          "units": "mm/hour",
+          "longname": "Precipitation Corrected"
+        }
+      },
+      "retrieved_at_utc": "2026-11-15T14:50:43.931",
+      "sha256": "acdd1803ca4f257018bd8cb9eada58038469880285329399e1dced6b47d4ca8d",
+      "url": "https://power.larc.nasa.gov/api/temporal/hourly/point?parameters=PRECTOTCORR&community=RE&longitude=126.70416666666667&latitude=33.276944444444446&start=20150101&end=20151231&format=JSON&time-standard=UTC"
+    },
+    {
+      "bytes": 153042,
+      "file": "power_PRECTOTCORR_20160101_20161231_UTC_RE.json",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          126.704,
+          33.277,
+          47.21
+        ]
+      },
+      "header": {
+        "title": "NASA/POWER Source Native Resolution Hourly Data",
+        "api": {
+          "version": "v2.10.4",
+          "name": "POWER Hourly API"
+        },
+        "sources": [
+          "MERRA2"
+        ],
+        "fill_value": -999.0,
+        "time_standard": "UTC",
+        "start": "20160101",
+        "end": "20161231"
+      },
+      "http_status": 200,
+      "messages": [],
+      "parameters": {
+        "PRECTOTCORR": {
+          "units": "mm/hour",
+          "longname": "Precipitation Corrected"
+        }
+      },
+      "retrieved_at_utc": "2026-11-15T14:50:44.859",
+      "sha256": "7b7295a42550cac5cbe63b8ce322e05c4eeda6e43b2bf64a3f419d60ed410d8c",
+      "url": "https://power.larc.nasa.gov/api/temporal/hourly/point?parameters=PRECTOTCORR&community=RE&longitude=126.70416666666667&latitude=33.276944444444446&start=20160101&end=20161231&format=JSON&time-standard=UTC"
+    },
+    {
+      "bytes": 152155,
+      "file": "power_PRECTOTCORR_20170101_20171231_UTC_RE.json",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          126.704,
+          33.277,
+          47.21
+        ]
+      },
+      "header": {
+        "title": "NASA/POWER Source Native Resolution Hourly Data",
+        "api": {
+          "version": "v2.10.4",
+          "name": "POWER Hourly API"
+        },
+        "sources": [
+          "MERRA2"
+        ],
+        "fill_value": -999.0,
+        "time_standard": "UTC",
+        "start": "20170101",
+        "end": "20171231"
+      },
+      "http_status": 200,
+      "messages": [],
+      "parameters": {
+        "PRECTOTCORR": {
+          "units": "mm/hour",
+          "longname": "Precipitation Corrected"
+        }
+      },
+      "retrieved_at_utc": "2026-11-15T14:50:45.785",
+      "sha256": "ff7d63fd0505f526098039e39e298d87a34917f9f4b65f66824a65a9915d3e1f",
+      "url": "https://power.larc.nasa.gov/api/temporal/hourly/point?parameters=PRECTOTCORR&community=RE&longitude=126.70416666666667&latitude=33.276944444444446&start=20170101&end=20171231&format=JSON&time-standard=UTC"
+    },
+    {
+      "bytes": 152443,
+      "file": "power_PRECTOTCORR_20180101_20181231_UTC_RE.json",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          126.704,
+          33.277,
+          47.21
+        ]
+      },
+      "header": {
+        "title": "NASA/POWER Source Native Resolution Hourly Data",
+        "api": {
+          "version": "v2.10.4",
+          "name": "POWER Hourly API"
+        },
+        "sources": [
+          "MERRA2"
+        ],
+        "fill_value": -999.0,
+        "time_standard": "UTC",
+        "start": "20180101",
+        "end": "20181231"
+      },
+      "http_status": 200,
+      "messages": [],
+      "parameters": {
+        "PRECTOTCORR": {
+          "units": "mm/hour",
+          "longname": "Precipitation Corrected"
+        }
+      },
+      "retrieved_at_utc": "2026-11-15T14:50:46.687",
+      "sha256": "031d9e74ed6073c93922942d40c96ebcc687b2a7a117534a586ca6ed73b7c179",
+      "url": "https://power.larc.nasa.gov/api/temporal/hourly/point?parameters=PRECTOTCORR&community=RE&longitude=126.70416666666667&latitude=33.276944444444446&start=20180101&end=20181231&format=JSON&time-standard=UTC"
+    },
+    {
+      "bytes": 152036,
+      "file": "power_PRECTOTCORR_20190101_20191231_UTC_RE.json",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          126.704,
+          33.277,
+          47.21
+        ]
+      },
+      "header": {
+        "title": "NASA/POWER Source Native Resolution Hourly Data",
+        "api": {
+          "version": "v2.10.4",
+          "name": "POWER Hourly API"
+        },
+        "sources": [
+          "MERRA2"
+        ],
+        "fill_value": -999.0,
+        "time_standard": "UTC",
+        "start": "20190101",
+        "end": "20191231"
+      },
+      "http_status": 200,
+      "messages": [],
+      "parameters": {
+        "PRECTOTCORR": {
+          "units": "mm/hour",
+          "longname": "Precipitation Corrected"
+        }
+      },
+      "retrieved_at_utc": "2026-11-15T14:50:47.561",
+      "sha256": "ee3e9f0dd9ffa0f6c4ec5f42fda8d8622a116748af7291f566537a811cfafc37",
+      "url": "https://power.larc.nasa.gov/api/temporal/hourly/point?parameters=PRECTOTCORR&community=RE&longitude=126.70416666666667&latitude=33.276944444444446&start=20190101&end=20191231&format=JSON&time-standard=UTC"
+    },
+    {
+      "bytes": 152862,
+      "file": "power_PRECTOTCORR_20200101_20201231_UTC_RE.json",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          126.704,
+          33.277,
+          47.21
+        ]
+      },
+      "header": {
+        "title": "NASA/POWER Source Native Resolution Hourly Data",
+        "api": {
+          "version": "v2.10.4",
+          "name": "POWER Hourly API"
+        },
+        "sources": [
+          "MERRA2"
+        ],
+        "fill_value": -999.0,
+        "time_standard": "UTC",
+        "start": "20200101",
+        "end": "20201231"
+      },
+      "http_status": 200,
+      "messages": [],
+      "parameters": {
+        "PRECTOTCORR": {
+          "units": "mm/hour",
+          "longname": "Precipitation Corrected"
+        }
+      },
+      "retrieved_at_utc": "2026-11-15T14:50:48.504",
+      "sha256": "a485c3b8688d5c157e5e5245610fb11b02870207976e3d99ecc788b57976554c",
+      "url": "https://power.larc.nasa.gov/api/temporal/hourly/point?parameters=PRECTOTCORR&community=RE&longitude=126.70416666666667&latitude=33.276944444444446&start=20200101&end=20201231&format=JSON&time-standard=UTC"
+    },
+    {
+      "bytes": 152575,
+      "file": "power_PRECTOTCORR_20210101_20211231_UTC_RE.json",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          126.704,
+          33.277,
+          47.21
+        ]
+      },
+      "header": {
+        "title": "NASA/POWER Source Native Resolution Hourly Data",
+        "api": {
+          "version": "v2.10.4",
+          "name": "POWER Hourly API"
+        },
+        "sources": [
+          "MERRA2"
+        ],
+        "fill_value": -999.0,
+        "time_standard": "UTC",
+        "start": "20210101",
+        "end": "20211231"
+      },
+      "http_status": 200,
+      "messages": [],
+      "parameters": {
+        "PRECTOTCORR": {
+          "units": "mm/hour",
+          "longname": "Precipitation Corrected"
+        }
+      },
+      "retrieved_at_utc": "2026-11-15T14:50:48.874",
+      "sha256": "6e891f4d1d1a4e8c0eb0db6c9e247ab4ad318d7a6886221731990f3834eca8d8",
+      "url": "https://power.larc.nasa.gov/api/temporal/hourly/point?parameters=PRECTOTCORR&community=RE&longitude=126.70416666666667&latitude=33.276944444444446&start=20210101&end=20211231&format=JSON&time-standard=UTC"
+    },
+    {
+      "bytes": 152121,
+      "file": "power_PRECTOTCORR_20220101_20221231_UTC_RE.json",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          126.704,
+          33.277,
+          47.21
+        ]
+      },
+      "header": {
+        "title": "NASA/POWER Source Native Resolution Hourly Data",
+        "api": {
+          "version": "v2.10.4",
+          "name": "POWER Hourly API"
+        },
+        "sources": [
+          "MERRA2"
+        ],
+        "fill_value": -999.0,
+        "time_standard": "UTC",
+        "start": "20220101",
+        "end": "20221231"
+      },
+      "http_status": 200,
+      "messages": [],
+      "parameters": {
+        "PRECTOTCORR": {
+          "units": "mm/hour",
+          "longname": "Precipitation Corrected"
+        }
+      },
+      "retrieved_at_utc": "2026-11-15T14:50:49.189",
+      "sha256": "9e354daaa59263ddd6bebab0d32abe4b8dd73a2bbd1b5e802fa016fc84308e93",
+      "url": "https://power.larc.nasa.gov/api/temporal/hourly/point?parameters=PRECTOTCORR&community=RE&longitude=126.70416666666667&latitude=33.276944444444446&start=20220101&end=20221231&format=JSON&time-standard=UTC"
+    },
+    {
+      "bytes": 152826,
+      "file": "power_PRECTOTCORR_20230101_20231231_UTC_RE.json",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          126.704,
+          33.277,
+          47.21
+        ]
+      },
+      "header": {
+        "title": "NASA/POWER Source Native Resolution Hourly Data",
+        "api": {
+          "version": "v2.10.4",
+          "name": "POWER Hourly API"
+        },
+        "sources": [
+          "MERRA2"
+        ],
+        "fill_value": -999.0,
+        "time_standard": "UTC",
+        "start": "20230101",
+        "end": "20231231"
+      },
+      "http_status": 200,
+      "messages": [],
+      "parameters": {
+        "PRECTOTCORR": {
+          "units": "mm/hour",
+          "longname": "Precipitation Corrected"
+        }
+      },
+      "retrieved_at_utc": "2026-11-15T14:50:50.144",
+      "sha256": "2c3dc65245d211a7a2afbd84bc534fbf6a5925e05b0ab998b86ba45e5136e069",
+      "url": "https://power.larc.nasa.gov/api/temporal/hourly/point?parameters=PRECTOTCORR&community=RE&longitude=126.70416666666667&latitude=33.276944444444446&start=20230101&end=20231231&format=JSON&time-standard=UTC"
+    },
+    {
+      "bytes": 153905,
+      "file": "power_PRECTOTCORR_20240101_20241231_UTC_RE.json",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          126.704,
+          33.277,
+          47.21
+        ]
+      },
+      "header": {
+        "title": "NASA/POWER Source Native Resolution Hourly Data",
+        "api": {
+          "version": "v2.10.4",
+          "name": "POWER Hourly API"
+        },
+        "sources": [
+          "MERRA2"
+        ],
+        "fill_value": -999.0,
+        "time_standard": "UTC",
+        "start": "20240101",
+        "end": "20241231"
+      },
+      "http_status": 200,
+      "messages": [],
+      "parameters": {
+        "PRECTOTCORR": {
+          "units": "mm/hour",
+          "longname": "Precipitation Corrected"
+        }
+      },
+      "retrieved_at_utc": "2026-11-15T14:50:50.505",
+      "sha256": "91a984addcd1c52980d84e613c051e43858084e74b93442c95711a7af17eef2c",
+      "url": "https://power.larc.nasa.gov/api/temporal/hourly/point?parameters=PRECTOTCORR&community=RE&longitude=126.70416666666667&latitude=33.276944444444446&start=20240101&end=20241231&format=JSON&time-standard=UTC"
+    },
+    {
+      "bytes": 153009,
+      "file": "power_PRECTOTCORR_20250101_20251231_UTC_RE.json",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          126.704,
+          33.277,
+          47.21
+        ]
+      },
+      "header": {
+        "title": "NASA/POWER Source Native Resolution Hourly Data",
+        "api": {
+          "version": "v2.10.4",
+          "name": "POWER Hourly API"
+        },
+        "sources": [
+          "MERRA2"
+        ],
+        "fill_value": -999.0,
+        "time_standard": "UTC",
+        "start": "20250101",
+        "end": "20251231"
+      },
+      "http_status": 200,
+      "messages": [],
+      "parameters": {
+        "PRECTOTCORR": {
+          "units": "mm/hour",
+          "longname": "Precipitation Corrected"
+        }
+      },
+      "retrieved_at_utc": "2026-11-15T14:50:51.406",
+      "sha256": "e9f21a5097a5acc7e500617cd1aaf97b05ccb2c0bfee164edb9abae2eb69b3cc",
+      "url": "https://power.larc.nasa.gov/api/temporal/hourly/point?parameters=PRECTOTCORR&community=RE&longitude=126.70416666666667&latitude=33.276944444444446&start=20250101&end=20251231&format=JSON&time-standard=UTC"
+    }
+  ],
+  "status": "COMPLETE_GRID_PRECIPITATION_JOIN",
+  "timestamp_rule": "Exact UTC-hour join; input KST timestamp equals UTC + 9 h; interval start",
+  "timestamp_start_kst": "2015-01-01T00:00:00",
+  "timestamp_stop_exclusive_kst": "2026-01-01T00:00:00"
+}

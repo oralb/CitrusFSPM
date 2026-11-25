@@ -1,0 +1,316 @@
+{
+  "era5_power_file_sha256": "040c199d1c0d02e37a0ac9cc4b40e929ef85c16abd3d9d94eeda6b59766b6cdb",
+  "gmi_grid": [
+    28.5,
+    121.25
+  ],
+  "gmi_dataset": "https://opendap.nccs.nasa.gov/dods/merra2_gmi/tavg1_2d_rad_Nx",
+  "gmi_variables": [
+    "lwgab",
+    "emis",
+    "lwgnt",
+    "swgdn",
+    "swgnt"
+  ],
+  "method": "NASA MERRA-2 GMI replay hourly radiation, hour-centred UTC. Down LW = absorbed LW / surface emissivity; up LW = down LW minus net downward LW. Up SW = down minus net SW. Down SW and its diffuse fraction use the local POWER/ERA5 reconstruction. Wind uses the FAO-56 10-to-2 m factor.",
+  "covered_hours": 17568,
+  "chunks": [
+    {
+      "url": "https://opendap.nccs.nasa.gov/dods/merra2_gmi/tavg1_2d_rad_Nx.ascii?lwgab%5B166528:166767%5D%5B237%5D%5B482%5D,emis%5B166528:166767%5D%5B237%5D%5B482%5D,lwgnt%5B166528:166767%5D%5B237%5D%5B482%5D,swgdn%5B166528:166767%5D%5B237%5D%5B482%5D,swgnt%5B166528:166767%5D%5B237%5D%5B482%5D",
+      "sha256": "0194016873ab6798f27209f3478c63618674ba1fee6c1c31ac8f3eaa412b5c82"
+    },
+    {
+      "url": "https://opendap.nccs.nasa.gov/dods/merra2_gmi/tavg1_2d_rad_Nx.ascii?lwgab%5B166768:167007%5D%5B237%5D%5B482%5D,emis%5B166768:167007%5D%5B237%5D%5B482%5D,lwgnt%5B166768:167007%5D%5B237%5D%5B482%5D,swgdn%5B166768:167007%5D%5B237%5D%5B482%5D,swgnt%5B166768:167007%5D%5B237%5D%5B482%5D",
+      "sha256": "7ff7c45d48388d659d380b27dd7d3eedb7a7783c28458353ad57c5b5d993883e"
+    },
+    {
+      "url": "https://opendap.nccs.nasa.gov/dods/merra2_gmi/tavg1_2d_rad_Nx.ascii?lwgab%5B167008:167247%5D%5B237%5D%5B482%5D,emis%5B167008:167247%5D%5B237%5D%5B482%5D,lwgnt%5B167008:167247%5D%5B237%5D%5B482%5D,swgdn%5B167008:167247%5D%5B237%5D%5B482%5D,swgnt%5B167008:167247%5D%5B237%5D%5B482%5D",
+      "sha256": "e49dc634cbd730f687b126fa34267a74b8ccc5aafd440803adc2dbcde7a93617"
+    },
+    {
+      "url": "https://opendap.nccs.nasa.gov/dods/merra2_gmi/tavg1_2d_rad_Nx.ascii?lwgab%5B167248:167487%5D%5B237%5D%5B482%5D,emis%5B167248:167487%5D%5B237%5D%5B482%5D,lwgnt%5B167248:167487%5D%5B237%5D%5B482%5D,swgdn%5B167248:167487%5D%5B237%5D%5B482%5D,swgnt%5B167248:167487%5D%5B237%5D%5B482%5D",
+      "sha256": "7cb31fd8de5124d7bd1496df736bf41317d8034a5c187479f7388c7130683445"
+    },
+    {
+      "url": "https://opendap.nccs.nasa.gov/dods/merra2_gmi/tavg1_2d_rad_Nx.ascii?lwgab%5B167488:167727%5D%5B237%5D%5B482%5D,emis%5B167488:167727%5D%5B237%5D%5B482%5D,lwgnt%5B167488:167727%5D%5B237%5D%5B482%5D,swgdn%5B167488:167727%5D%5B237%5D%5B482%5D,swgnt%5B167488:167727%5D%5B237%5D%5B482%5D",
+      "sha256": "19e4f315c6ce25bce7309c56096fd0fa8de91a1f6fdfe025cb6ee7e9a30e0a4e"
+    },
+    {
+      "url": "https://opendap.nccs.nasa.gov/dods/merra2_gmi/tavg1_2d_rad_Nx.ascii?lwgab%5B167728:167967%5D%5B237%5D%5B482%5D,emis%5B167728:167967%5D%5B237%5D%5B482%5D,lwgnt%5B167728:167967%5D%5B237%5D%5B482%5D,swgdn%5B167728:167967%5D%5B237%5D%5B482%5D,swgnt%5B167728:167967%5D%5B237%5D%5B482%5D",
+      "sha256": "3f2e419e2b259f213603f95b9c072f25ea7215cbe747206a228a0b61e69b5a07"
+    },
+    {
+      "url": "https://opendap.nccs.nasa.gov/dods/merra2_gmi/tavg1_2d_rad_Nx.ascii?lwgab%5B167968:168207%5D%5B237%5D%5B482%5D,emis%5B167968:168207%5D%5B237%5D%5B482%5D,lwgnt%5B167968:168207%5D%5B237%5D%5B482%5D,swgdn%5B167968:168207%5D%5B237%5D%5B482%5D,swgnt%5B167968:168207%5D%5B237%5D%5B482%5D",
+      "sha256": "02f50f596f21080635d2271df5ff6ef0d55846c4f175334f4252dd5f127c0055"
+    },
+    {
+      "url": "https://opendap.nccs.nasa.gov/dods/merra2_gmi/tavg1_2d_rad_Nx.ascii?lwgab%5B168208:168447%5D%5B237%5D%5B482%5D,emis%5B168208:168447%5D%5B237%5D%5B482%5D,lwgnt%5B168208:168447%5D%5B237%5D%5B482%5D,swgdn%5B168208:168447%5D%5B237%5D%5B482%5D,swgnt%5B168208:168447%5D%5B237%5D%5B482%5D",
+      "sha256": "8f38ccefa5607b60ef2047d604aa0c33da8bad18f5adba771e56b1a6e06c3688"
+    },
+    {
+      "url": "https://opendap.nccs.nasa.gov/dods/merra2_gmi/tavg1_2d_rad_Nx.ascii?lwgab%5B168448:168687%5D%5B237%5D%5B482%5D,emis%5B168448:168687%5D%5B237%5D%5B482%5D,lwgnt%5B168448:168687%5D%5B237%5D%5B482%5D,swgdn%5B168448:168687%5D%5B237%5D%5B482%5D,swgnt%5B168448:168687%5D%5B237%5D%5B482%5D",
+      "sha256": "ef45a5f03925722e630e3b424b47768849d88bd4ec8cd064ea5b2cad49c47d49"
+    },
+    {
+      "url": "https://opendap.nccs.nasa.gov/dods/merra2_gmi/tavg1_2d_rad_Nx.ascii?lwgab%5B168688:168927%5D%5B237%5D%5B482%5D,emis%5B168688:168927%5D%5B237%5D%5B482%5D,lwgnt%5B168688:168927%5D%5B237%5D%5B482%5D,swgdn%5B168688:168927%5D%5B237%5D%5B482%5D,swgnt%5B168688:168927%5D%5B237%5D%5B482%5D",
+      "sha256": "a8aa021161618ce8ffb2c573186c1287aa6beed2f76f3135d6d21d9d8b2c5a8a"
+    },
+    {
+      "url": "https://opendap.nccs.nasa.gov/dods/merra2_gmi/tavg1_2d_rad_Nx.ascii?lwgab%5B168928:169167%5D%5B237%5D%5B482%5D,emis%5B168928:169167%5D%5B237%5D%5B482%5D,lwgnt%5B168928:169167%5D%5B237%5D%5B482%5D,swgdn%5B168928:169167%5D%5B237%5D%5B482%5D,swgnt%5B168928:169167%5D%5B237%5D%5B482%5D",
+      "sha256": "bc1728a8c19cd46b13d10aafab378e49000ae120c12a7707fc8fd75e698453c4"
+    },
+    {
+      "url": "https://opendap.nccs.nasa.gov/dods/merra2_gmi/tavg1_2d_rad_Nx.ascii?lwgab%5B169168:169407%5D%5B237%5D%5B482%5D,emis%5B169168:169407%5D%5B237%5D%5B482%5D,lwgnt%5B169168:169407%5D%5B237%5D%5B482%5D,swgdn%5B169168:169407%5D%5B237%5D%5B482%5D,swgnt%5B169168:169407%5D%5B237%5D%5B482%5D",
+      "sha256": "978c69289e40cdbfb466d00763cd23f4991a0b1031ae923df4767fdeb2edede1"
+    },
+    {
+      "url": "https://opendap.nccs.nasa.gov/dods/merra2_gmi/tavg1_2d_rad_Nx.ascii?lwgab%5B169408:169647%5D%5B237%5D%5B482%5D,emis%5B169408:169647%5D%5B237%5D%5B482%5D,lwgnt%5B169408:169647%5D%5B237%5D%5B482%5D,swgdn%5B169408:169647%5D%5B237%5D%5B482%5D,swgnt%5B169408:169647%5D%5B237%5D%5B482%5D",
+      "sha256": "4a8c487b3fd65755adc580e2bf625387068ce159dc1ee6a25f87218c90ae5c89"
+    },
+    {
+      "url": "https://opendap.nccs.nasa.gov/dods/merra2_gmi/tavg1_2d_rad_Nx.ascii?lwgab%5B169648:169887%5D%5B237%5D%5B482%5D,emis%5B169648:169887%5D%5B237%5D%5B482%5D,lwgnt%5B169648:169887%5D%5B237%5D%5B482%5D,swgdn%5B169648:169887%5D%5B237%5D%5B482%5D,swgnt%5B169648:169887%5D%5B237%5D%5B482%5D",
+      "sha256": "f4da1c2fc7c80096a842b021f6cfb9bcec9a51c42944541c4e9bef6676c9be92"
+    },
+    {
+      "url": "https://opendap.nccs.nasa.gov/dods/merra2_gmi/tavg1_2d_rad_Nx.ascii?lwgab%5B169888:170127%5D%5B237%5D%5B482%5D,emis%5B169888:170127%5D%5B237%5D%5B482%5D,lwgnt%5B169888:170127%5D%5B237%5D%5B482%5D,swgdn%5B169888:170127%5D%5B237%5D%5B482%5D,swgnt%5B169888:170127%5D%5B237%5D%5B482%5D",
+      "sha256": "e12fb86002bb14f0b24210177d5d3157134929bc8796b36a8ff26d8619800b20"
+    },
+    {
+      "url": "https://opendap.nccs.nasa.gov/dods/merra2_gmi/tavg1_2d_rad_Nx.ascii?lwgab%5B170128:170367%5D%5B237%5D%5B482%5D,emis%5B170128:170367%5D%5B237%5D%5B482%5D,lwgnt%5B170128:170367%5D%5B237%5D%5B482%5D,swgdn%5B170128:170367%5D%5B237%5D%5B482%5D,swgnt%5B170128:170367%5D%5B237%5D%5B482%5D",
+      "sha256": "1cfdb0f44c472183f2d14e9f9cd1f9a7444b6f8e1c3ebfdcca85a62fea4a7f5d"
+    },
+    {
+      "url": "https://opendap.nccs.nasa.gov/dods/merra2_gmi/tavg1_2d_rad_Nx.ascii?lwgab%5B170368:170607%5D%5B237%5D%5B482%5D,emis%5B170368:170607%5D%5B237%5D%5B482%5D,lwgnt%5B170368:170607%5D%5B237%5D%5B482%5D,swgdn%5B170368:170607%5D%5B237%5D%5B482%5D,swgnt%5B170368:170607%5D%5B237%5D%5B482%5D",
+      "sha256": "1e54b044bcc1da6653170e5306a3bacecc8c640f71b241bdfc06defde270f9ee"
+    },
+    {
+      "url": "https://opendap.nccs.nasa.gov/dods/merra2_gmi/tavg1_2d_rad_Nx.ascii?lwgab%5B170608:170847%5D%5B237%5D%5B482%5D,emis%5B170608:170847%5D%5B237%5D%5B482%5D,lwgnt%5B170608:170847%5D%5B237%5D%5B482%5D,swgdn%5B170608:170847%5D%5B237%5D%5B482%5D,swgnt%5B170608:170847%5D%5B237%5D%5B482%5D",
+      "sha256": "9e9b74a5951c97bd879590aeba887db643a4b844422949d87d239701c1ac7da8"
+    },
+    {
+      "url": "https://opendap.nccs.nasa.gov/dods/merra2_gmi/tavg1_2d_rad_Nx.ascii?lwgab%5B170848:171087%5D%5B237%5D%5B482%5D,emis%5B170848:171087%5D%5B237%5D%5B482%5D,lwgnt%5B170848:171087%5D%5B237%5D%5B482%5D,swgdn%5B170848:171087%5D%5B237%5D%5B482%5D,swgnt%5B170848:171087%5D%5B237%5D%5B482%5D",
+      "sha256": "e6f6ca11f6bad35d4a78cebd23cb2d3ca52ffccf3c4765b5e753e28967bb4fea"
+    },
+    {
+      "url": "https://opendap.nccs.nasa.gov/dods/merra2_gmi/tavg1_2d_rad_Nx.ascii?lwgab%5B171088:171327%5D%5B237%5D%5B482%5D,emis%5B171088:171327%5D%5B237%5D%5B482%5D,lwgnt%5B171088:171327%5D%5B237%5D%5B482%5D,swgdn%5B171088:171327%5D%5B237%5D%5B482%5D,swgnt%5B171088:171327%5D%5B237%5D%5B482%5D",
+      "sha256": "cea02a6103ea34c43a59dcd0da2d60af9446b74b8e140645294e6ce0660df29c"
+    },
+    {
+      "url": "https://opendap.nccs.nasa.gov/dods/merra2_gmi/tavg1_2d_rad_Nx.ascii?lwgab%5B171328:171567%5D%5B237%5D%5B482%5D,emis%5B171328:171567%5D%5B237%5D%5B482%5D,lwgnt%5B171328:171567%5D%5B237%5D%5B482%5D,swgdn%5B171328:171567%5D%5B237%5D%5B482%5D,swgnt%5B171328:171567%5D%5B237%5D%5B482%5D",
+      "sha256": "fb1a3beae33ed6c8c815f00f484dce3e42fddee6f25d719362d62554862bf2c4"
+    },
+    {
+      "url": "https://opendap.nccs.nasa.gov/dods/merra2_gmi/tavg1_2d_rad_Nx.ascii?lwgab%5B171568:171807%5D%5B237%5D%5B482%5D,emis%5B171568:171807%5D%5B237%5D%5B482%5D,lwgnt%5B171568:171807%5D%5B237%5D%5B482%5D,swgdn%5B171568:171807%5D%5B237%5D%5B482%5D,swgnt%5B171568:171807%5D%5B237%5D%5B482%5D",
+      "sha256": "edabff9b8997936668448d78b5db8c95de8bad69b66a44c1aa9f0542410c246c"
+    },
+    {
+      "url": "https://opendap.nccs.nasa.gov/dods/merra2_gmi/tavg1_2d_rad_Nx.ascii?lwgab%5B171808:172047%5D%5B237%5D%5B482%5D,emis%5B171808:172047%5D%5B237%5D%5B482%5D,lwgnt%5B171808:172047%5D%5B237%5D%5B482%5D,swgdn%5B171808:172047%5D%5B237%5D%5B482%5D,swgnt%5B171808:172047%5D%5B237%5D%5B482%5D",
+      "sha256": "9e804fc30e556947601e55f85b0187dc4add2f6d295d48c05c65c6cca45cdfd3"
+    },
+    {
+      "url": "https://opendap.nccs.nasa.gov/dods/merra2_gmi/tavg1_2d_rad_Nx.ascii?lwgab%5B172048:172287%5D%5B237%5D%5B482%5D,emis%5B172048:172287%5D%5B237%5D%5B482%5D,lwgnt%5B172048:172287%5D%5B237%5D%5B482%5D,swgdn%5B172048:172287%5D%5B237%5D%5B482%5D,swgnt%5B172048:172287%5D%5B237%5D%5B482%5D",
+      "sha256": "bdac81eac4677128ece2feb4fa41fbf0c616a72055a6fb147154654a6a8b494d"
+    },
+    {
+      "url": "https://opendap.nccs.nasa.gov/dods/merra2_gmi/tavg1_2d_rad_Nx.ascii?lwgab%5B172288:172527%5D%5B237%5D%5B482%5D,emis%5B172288:172527%5D%5B237%5D%5B482%5D,lwgnt%5B172288:172527%5D%5B237%5D%5B482%5D,swgdn%5B172288:172527%5D%5B237%5D%5B482%5D,swgnt%5B172288:172527%5D%5B237%5D%5B482%5D",
+      "sha256": "7fb8e9e0ef55db4db9c40c33f1f813c16c65e4eeeb5b970a935fb6481890b0a3"
+    },
+    {
+      "url": "https://opendap.nccs.nasa.gov/dods/merra2_gmi/tavg1_2d_rad_Nx.ascii?lwgab%5B172528:172767%5D%5B237%5D%5B482%5D,emis%5B172528:172767%5D%5B237%5D%5B482%5D,lwgnt%5B172528:172767%5D%5B237%5D%5B482%5D,swgdn%5B172528:172767%5D%5B237%5D%5B482%5D,swgnt%5B172528:172767%5D%5B237%5D%5B482%5D",
+      "sha256": "5e634e2bf5f9274c2edaad0915ba907e0b95307f1a080725a39bacecb6e90c93"
+    },
+    {
+      "url": "https://opendap.nccs.nasa.gov/dods/merra2_gmi/tavg1_2d_rad_Nx.ascii?lwgab%5B172768:173007%5D%5B237%5D%5B482%5D,emis%5B172768:173007%5D%5B237%5D%5B482%5D,lwgnt%5B172768:173007%5D%5B237%5D%5B482%5D,swgdn%5B172768:173007%5D%5B237%5D%5B482%5D,swgnt%5B172768:173007%5D%5B237%5D%5B482%5D",
+      "sha256": "42a969cab6612294523132b963c0b69fe6fa83c47950db2284cf00945352ae3f"
+    },
+    {
+      "url": "https://opendap.nccs.nasa.gov/dods/merra2_gmi/tavg1_2d_rad_Nx.ascii?lwgab%5B173008:173247%5D%5B237%5D%5B482%5D,emis%5B173008:173247%5D%5B237%5D%5B482%5D,lwgnt%5B173008:173247%5D%5B237%5D%5B482%5D,swgdn%5B173008:173247%5D%5B237%5D%5B482%5D,swgnt%5B173008:173247%5D%5B237%5D%5B482%5D",
+      "sha256": "9acd3d49f8cf74793b4862953f5068e559c00fcbee5d8802a7be9080b8be12d1"
+    },
+    {
+      "url": "https://opendap.nccs.nasa.gov/dods/merra2_gmi/tavg1_2d_rad_Nx.ascii?lwgab%5B173248:173487%5D%5B237%5D%5B482%5D,emis%5B173248:173487%5D%5B237%5D%5B482%5D,lwgnt%5B173248:173487%5D%5B237%5D%5B482%5D,swgdn%5B173248:173487%5D%5B237%5D%5B482%5D,swgnt%5B173248:173487%5D%5B237%5D%5B482%5D",
+      "sha256": "cc522e3df26a30d80e947bd9a8ffc81018dea6d923436cb4541a0d21695559f1"
+    },
+    {
+      "url": "https://opendap.nccs.nasa.gov/dods/merra2_gmi/tavg1_2d_rad_Nx.ascii?lwgab%5B173488:173727%5D%5B237%5D%5B482%5D,emis%5B173488:173727%5D%5B237%5D%5B482%5D,lwgnt%5B173488:173727%5D%5B237%5D%5B482%5D,swgdn%5B173488:173727%5D%5B237%5D%5B482%5D,swgnt%5B173488:173727%5D%5B237%5D%5B482%5D",
+      "sha256": "309f15189a2f2b57c3fd5263afd16717adca96e9d9de4c873d73dad2339aa948"
+    },
+    {
+      "url": "https://opendap.nccs.nasa.gov/dods/merra2_gmi/tavg1_2d_rad_Nx.ascii?lwgab%5B173728:173967%5D%5B237%5D%5B482%5D,emis%5B173728:173967%5D%5B237%5D%5B482%5D,lwgnt%5B173728:173967%5D%5B237%5D%5B482%5D,swgdn%5B173728:173967%5D%5B237%5D%5B482%5D,swgnt%5B173728:173967%5D%5B237%5D%5B482%5D",
+      "sha256": "f3b86146968068ab6032be8af76d4ca27bd40acc795178c5d462b01a75167150"
+    },
+    {
+      "url": "https://opendap.nccs.nasa.gov/dods/merra2_gmi/tavg1_2d_rad_Nx.ascii?lwgab%5B173968:174207%5D%5B237%5D%5B482%5D,emis%5B173968:174207%5D%5B237%5D%5B482%5D,lwgnt%5B173968:174207%5D%5B237%5D%5B482%5D,swgdn%5B173968:174207%5D%5B237%5D%5B482%5D,swgnt%5B173968:174207%5D%5B237%5D%5B482%5D",
+      "sha256": "fb3543c55f62f1b88a6e0dffababbd235fc6e403066cdafa113b61439361abef"
+    },
+    {
+      "url": "https://opendap.nccs.nasa.gov/dods/merra2_gmi/tavg1_2d_rad_Nx.ascii?lwgab%5B174208:174447%5D%5B237%5D%5B482%5D,emis%5B174208:174447%5D%5B237%5D%5B482%5D,lwgnt%5B174208:174447%5D%5B237%5D%5B482%5D,swgdn%5B174208:174447%5D%5B237%5D%5B482%5D,swgnt%5B174208:174447%5D%5B237%5D%5B482%5D",
+      "sha256": "8f6fbecca6169d34359885c693083813d3d844b99a8199125a924e68f1c59024"
+    },
+    {
+      "url": "https://opendap.nccs.nasa.gov/dods/merra2_gmi/tavg1_2d_rad_Nx.ascii?lwgab%5B174448:174687%5D%5B237%5D%5B482%5D,emis%5B174448:174687%5D%5B237%5D%5B482%5D,lwgnt%5B174448:174687%5D%5B237%5D%5B482%5D,swgdn%5B174448:174687%5D%5B237%5D%5B482%5D,swgnt%5B174448:174687%5D%5B237%5D%5B482%5D",
+      "sha256": "4bcf9d96298c0d585eceb30aae8375033b2358333281b3c902046056297ac996"
+    },
+    {
+      "url": "https://opendap.nccs.nasa.gov/dods/merra2_gmi/tavg1_2d_rad_Nx.ascii?lwgab%5B174688:174927%5D%5B237%5D%5B482%5D,emis%5B174688:174927%5D%5B237%5D%5B482%5D,lwgnt%5B174688:174927%5D%5B237%5D%5B482%5D,swgdn%5B174688:174927%5D%5B237%5D%5B482%5D,swgnt%5B174688:174927%5D%5B237%5D%5B482%5D",
+      "sha256": "94b7bba92799b15afc17fd74e1cfece3adbaecc27e51fdf998c218bf6c641af6"
+    },
+    {
+      "url": "https://opendap.nccs.nasa.gov/dods/merra2_gmi/tavg1_2d_rad_Nx.ascii?lwgab%5B174928:175167%5D%5B237%5D%5B482%5D,emis%5B174928:175167%5D%5B237%5D%5B482%5D,lwgnt%5B174928:175167%5D%5B237%5D%5B482%5D,swgdn%5B174928:175167%5D%5B237%5D%5B482%5D,swgnt%5B174928:175167%5D%5B237%5D%5B482%5D",
+      "sha256": "3c35689be81558c311369eed78d693064f3a8aecefa9815af695534e36cd82ce"
+    },
+    {
+      "url": "https://opendap.nccs.nasa.gov/dods/merra2_gmi/tavg1_2d_rad_Nx.ascii?lwgab%5B175168:175407%5D%5B237%5D%5B482%5D,emis%5B175168:175407%5D%5B237%5D%5B482%5D,lwgnt%5B175168:175407%5D%5B237%5D%5B482%5D,swgdn%5B175168:175407%5D%5B237%5D%5B482%5D,swgnt%5B175168:175407%5D%5B237%5D%5B482%5D",
+      "sha256": "1f83135e2be6cfffc0cee643c5b584372696b4dc3883c147fa3d56e7c4f7838a"
+    },
+    {
+      "url": "https://opendap.nccs.nasa.gov/dods/merra2_gmi/tavg1_2d_rad_Nx.ascii?lwgab%5B175408:175647%5D%5B237%5D%5B482%5D,emis%5B175408:175647%5D%5B237%5D%5B482%5D,lwgnt%5B175408:175647%5D%5B237%5D%5B482%5D,swgdn%5B175408:175647%5D%5B237%5D%5B482%5D,swgnt%5B175408:175647%5D%5B237%5D%5B482%5D",
+      "sha256": "42dd72a688ed0eb43c73c85b5de3585e38534c2789337476f72ac45fe5d0f0d9"
+    },
+    {
+      "url": "https://opendap.nccs.nasa.gov/dods/merra2_gmi/tavg1_2d_rad_Nx.ascii?lwgab%5B175648:175887%5D%5B237%5D%5B482%5D,emis%5B175648:175887%5D%5B237%5D%5B482%5D,lwgnt%5B175648:175887%5D%5B237%5D%5B482%5D,swgdn%5B175648:175887%5D%5B237%5D%5B482%5D,swgnt%5B175648:175887%5D%5B237%5D%5B482%5D",
+      "sha256": "2604a7339e0cfd53564193c3d0b0078daa7fa9c7af59a10b25b358909ae14834"
+    },
+    {
+      "url": "https://opendap.nccs.nasa.gov/dods/merra2_gmi/tavg1_2d_rad_Nx.ascii?lwgab%5B175888:176127%5D%5B237%5D%5B482%5D,emis%5B175888:176127%5D%5B237%5D%5B482%5D,lwgnt%5B175888:176127%5D%5B237%5D%5B482%5D,swgdn%5B175888:176127%5D%5B237%5D%5B482%5D,swgnt%5B175888:176127%5D%5B237%5D%5B482%5D",
+      "sha256": "8893cc7a63d76b433ac0afa47222b3ca59cd450a55e46ec2b0de8cbad9331b46"
+    },
+    {
+      "url": "https://opendap.nccs.nasa.gov/dods/merra2_gmi/tavg1_2d_rad_Nx.ascii?lwgab%5B176128:176367%5D%5B237%5D%5B482%5D,emis%5B176128:176367%5D%5B237%5D%5B482%5D,lwgnt%5B176128:176367%5D%5B237%5D%5B482%5D,swgdn%5B176128:176367%5D%5B237%5D%5B482%5D,swgnt%5B176128:176367%5D%5B237%5D%5B482%5D",
+      "sha256": "da11f6a2d8b08f4c54ee6f04b629a40acb19be70980e3d2a657983af8d0138b8"
+    },
+    {
+      "url": "https://opendap.nccs.nasa.gov/dods/merra2_gmi/tavg1_2d_rad_Nx.ascii?lwgab%5B176368:176607%5D%5B237%5D%5B482%5D,emis%5B176368:176607%5D%5B237%5D%5B482%5D,lwgnt%5B176368:176607%5D%5B237%5D%5B482%5D,swgdn%5B176368:176607%5D%5B237%5D%5B482%5D,swgnt%5B176368:176607%5D%5B237%5D%5B482%5D",
+      "sha256": "6c43b8d77076572f8d993bb5ce0404c5268d61b3125217ae53f86a76e1d3deeb"
+    },
+    {
+      "url": "https://opendap.nccs.nasa.gov/dods/merra2_gmi/tavg1_2d_rad_Nx.ascii?lwgab%5B176608:176847%5D%5B237%5D%5B482%5D,emis%5B176608:176847%5D%5B237%5D%5B482%5D,lwgnt%5B176608:176847%5D%5B237%5D%5B482%5D,swgdn%5B176608:176847%5D%5B237%5D%5B482%5D,swgnt%5B176608:176847%5D%5B237%5D%5B482%5D",
+      "sha256": "3a6eedd7ff57f57cc7daa66df9284495aa188084fa4cbc72f82a495422329036"
+    },
+    {
+      "url": "https://opendap.nccs.nasa.gov/dods/merra2_gmi/tavg1_2d_rad_Nx.ascii?lwgab%5B176848:177087%5D%5B237%5D%5B482%5D,emis%5B176848:177087%5D%5B237%5D%5B482%5D,lwgnt%5B176848:177087%5D%5B237%5D%5B482%5D,swgdn%5B176848:177087%5D%5B237%5D%5B482%5D,swgnt%5B176848:177087%5D%5B237%5D%5B482%5D",
+      "sha256": "c85ef833b91bb82dd78e78a561cabc653e05eecc0a2a7dfbf58e88b1eefa7f6c"
+    },
+    {
+      "url": "https://opendap.nccs.nasa.gov/dods/merra2_gmi/tavg1_2d_rad_Nx.ascii?lwgab%5B177088:177327%5D%5B237%5D%5B482%5D,emis%5B177088:177327%5D%5B237%5D%5B482%5D,lwgnt%5B177088:177327%5D%5B237%5D%5B482%5D,swgdn%5B177088:177327%5D%5B237%5D%5B482%5D,swgnt%5B177088:177327%5D%5B237%5D%5B482%5D",
+      "sha256": "659c2f1fe6d6e4f8bcf0ddf29afcf2dafc1d574608fd0df1a9ae0af1bc1e0213"
+    },
+    {
+      "url": "https://opendap.nccs.nasa.gov/dods/merra2_gmi/tavg1_2d_rad_Nx.ascii?lwgab%5B177328:177567%5D%5B237%5D%5B482%5D,emis%5B177328:177567%5D%5B237%5D%5B482%5D,lwgnt%5B177328:177567%5D%5B237%5D%5B482%5D,swgdn%5B177328:177567%5D%5B237%5D%5B482%5D,swgnt%5B177328:177567%5D%5B237%5D%5B482%5D",
+      "sha256": "1208f31a90a5b4a02ff01c28938377ed6c57a8d5a24d6a4f63cbe1f0dddc2d3b"
+    },
+    {
+      "url": "https://opendap.nccs.nasa.gov/dods/merra2_gmi/tavg1_2d_rad_Nx.ascii?lwgab%5B177568:177807%5D%5B237%5D%5B482%5D,emis%5B177568:177807%5D%5B237%5D%5B482%5D,lwgnt%5B177568:177807%5D%5B237%5D%5B482%5D,swgdn%5B177568:177807%5D%5B237%5D%5B482%5D,swgnt%5B177568:177807%5D%5B237%5D%5B482%5D",
+      "sha256": "863ad3d80f581f552e206e3d80c9ab90338ba3e4c2ce80cc9db9e7a89f6b8082"
+    },
+    {
+      "url": "https://opendap.nccs.nasa.gov/dods/merra2_gmi/tavg1_2d_rad_Nx.ascii?lwgab%5B177808:178047%5D%5B237%5D%5B482%5D,emis%5B177808:178047%5D%5B237%5D%5B482%5D,lwgnt%5B177808:178047%5D%5B237%5D%5B482%5D,swgdn%5B177808:178047%5D%5B237%5D%5B482%5D,swgnt%5B177808:178047%5D%5B237%5D%5B482%5D",
+      "sha256": "e37b473cee62f2c19c6521cd6a207a880e1622856b40ae62ff837d976fedfb30"
+    },
+    {
+      "url": "https://opendap.nccs.nasa.gov/dods/merra2_gmi/tavg1_2d_rad_Nx.ascii?lwgab%5B178048:178287%5D%5B237%5D%5B482%5D,emis%5B178048:178287%5D%5B237%5D%5B482%5D,lwgnt%5B178048:178287%5D%5B237%5D%5B482%5D,swgdn%5B178048:178287%5D%5B237%5D%5B482%5D,swgnt%5B178048:178287%5D%5B237%5D%5B482%5D",
+      "sha256": "b1f8a5633952198d0fd3ae6f714b3d0d56df69a6cb288b035ce2abaa13e954d9"
+    },
+    {
+      "url": "https://opendap.nccs.nasa.gov/dods/merra2_gmi/tavg1_2d_rad_Nx.ascii?lwgab%5B178288:178527%5D%5B237%5D%5B482%5D,emis%5B178288:178527%5D%5B237%5D%5B482%5D,lwgnt%5B178288:178527%5D%5B237%5D%5B482%5D,swgdn%5B178288:178527%5D%5B237%5D%5B482%5D,swgnt%5B178288:178527%5D%5B237%5D%5B482%5D",
+      "sha256": "90e8b99ec8454db84beedfcef5ba7e004f719bb78929ea75e79531f70dce4993"
+    },
+    {
+      "url": "https://opendap.nccs.nasa.gov/dods/merra2_gmi/tavg1_2d_rad_Nx.ascii?lwgab%5B178528:178767%5D%5B237%5D%5B482%5D,emis%5B178528:178767%5D%5B237%5D%5B482%5D,lwgnt%5B178528:178767%5D%5B237%5D%5B482%5D,swgdn%5B178528:178767%5D%5B237%5D%5B482%5D,swgnt%5B178528:178767%5D%5B237%5D%5B482%5D",
+      "sha256": "89a5bfad7994cd287fd59ca43fd361c888f51b0c63ddaf5ed331bb17d833f5e7"
+    },
+    {
+      "url": "https://opendap.nccs.nasa.gov/dods/merra2_gmi/tavg1_2d_rad_Nx.ascii?lwgab%5B178768:179007%5D%5B237%5D%5B482%5D,emis%5B178768:179007%5D%5B237%5D%5B482%5D,lwgnt%5B178768:179007%5D%5B237%5D%5B482%5D,swgdn%5B178768:179007%5D%5B237%5D%5B482%5D,swgnt%5B178768:179007%5D%5B237%5D%5B482%5D",
+      "sha256": "bd440798716f14baa191eaa9e9cf7f72a79ac229dae46e88426b52873f001ad3"
+    },
+    {
+      "url": "https://opendap.nccs.nasa.gov/dods/merra2_gmi/tavg1_2d_rad_Nx.ascii?lwgab%5B179008:179247%5D%5B237%5D%5B482%5D,emis%5B179008:179247%5D%5B237%5D%5B482%5D,lwgnt%5B179008:179247%5D%5B237%5D%5B482%5D,swgdn%5B179008:179247%5D%5B237%5D%5B482%5D,swgnt%5B179008:179247%5D%5B237%5D%5B482%5D",
+      "sha256": "34b63b068162476177b1680ad7b56d19816351cbbc4f65877d1bb6db809ab54a"
+    },
+    {
+      "url": "https://opendap.nccs.nasa.gov/dods/merra2_gmi/tavg1_2d_rad_Nx.ascii?lwgab%5B179248:179487%5D%5B237%5D%5B482%5D,emis%5B179248:179487%5D%5B237%5D%5B482%5D,lwgnt%5B179248:179487%5D%5B237%5D%5B482%5D,swgdn%5B179248:179487%5D%5B237%5D%5B482%5D,swgnt%5B179248:179487%5D%5B237%5D%5B482%5D",
+      "sha256": "a85a997999fa8a886fa77c43e1f98529e925d2c6ec7008ad93837a4c495c564d"
+    },
+    {
+      "url": "https://opendap.nccs.nasa.gov/dods/merra2_gmi/tavg1_2d_rad_Nx.ascii?lwgab%5B179488:179727%5D%5B237%5D%5B482%5D,emis%5B179488:179727%5D%5B237%5D%5B482%5D,lwgnt%5B179488:179727%5D%5B237%5D%5B482%5D,swgdn%5B179488:179727%5D%5B237%5D%5B482%5D,swgnt%5B179488:179727%5D%5B237%5D%5B482%5D",
+      "sha256": "c0bed7b5ac2a24eea87270eed43bed670de57ba0ceef4149c9fb89395e478dd0"
+    },
+    {
+      "url": "https://opendap.nccs.nasa.gov/dods/merra2_gmi/tavg1_2d_rad_Nx.ascii?lwgab%5B179728:179967%5D%5B237%5D%5B482%5D,emis%5B179728:179967%5D%5B237%5D%5B482%5D,lwgnt%5B179728:179967%5D%5B237%5D%5B482%5D,swgdn%5B179728:179967%5D%5B237%5D%5B482%5D,swgnt%5B179728:179967%5D%5B237%5D%5B482%5D",
+      "sha256": "2674e58eae127141144c3b79c4c5046fed87d8e75eb0cddda472cd0159b7e3c1"
+    },
+    {
+      "url": "https://opendap.nccs.nasa.gov/dods/merra2_gmi/tavg1_2d_rad_Nx.ascii?lwgab%5B179968:180207%5D%5B237%5D%5B482%5D,emis%5B179968:180207%5D%5B237%5D%5B482%5D,lwgnt%5B179968:180207%5D%5B237%5D%5B482%5D,swgdn%5B179968:180207%5D%5B237%5D%5B482%5D,swgnt%5B179968:180207%5D%5B237%5D%5B482%5D",
+      "sha256": "1b49577ffe61ed09336aacf4460da87ed96805e5bdb1fa73b6949948c9cf7ea0"
+    },
+    {
+      "url": "https://opendap.nccs.nasa.gov/dods/merra2_gmi/tavg1_2d_rad_Nx.ascii?lwgab%5B180208:180447%5D%5B237%5D%5B482%5D,emis%5B180208:180447%5D%5B237%5D%5B482%5D,lwgnt%5B180208:180447%5D%5B237%5D%5B482%5D,swgdn%5B180208:180447%5D%5B237%5D%5B482%5D,swgnt%5B180208:180447%5D%5B237%5D%5B482%5D",
+      "sha256": "11c9cae5b8a4c826767af2ec42cd7067bd566d58023ef842aa3d1f07d5a9b594"
+    },
+    {
+      "url": "https://opendap.nccs.nasa.gov/dods/merra2_gmi/tavg1_2d_rad_Nx.ascii?lwgab%5B180448:180687%5D%5B237%5D%5B482%5D,emis%5B180448:180687%5D%5B237%5D%5B482%5D,lwgnt%5B180448:180687%5D%5B237%5D%5B482%5D,swgdn%5B180448:180687%5D%5B237%5D%5B482%5D,swgnt%5B180448:180687%5D%5B237%5D%5B482%5D",
+      "sha256": "6e008347824371a3ae307d5d1feebe3e1a04d237048de113f3a4889321012f87"
+    },
+    {
+      "url": "https://opendap.nccs.nasa.gov/dods/merra2_gmi/tavg1_2d_rad_Nx.ascii?lwgab%5B180688:180927%5D%5B237%5D%5B482%5D,emis%5B180688:180927%5D%5B237%5D%5B482%5D,lwgnt%5B180688:180927%5D%5B237%5D%5B482%5D,swgdn%5B180688:180927%5D%5B237%5D%5B482%5D,swgnt%5B180688:180927%5D%5B237%5D%5B482%5D",
+      "sha256": "5e4c92a710181c162c1bd50ce6dde77a51cb0e03eed8ce84cefa5ecdcba16f95"
+    },
+    {
+      "url": "https://opendap.nccs.nasa.gov/dods/merra2_gmi/tavg1_2d_rad_Nx.ascii?lwgab%5B180928:181167%5D%5B237%5D%5B482%5D,emis%5B180928:181167%5D%5B237%5D%5B482%5D,lwgnt%5B180928:181167%5D%5B237%5D%5B482%5D,swgdn%5B180928:181167%5D%5B237%5D%5B482%5D,swgnt%5B180928:181167%5D%5B237%5D%5B482%5D",
+      "sha256": "bd807d83fb66edde96987dcb0b2a1348cc950fc6012c122d74af33de7054c960"
+    },
+    {
+      "url": "https://opendap.nccs.nasa.gov/dods/merra2_gmi/tavg1_2d_rad_Nx.ascii?lwgab%5B181168:181407%5D%5B237%5D%5B482%5D,emis%5B181168:181407%5D%5B237%5D%5B482%5D,lwgnt%5B181168:181407%5D%5B237%5D%5B482%5D,swgdn%5B181168:181407%5D%5B237%5D%5B482%5D,swgnt%5B181168:181407%5D%5B237%5D%5B482%5D",
+      "sha256": "f3e56075bd59a1d49b61ccb61c83c88b91b1fee95dc305318e1196f0d26af590"
+    },
+    {
+      "url": "https://opendap.nccs.nasa.gov/dods/merra2_gmi/tavg1_2d_rad_Nx.ascii?lwgab%5B181408:181647%5D%5B237%5D%5B482%5D,emis%5B181408:181647%5D%5B237%5D%5B482%5D,lwgnt%5B181408:181647%5D%5B237%5D%5B482%5D,swgdn%5B181408:181647%5D%5B237%5D%5B482%5D,swgnt%5B181408:181647%5D%5B237%5D%5B482%5D",
+      "sha256": "619d8c0995cfdc9dbece56fab116e8b1de2d641ee8cf486ddc44db9eff03c433"
+    },
+    {
+      "url": "https://opendap.nccs.nasa.gov/dods/merra2_gmi/tavg1_2d_rad_Nx.ascii?lwgab%5B181648:181887%5D%5B237%5D%5B482%5D,emis%5B181648:181887%5D%5B237%5D%5B482%5D,lwgnt%5B181648:181887%5D%5B237%5D%5B482%5D,swgdn%5B181648:181887%5D%5B237%5D%5B482%5D,swgnt%5B181648:181887%5D%5B237%5D%5B482%5D",
+      "sha256": "4178e0269978b68bf6b22c9c96716a128af8a041222a9457452eb5629724c1ac"
+    },
+    {
+      "url": "https://opendap.nccs.nasa.gov/dods/merra2_gmi/tavg1_2d_rad_Nx.ascii?lwgab%5B181888:182127%5D%5B237%5D%5B482%5D,emis%5B181888:182127%5D%5B237%5D%5B482%5D,lwgnt%5B181888:182127%5D%5B237%5D%5B482%5D,swgdn%5B181888:182127%5D%5B237%5D%5B482%5D,swgnt%5B181888:182127%5D%5B237%5D%5B482%5D",
+      "sha256": "0828b578195e3eda4cb710e2b651f6478283d8746d3e7165d778c11a986df54c"
+    },
+    {
+      "url": "https://opendap.nccs.nasa.gov/dods/merra2_gmi/tavg1_2d_rad_Nx.ascii?lwgab%5B182128:182367%5D%5B237%5D%5B482%5D,emis%5B182128:182367%5D%5B237%5D%5B482%5D,lwgnt%5B182128:182367%5D%5B237%5D%5B482%5D,swgdn%5B182128:182367%5D%5B237%5D%5B482%5D,swgnt%5B182128:182367%5D%5B237%5D%5B482%5D",
+      "sha256": "887bd7aa88ff442c0e1ca8369bd6cdaa8914564d7f443a3f6c5b8ed7ee9bae0e"
+    },
+    {
+      "url": "https://opendap.nccs.nasa.gov/dods/merra2_gmi/tavg1_2d_rad_Nx.ascii?lwgab%5B182368:182607%5D%5B237%5D%5B482%5D,emis%5B182368:182607%5D%5B237%5D%5B482%5D,lwgnt%5B182368:182607%5D%5B237%5D%5B482%5D,swgdn%5B182368:182607%5D%5B237%5D%5B482%5D,swgnt%5B182368:182607%5D%5B237%5D%5B482%5D",
+      "sha256": "6443342bac5c9e7aad344d4159bd7a83835841071016ebac96b6dec1dcd09b77"
+    },
+    {
+      "url": "https://opendap.nccs.nasa.gov/dods/merra2_gmi/tavg1_2d_rad_Nx.ascii?lwgab%5B182608:182847%5D%5B237%5D%5B482%5D,emis%5B182608:182847%5D%5B237%5D%5B482%5D,lwgnt%5B182608:182847%5D%5B237%5D%5B482%5D,swgdn%5B182608:182847%5D%5B237%5D%5B482%5D,swgnt%5B182608:182847%5D%5B237%5D%5B482%5D",
+      "sha256": "21c8689f12788467a90a8c58a3e935d8f42df84ece3ab9692ad0e6afbeb7e2aa"
+    },
+    {
+      "url": "https://opendap.nccs.nasa.gov/dods/merra2_gmi/tavg1_2d_rad_Nx.ascii?lwgab%5B182848:183087%5D%5B237%5D%5B482%5D,emis%5B182848:183087%5D%5B237%5D%5B482%5D,lwgnt%5B182848:183087%5D%5B237%5D%5B482%5D,swgdn%5B182848:183087%5D%5B237%5D%5B482%5D,swgnt%5B182848:183087%5D%5B237%5D%5B482%5D",
+      "sha256": "89c265a3a14e7e761efecc40f5d8af2f6bdfd87ddc651112fcb9b43774a955e8"
+    },
+    {
+      "url": "https://opendap.nccs.nasa.gov/dods/merra2_gmi/tavg1_2d_rad_Nx.ascii?lwgab%5B183088:183327%5D%5B237%5D%5B482%5D,emis%5B183088:183327%5D%5B237%5D%5B482%5D,lwgnt%5B183088:183327%5D%5B237%5D%5B482%5D,swgdn%5B183088:183327%5D%5B237%5D%5B482%5D,swgnt%5B183088:183327%5D%5B237%5D%5B482%5D",
+      "sha256": "4be03f6597df1850324eb8506df78239933a6c9625aa6025ddcc28c23d21e0f8"
+    },
+    {
+      "url": "https://opendap.nccs.nasa.gov/dods/merra2_gmi/tavg1_2d_rad_Nx.ascii?lwgab%5B183328:183567%5D%5B237%5D%5B482%5D,emis%5B183328:183567%5D%5B237%5D%5B482%5D,lwgnt%5B183328:183567%5D%5B237%5D%5B482%5D,swgdn%5B183328:183567%5D%5B237%5D%5B482%5D,swgnt%5B183328:183567%5D%5B237%5D%5B482%5D",
+      "sha256": "3f69e863c9bd2295532dc0121d4ecf75893e32b7c99d0a35b9fc616389628a2b"
+    },
+    {
+      "url": "https://opendap.nccs.nasa.gov/dods/merra2_gmi/tavg1_2d_rad_Nx.ascii?lwgab%5B183568:183807%5D%5B237%5D%5B482%5D,emis%5B183568:183807%5D%5B237%5D%5B482%5D,lwgnt%5B183568:183807%5D%5B237%5D%5B482%5D,swgdn%5B183568:183807%5D%5B237%5D%5B482%5D,swgnt%5B183568:183807%5D%5B237%5D%5B482%5D",
+      "sha256": "0c4fdda57f9f9ae298d04ece1eac17f83b81d74329762d6d96ee4ccaa6ea49ee"
+    },
+    {
+      "url": "https://opendap.nccs.nasa.gov/dods/merra2_gmi/tavg1_2d_rad_Nx.ascii?lwgab%5B183808:184047%5D%5B237%5D%5B482%5D,emis%5B183808:184047%5D%5B237%5D%5B482%5D,lwgnt%5B183808:184047%5D%5B237%5D%5B482%5D,swgdn%5B183808:184047%5D%5B237%5D%5B482%5D,swgnt%5B183808:184047%5D%5B237%5D%5B482%5D",
+      "sha256": "353405eb861b9a7b35f8943c98afc5b3d6b2f273513ab91c6073659c6f26b8bc"
+    },
+    {
+      "url": "https://opendap.nccs.nasa.gov/dods/merra2_gmi/tavg1_2d_rad_Nx.ascii?lwgab%5B184048:184095%5D%5B237%5D%5B482%5D,emis%5B184048:184095%5D%5B237%5D%5B482%5D,lwgnt%5B184048:184095%5D%5B237%5D%5B482%5D,swgdn%5B184048:184095%5D%5B237%5D%5B482%5D,swgnt%5B184048:184095%5D%5B237%5D%5B482%5D",
+      "sha256": "145d21b3644b3e2f782ff548e16135ec1a37ca5baf387876f9d706f2b0cea4c5"
+    }
+  ],
+  "file_sha256": "f4f9a1b5fb3cff8082ae94c3864345ad51c3305e1fa5a9fffb5b491e15c2fa29"
+}

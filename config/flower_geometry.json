@@ -1,0 +1,1442 @@
+{
+  "schema_version": 1,
+  "name": "Citrus flower morphology display v1",
+  "units": "All component lengths are dimensionless multiples of each source flower radius_m; source centre is the world origin",
+  "scale_role": "Source radius_m (currently0.01m) remains an explicit display proxy, not an observed/calibrated flower radius",
+  "count_role": "One original scene flower is one instance; petals,sepals,filaments,anthers and pistil are subcomponents, never additional flowers",
+  "morphology_role": "Source-informed representative open flower; numeric proportions,20stamen realization,colors and orientation are illustrative choices, not cultivar measurements",
+  "orientation": {
+    "local_face_axis": [
+      0,
+      0,
+      1
+    ],
+    "source_normal_field": "flower_normal",
+    "fallback_id_origin": 2000000,
+    "fallback_azimuth_per_id_deg": 137.507764,
+    "fallback_elevation_deg": 30,
+    "convention": "Use normalized source flower_normal when present; otherwise azimuth=coefficient*(id−origin),elevation=30deg; u=normalize(cross(worldZ,normal)),v=cross(normal,u); vertical normal fallbacku=[1,0,0]. Display layout only,not measured tropism. Preserve source centre and attachment."
+  },
+  "materials": {
+    "petal": [
+      250,
+      249,
+      240
+    ],
+    "filament": [
+      248,
+      245,
+      221
+    ],
+    "anther": [
+      239,
+      223,
+      139
+    ],
+    "pistil": [
+      177,
+      196,
+      104
+    ],
+    "calyx": [
+      65,
+      111,
+      43
+    ],
+    "stigma": [
+      221,
+      214,
+      111
+    ]
+  },
+  "source_references": [
+    {
+      "url": "https://commons.wikimedia.org/wiki/File:Citrus_unshiu2.jpg",
+      "local_file": "Phase1/flower_references/KENPEI_Citrus_unshiu2.jpg",
+      "sha256": "1a06186e671925e0a9b6873829c4b218acb1e476087381e5bbf5e75d89e5d54b",
+      "author": "KENPEI",
+      "photo_date": "2007-05-19",
+      "location": "Osaka,Japan",
+      "license": "CC BY-SA3.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+      "observed_features": "Five thick white oblong petals; palecream/yellow anthers on pale filaments; green centralstyle with bulbousyellowgreenstigma; qualitativevisualreference only",
+      "not_measured": [
+        "Absolute scale",
+        "Petal dimensions",
+        "Stamen count",
+        "RGBreflectance",
+        "Flowerorientationdistribution"
+      ]
+    }
+  ],
+  "provenance_status": "Reference photograph visually inspected2026-11-15; representative procedural morphology, not measured reconstruction. Numeric proportions remain declared display choices.",
+  "components": [
+    {
+      "name": "petal_1",
+      "shape": "ellipsoid",
+      "centre": [
+        0.51,
+        0,
+        0.1
+      ],
+      "axes": [
+        [
+          0.9781476007338057,
+          0,
+          0.20791169081775931
+        ],
+        [
+          0,
+          1,
+          0
+        ],
+        [
+          -0.20791169081775931,
+          0,
+          0.9781476007338057
+        ]
+      ],
+      "radii": [
+        0.49,
+        0.235,
+        0.065
+      ],
+      "material": "petal"
+    },
+    {
+      "name": "sepal_1",
+      "shape": "ellipsoid",
+      "centre": [
+        0.15,
+        0,
+        -0.105
+      ],
+      "axes": [
+        [
+          1,
+          0,
+          0
+        ],
+        [
+          0,
+          1,
+          0
+        ],
+        [
+          0,
+          0,
+          1
+        ]
+      ],
+      "radii": [
+        0.23,
+        0.075,
+        0.035
+      ],
+      "material": "calyx"
+    },
+    {
+      "name": "petal_2",
+      "shape": "ellipsoid",
+      "centre": [
+        0.1575986671312232,
+        0.48503882331052833,
+        0.1
+      ],
+      "axes": [
+        [
+          0.30226423163382676,
+          0.930273649576356,
+          0.20791169081775931
+        ],
+        [
+          -0.9510565162951535,
+          0.30901699437494745,
+          0
+        ],
+        [
+          -0.06424824579191735,
+          -0.19773576836617324,
+          0.9781476007338057
+        ]
+      ],
+      "radii": [
+        0.49,
+        0.235,
+        0.065
+      ],
+      "material": "petal"
+    },
+    {
+      "name": "sepal_2",
+      "shape": "ellipsoid",
+      "centre": [
+        0.046352549156242116,
+        0.142658477444273,
+        -0.105
+      ],
+      "axes": [
+        [
+          0.30901699437494745,
+          0.9510565162951535,
+          0
+        ],
+        [
+          -0.9510565162951535,
+          0.30901699437494745,
+          0
+        ],
+        [
+          0,
+          0,
+          1
+        ]
+      ],
+      "radii": [
+        0.23,
+        0.075,
+        0.035
+      ],
+      "material": "calyx"
+    },
+    {
+      "name": "petal_3",
+      "shape": "ellipsoid",
+      "centre": [
+        -0.4125986671312232,
+        0.29977047866916134,
+        0.1
+      ],
+      "axes": [
+        [
+          -0.7913380320007295,
+          0.5749407342765974,
+          0.20791169081775931
+        ],
+        [
+          -0.5877852522924732,
+          -0.8090169943749473,
+          0
+        ],
+        [
+          0.168204091200797,
+          -0.12220742564187136,
+          0.9781476007338057
+        ]
+      ],
+      "radii": [
+        0.49,
+        0.235,
+        0.065
+      ],
+      "material": "petal"
+    },
+    {
+      "name": "sepal_3",
+      "shape": "ellipsoid",
+      "centre": [
+        -0.12135254915624209,
+        0.08816778784387098,
+        -0.105
+      ],
+      "axes": [
+        [
+          -0.8090169943749473,
+          0.5877852522924732,
+          0
+        ],
+        [
+          -0.5877852522924732,
+          -0.8090169943749473,
+          0
+        ],
+        [
+          0,
+          0,
+          1
+        ]
+      ],
+      "radii": [
+        0.23,
+        0.075,
+        0.035
+      ],
+      "material": "calyx"
+    },
+    {
+      "name": "petal_4",
+      "shape": "ellipsoid",
+      "centre": [
+        -0.4125986671312233,
+        -0.29977047866916123,
+        0.1
+      ],
+      "axes": [
+        [
+          -0.7913380320007297,
+          -0.5749407342765972,
+          0.20791169081775931
+        ],
+        [
+          0.587785252292473,
+          -0.8090169943749476,
+          0
+        ],
+        [
+          0.16820409120079702,
+          0.1222074256418713,
+          0.9781476007338057
+        ]
+      ],
+      "radii": [
+        0.49,
+        0.235,
+        0.065
+      ],
+      "material": "petal"
+    },
+    {
+      "name": "sepal_4",
+      "shape": "ellipsoid",
+      "centre": [
+        -0.12135254915624213,
+        -0.08816778784387096,
+        -0.105
+      ],
+      "axes": [
+        [
+          -0.8090169943749476,
+          -0.587785252292473,
+          0
+        ],
+        [
+          0.587785252292473,
+          -0.8090169943749476,
+          0
+        ],
+        [
+          0,
+          0,
+          1
+        ]
+      ],
+      "radii": [
+        0.23,
+        0.075,
+        0.035
+      ],
+      "material": "calyx"
+    },
+    {
+      "name": "petal_5",
+      "shape": "ellipsoid",
+      "centre": [
+        0.15759866713122309,
+        -0.4850388233105284,
+        0.1
+      ],
+      "axes": [
+        [
+          0.30226423163382654,
+          -0.930273649576356,
+          0.20791169081775931
+        ],
+        [
+          0.9510565162951536,
+          0.30901699437494723,
+          0
+        ],
+        [
+          -0.06424824579191729,
+          0.19773576836617326,
+          0.9781476007338057
+        ]
+      ],
+      "radii": [
+        0.49,
+        0.235,
+        0.065
+      ],
+      "material": "petal"
+    },
+    {
+      "name": "sepal_5",
+      "shape": "ellipsoid",
+      "centre": [
+        0.04635254915624208,
+        -0.14265847744427304,
+        -0.105
+      ],
+      "axes": [
+        [
+          0.30901699437494723,
+          -0.9510565162951536,
+          0
+        ],
+        [
+          0.9510565162951536,
+          0.30901699437494723,
+          0
+        ],
+        [
+          0,
+          0,
+          1
+        ]
+      ],
+      "radii": [
+        0.23,
+        0.075,
+        0.035
+      ],
+      "material": "calyx"
+    },
+    {
+      "name": "ovary",
+      "shape": "ellipsoid",
+      "centre": [
+        0,
+        0,
+        -0.015
+      ],
+      "axes": [
+        [
+          1,
+          0,
+          0
+        ],
+        [
+          0,
+          1,
+          0
+        ],
+        [
+          0,
+          0,
+          1
+        ]
+      ],
+      "radii": [
+        0.135,
+        0.135,
+        0.14
+      ],
+      "material": "pistil"
+    },
+    {
+      "name": "style",
+      "shape": "cylinder",
+      "base": [
+        0,
+        0,
+        0.06
+      ],
+      "tip": [
+        0,
+        0,
+        0.46
+      ],
+      "radius": 0.042,
+      "material": "pistil"
+    },
+    {
+      "name": "stigma",
+      "shape": "ellipsoid",
+      "centre": [
+        0,
+        0,
+        0.47
+      ],
+      "axes": [
+        [
+          1,
+          0,
+          0
+        ],
+        [
+          0,
+          1,
+          0
+        ],
+        [
+          0,
+          0,
+          1
+        ]
+      ],
+      "radii": [
+        0.11,
+        0.11,
+        0.1
+      ],
+      "material": "stigma"
+    },
+    {
+      "name": "filament_1",
+      "shape": "cylinder",
+      "base": [
+        0.13,
+        0,
+        0.015
+      ],
+      "tip": [
+        0.28,
+        0,
+        0.34
+      ],
+      "radius": 0.016,
+      "material": "filament"
+    },
+    {
+      "name": "anther_1",
+      "shape": "ellipsoid",
+      "centre": [
+        0.28,
+        0,
+        0.375
+      ],
+      "axes": [
+        [
+          1,
+          0,
+          0
+        ],
+        [
+          0,
+          1,
+          0
+        ],
+        [
+          0,
+          0,
+          1
+        ]
+      ],
+      "radii": [
+        0.052,
+        0.035,
+        0.065
+      ],
+      "material": "anther"
+    },
+    {
+      "name": "filament_2",
+      "shape": "cylinder",
+      "base": [
+        0.12363734711836996,
+        0.04017220926874316,
+        0.015
+      ],
+      "tip": [
+        0.266295824562643,
+        0.08652475842498528,
+        0.375
+      ],
+      "radius": 0.016,
+      "material": "filament"
+    },
+    {
+      "name": "anther_2",
+      "shape": "ellipsoid",
+      "centre": [
+        0.266295824562643,
+        0.08652475842498528,
+        0.41000000000000003
+      ],
+      "axes": [
+        [
+          0.9510565162951535,
+          0.3090169943749474,
+          0
+        ],
+        [
+          -0.3090169943749474,
+          0.9510565162951535,
+          0
+        ],
+        [
+          0,
+          0,
+          1
+        ]
+      ],
+      "radii": [
+        0.052,
+        0.035,
+        0.065
+      ],
+      "material": "anther"
+    },
+    {
+      "name": "filament_3",
+      "shape": "cylinder",
+      "base": [
+        0.10517220926874317,
+        0.07641208279802152,
+        0.015
+      ],
+      "tip": [
+        0.22652475842498532,
+        0.1645798706418925,
+        0.34
+      ],
+      "radius": 0.016,
+      "material": "filament"
+    },
+    {
+      "name": "anther_3",
+      "shape": "ellipsoid",
+      "centre": [
+        0.22652475842498532,
+        0.1645798706418925,
+        0.375
+      ],
+      "axes": [
+        [
+          0.8090169943749475,
+          0.5877852522924731,
+          0
+        ],
+        [
+          -0.5877852522924731,
+          0.8090169943749475,
+          0
+        ],
+        [
+          0,
+          0,
+          1
+        ]
+      ],
+      "radii": [
+        0.052,
+        0.035,
+        0.065
+      ],
+      "material": "anther"
+    },
+    {
+      "name": "filament_4",
+      "shape": "cylinder",
+      "base": [
+        0.07641208279802152,
+        0.10517220926874317,
+        0.015
+      ],
+      "tip": [
+        0.1645798706418925,
+        0.22652475842498532,
+        0.375
+      ],
+      "radius": 0.016,
+      "material": "filament"
+    },
+    {
+      "name": "anther_4",
+      "shape": "ellipsoid",
+      "centre": [
+        0.1645798706418925,
+        0.22652475842498532,
+        0.41000000000000003
+      ],
+      "axes": [
+        [
+          0.5877852522924731,
+          0.8090169943749475,
+          0
+        ],
+        [
+          -0.8090169943749475,
+          0.5877852522924731,
+          0
+        ],
+        [
+          0,
+          0,
+          1
+        ]
+      ],
+      "radii": [
+        0.052,
+        0.035,
+        0.065
+      ],
+      "material": "anther"
+    },
+    {
+      "name": "filament_5",
+      "shape": "cylinder",
+      "base": [
+        0.04017220926874317,
+        0.12363734711836996,
+        0.015
+      ],
+      "tip": [
+        0.08652475842498529,
+        0.266295824562643,
+        0.34
+      ],
+      "radius": 0.016,
+      "material": "filament"
+    },
+    {
+      "name": "anther_5",
+      "shape": "ellipsoid",
+      "centre": [
+        0.08652475842498529,
+        0.266295824562643,
+        0.375
+      ],
+      "axes": [
+        [
+          0.30901699437494745,
+          0.9510565162951535,
+          0
+        ],
+        [
+          -0.9510565162951535,
+          0.30901699437494745,
+          0
+        ],
+        [
+          0,
+          0,
+          1
+        ]
+      ],
+      "radii": [
+        0.052,
+        0.035,
+        0.065
+      ],
+      "material": "anther"
+    },
+    {
+      "name": "filament_6",
+      "shape": "cylinder",
+      "base": [
+        7.960204194457797e-18,
+        0.13,
+        0.015
+      ],
+      "tip": [
+        1.7145055188062947e-17,
+        0.28,
+        0.375
+      ],
+      "radius": 0.016,
+      "material": "filament"
+    },
+    {
+      "name": "anther_6",
+      "shape": "ellipsoid",
+      "centre": [
+        1.7145055188062947e-17,
+        0.28,
+        0.41000000000000003
+      ],
+      "axes": [
+        [
+          6.123233995736766e-17,
+          1,
+          0
+        ],
+        [
+          -1,
+          6.123233995736766e-17,
+          0
+        ],
+        [
+          0,
+          0,
+          1
+        ]
+      ],
+      "radii": [
+        0.052,
+        0.035,
+        0.065
+      ],
+      "material": "anther"
+    },
+    {
+      "name": "filament_7",
+      "shape": "cylinder",
+      "base": [
+        -0.04017220926874315,
+        0.12363734711836998,
+        0.015
+      ],
+      "tip": [
+        -0.08652475842498526,
+        0.26629582456264306,
+        0.34
+      ],
+      "radius": 0.016,
+      "material": "filament"
+    },
+    {
+      "name": "anther_7",
+      "shape": "ellipsoid",
+      "centre": [
+        -0.08652475842498526,
+        0.26629582456264306,
+        0.375
+      ],
+      "axes": [
+        [
+          -0.30901699437494734,
+          0.9510565162951536,
+          0
+        ],
+        [
+          -0.9510565162951536,
+          -0.30901699437494734,
+          0
+        ],
+        [
+          0,
+          0,
+          1
+        ]
+      ],
+      "radii": [
+        0.052,
+        0.035,
+        0.065
+      ],
+      "material": "anther"
+    },
+    {
+      "name": "filament_8",
+      "shape": "cylinder",
+      "base": [
+        -0.0764120827980215,
+        0.10517220926874317,
+        0.015
+      ],
+      "tip": [
+        -0.16457987064189247,
+        0.22652475842498532,
+        0.375
+      ],
+      "radius": 0.016,
+      "material": "filament"
+    },
+    {
+      "name": "anther_8",
+      "shape": "ellipsoid",
+      "centre": [
+        -0.16457987064189247,
+        0.22652475842498532,
+        0.41000000000000003
+      ],
+      "axes": [
+        [
+          -0.587785252292473,
+          0.8090169943749475,
+          0
+        ],
+        [
+          -0.8090169943749475,
+          -0.587785252292473,
+          0
+        ],
+        [
+          0,
+          0,
+          1
+        ]
+      ],
+      "radii": [
+        0.052,
+        0.035,
+        0.065
+      ],
+      "material": "anther"
+    },
+    {
+      "name": "filament_9",
+      "shape": "cylinder",
+      "base": [
+        -0.10517220926874316,
+        0.07641208279802153,
+        0.015
+      ],
+      "tip": [
+        -0.2265247584249853,
+        0.16457987064189253,
+        0.34
+      ],
+      "radius": 0.016,
+      "material": "filament"
+    },
+    {
+      "name": "anther_9",
+      "shape": "ellipsoid",
+      "centre": [
+        -0.2265247584249853,
+        0.16457987064189253,
+        0.375
+      ],
+      "axes": [
+        [
+          -0.8090169943749473,
+          0.5877852522924732,
+          0
+        ],
+        [
+          -0.5877852522924732,
+          -0.8090169943749473,
+          0
+        ],
+        [
+          0,
+          0,
+          1
+        ]
+      ],
+      "radii": [
+        0.052,
+        0.035,
+        0.065
+      ],
+      "material": "anther"
+    },
+    {
+      "name": "filament_10",
+      "shape": "cylinder",
+      "base": [
+        -0.12363734711836996,
+        0.040172209268743174,
+        0.015
+      ],
+      "tip": [
+        -0.266295824562643,
+        0.0865247584249853,
+        0.375
+      ],
+      "radius": 0.016,
+      "material": "filament"
+    },
+    {
+      "name": "anther_10",
+      "shape": "ellipsoid",
+      "centre": [
+        -0.266295824562643,
+        0.0865247584249853,
+        0.41000000000000003
+      ],
+      "axes": [
+        [
+          -0.9510565162951535,
+          0.3090169943749475,
+          0
+        ],
+        [
+          -0.3090169943749475,
+          -0.9510565162951535,
+          0
+        ],
+        [
+          0,
+          0,
+          1
+        ]
+      ],
+      "radii": [
+        0.052,
+        0.035,
+        0.065
+      ],
+      "material": "anther"
+    },
+    {
+      "name": "filament_11",
+      "shape": "cylinder",
+      "base": [
+        -0.13,
+        1.5920408388915593e-17,
+        0.015
+      ],
+      "tip": [
+        -0.28,
+        3.4290110376125894e-17,
+        0.34
+      ],
+      "radius": 0.016,
+      "material": "filament"
+    },
+    {
+      "name": "anther_11",
+      "shape": "ellipsoid",
+      "centre": [
+        -0.28,
+        3.4290110376125894e-17,
+        0.375
+      ],
+      "axes": [
+        [
+          -1,
+          1.2246467991473532e-16,
+          0
+        ],
+        [
+          -1.2246467991473532e-16,
+          -1,
+          0
+        ],
+        [
+          0,
+          0,
+          1
+        ]
+      ],
+      "radii": [
+        0.052,
+        0.035,
+        0.065
+      ],
+      "material": "anther"
+    },
+    {
+      "name": "filament_12",
+      "shape": "cylinder",
+      "base": [
+        -0.12363734711836999,
+        -0.0401722092687431,
+        0.015
+      ],
+      "tip": [
+        -0.26629582456264306,
+        -0.08652475842498514,
+        0.375
+      ],
+      "radius": 0.016,
+      "material": "filament"
+    },
+    {
+      "name": "anther_12",
+      "shape": "ellipsoid",
+      "centre": [
+        -0.26629582456264306,
+        -0.08652475842498514,
+        0.41000000000000003
+      ],
+      "axes": [
+        [
+          -0.9510565162951538,
+          -0.3090169943749469,
+          0
+        ],
+        [
+          0.3090169943749469,
+          -0.9510565162951538,
+          0
+        ],
+        [
+          0,
+          0,
+          1
+        ]
+      ],
+      "radii": [
+        0.052,
+        0.035,
+        0.065
+      ],
+      "material": "anther"
+    },
+    {
+      "name": "filament_13",
+      "shape": "cylinder",
+      "base": [
+        -0.10517220926874318,
+        -0.0764120827980215,
+        0.015
+      ],
+      "tip": [
+        -0.22652475842498535,
+        -0.16457987064189247,
+        0.34
+      ],
+      "radius": 0.016,
+      "material": "filament"
+    },
+    {
+      "name": "anther_13",
+      "shape": "ellipsoid",
+      "centre": [
+        -0.22652475842498535,
+        -0.16457987064189247,
+        0.375
+      ],
+      "axes": [
+        [
+          -0.8090169943749476,
+          -0.587785252292473,
+          0
+        ],
+        [
+          0.587785252292473,
+          -0.8090169943749476,
+          0
+        ],
+        [
+          0,
+          0,
+          1
+        ]
+      ],
+      "radii": [
+        0.052,
+        0.035,
+        0.065
+      ],
+      "material": "anther"
+    },
+    {
+      "name": "filament_14",
+      "shape": "cylinder",
+      "base": [
+        -0.07641208279802153,
+        -0.10517220926874316,
+        0.015
+      ],
+      "tip": [
+        -0.16457987064189253,
+        -0.2265247584249853,
+        0.375
+      ],
+      "radius": 0.016,
+      "material": "filament"
+    },
+    {
+      "name": "anther_14",
+      "shape": "ellipsoid",
+      "centre": [
+        -0.16457987064189253,
+        -0.2265247584249853,
+        0.41000000000000003
+      ],
+      "axes": [
+        [
+          -0.5877852522924732,
+          -0.8090169943749473,
+          0
+        ],
+        [
+          0.8090169943749473,
+          -0.5877852522924732,
+          0
+        ],
+        [
+          0,
+          0,
+          1
+        ]
+      ],
+      "radii": [
+        0.052,
+        0.035,
+        0.065
+      ],
+      "material": "anther"
+    },
+    {
+      "name": "filament_15",
+      "shape": "cylinder",
+      "base": [
+        -0.04017220926874319,
+        -0.12363734711836996,
+        0.015
+      ],
+      "tip": [
+        -0.08652475842498533,
+        -0.266295824562643,
+        0.34
+      ],
+      "radius": 0.016,
+      "material": "filament"
+    },
+    {
+      "name": "anther_15",
+      "shape": "ellipsoid",
+      "centre": [
+        -0.08652475842498533,
+        -0.266295824562643,
+        0.375
+      ],
+      "axes": [
+        [
+          -0.30901699437494756,
+          -0.9510565162951535,
+          0
+        ],
+        [
+          0.9510565162951535,
+          -0.30901699437494756,
+          0
+        ],
+        [
+          0,
+          0,
+          1
+        ]
+      ],
+      "radii": [
+        0.052,
+        0.035,
+        0.065
+      ],
+      "material": "anther"
+    },
+    {
+      "name": "filament_16",
+      "shape": "cylinder",
+      "base": [
+        -2.3880612583373387e-17,
+        -0.13,
+        0.015
+      ],
+      "tip": [
+        -5.143516556418884e-17,
+        -0.28,
+        0.375
+      ],
+      "radius": 0.016,
+      "material": "filament"
+    },
+    {
+      "name": "anther_16",
+      "shape": "ellipsoid",
+      "centre": [
+        -5.143516556418884e-17,
+        -0.28,
+        0.41000000000000003
+      ],
+      "axes": [
+        [
+          -1.8369701987210297e-16,
+          -1,
+          0
+        ],
+        [
+          1,
+          -1.8369701987210297e-16,
+          0
+        ],
+        [
+          0,
+          0,
+          1
+        ]
+      ],
+      "radii": [
+        0.052,
+        0.035,
+        0.065
+      ],
+      "material": "anther"
+    },
+    {
+      "name": "filament_17",
+      "shape": "cylinder",
+      "base": [
+        0.04017220926874314,
+        -0.12363734711836998,
+        0.015
+      ],
+      "tip": [
+        0.08652475842498523,
+        -0.26629582456264306,
+        0.34
+      ],
+      "radius": 0.016,
+      "material": "filament"
+    },
+    {
+      "name": "anther_17",
+      "shape": "ellipsoid",
+      "centre": [
+        0.08652475842498523,
+        -0.26629582456264306,
+        0.375
+      ],
+      "axes": [
+        [
+          0.30901699437494723,
+          -0.9510565162951536,
+          0
+        ],
+        [
+          0.9510565162951536,
+          0.30901699437494723,
+          0
+        ],
+        [
+          0,
+          0,
+          1
+        ]
+      ],
+      "radii": [
+        0.052,
+        0.035,
+        0.065
+      ],
+      "material": "anther"
+    },
+    {
+      "name": "filament_18",
+      "shape": "cylinder",
+      "base": [
+        0.07641208279802149,
+        -0.10517220926874318,
+        0.015
+      ],
+      "tip": [
+        0.16457987064189245,
+        -0.22652475842498535,
+        0.375
+      ],
+      "radius": 0.016,
+      "material": "filament"
+    },
+    {
+      "name": "anther_18",
+      "shape": "ellipsoid",
+      "centre": [
+        0.16457987064189245,
+        -0.22652475842498535,
+        0.41000000000000003
+      ],
+      "axes": [
+        [
+          0.5877852522924729,
+          -0.8090169943749476,
+          0
+        ],
+        [
+          0.8090169943749476,
+          0.5877852522924729,
+          0
+        ],
+        [
+          0,
+          0,
+          1
+        ]
+      ],
+      "radii": [
+        0.052,
+        0.035,
+        0.065
+      ],
+      "material": "anther"
+    },
+    {
+      "name": "filament_19",
+      "shape": "cylinder",
+      "base": [
+        0.10517220926874316,
+        -0.07641208279802154,
+        0.015
+      ],
+      "tip": [
+        0.2265247584249853,
+        -0.16457987064189256,
+        0.34
+      ],
+      "radius": 0.016,
+      "material": "filament"
+    },
+    {
+      "name": "anther_19",
+      "shape": "ellipsoid",
+      "centre": [
+        0.2265247584249853,
+        -0.16457987064189256,
+        0.375
+      ],
+      "axes": [
+        [
+          0.8090169943749473,
+          -0.5877852522924734,
+          0
+        ],
+        [
+          0.5877852522924734,
+          0.8090169943749473,
+          0
+        ],
+        [
+          0,
+          0,
+          1
+        ]
+      ],
+      "radii": [
+        0.052,
+        0.035,
+        0.065
+      ],
+      "material": "anther"
+    },
+    {
+      "name": "filament_20",
+      "shape": "cylinder",
+      "base": [
+        0.12363734711836996,
+        -0.040172209268743195,
+        0.015
+      ],
+      "tip": [
+        0.266295824562643,
+        -0.08652475842498535,
+        0.375
+      ],
+      "radius": 0.016,
+      "material": "filament"
+    },
+    {
+      "name": "anther_20",
+      "shape": "ellipsoid",
+      "centre": [
+        0.266295824562643,
+        -0.08652475842498535,
+        0.41000000000000003
+      ],
+      "axes": [
+        [
+          0.9510565162951535,
+          -0.3090169943749476,
+          0
+        ],
+        [
+          0.3090169943749476,
+          0.9510565162951535,
+          0
+        ],
+        [
+          0,
+          0,
+          1
+        ]
+      ],
+      "radii": [
+        0.052,
+        0.035,
+        0.065
+      ],
+      "material": "anther"
+    }
+  ],
+  "pedicel": {
+    "base_source_field": "pedicel_base",
+    "tip_source_field": "centre",
+    "radius_ratio_to_flower_radius": 0.04,
+    "material": "calyx",
+    "role": "Optional source-declared flower pedicel; preserve supplied endpoints. Thickness is an illustrative display convention,not measured anatomy. All subparts share parentflowerID. Absent field means no inferred pedicel or repositioning."
+  }
+}
