@@ -61,7 +61,6 @@ The original CitrusFSPM code is copyright © 2026 Sun Woo Chung and is distribut
 
 **If you use CitrusFSPM in research, please cite both the package and the companion manuscript.**
 
-1. Chung, Sun Woo (2026). *CitrusFSPM: a functional–structural model of satsuma mandarin*, version 0.1.0. Julia software.
-2. Chung, Sun Woo (2026). *CitrusFSPM links canopy microclimate to individual fruit carbon and water exchange in satsuma mandarin*. Manuscript.
+*TBD*
 
 The [machine-readable citation record](CITATION.cff) includes both works. Please also credit the original sources of any weather or observations used in your analysis.
