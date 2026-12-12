@@ -23,8 +23,17 @@ function render_viewer()
     wasm = read(joinpath(assets,"vendor","wa-sqlite.wasm"))
     files = "{\"worker.js\":\"" * base64encode(worker) *
             "\",\"wa-sqlite.wasm\":\"" * base64encode(wasm) * "\"}"
-    replace(readasset("panel.html.in"),"__SQLITE_ASSETS__"=>files,
-            "__RESULT_CLIENT__"=>readasset("client.js"),"__VENDOR_LICENSE__"=>vendor("LICENSE"))
+    # Keep the generated reader self-contained. Only the databases explicitly
+    # chosen by the reader supply study data, including in comparison mode.
+    shared(name) = readasset(joinpath("..", "assets", name))
+    scripts = ["source.js", "records.js", "plot.js", "canopy.js", "tables.js", "matrix.js", "client.js"]
+    client = join(vcat([shared("three-r180.bundle.js"), shared("citrus_materials.js")],
+                       readasset.(scripts)), "\n;\n")
+    licenses = join((read(joinpath(ROOT,"LICENSE"),String),shared("THREE_LICENSE.txt"),vendor("LICENSE")), "\n")
+    replace(readasset("panel.html.in"), "__SQLITE_ASSETS__"=>files,
+            "__RESULT_CLIENT__"=>replace(client, r"(?i)</script" => "<\\/script"),
+            "__CSS__"=>join(readasset.(["viewer.css","matrix.css"]), "\n"),
+            "__LICENSES__"=>licenses)
 end
 
 function write_viewer(directory)

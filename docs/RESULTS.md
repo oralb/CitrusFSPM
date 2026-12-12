@@ -17,6 +17,23 @@ WHERE native_source LIKE '%.csv'
 ORDER BY name;
 ```
 
+## Explore a run
+
+Open or drop a schema 1 database into the reader. The HTML contains the rendering code, SQLite engine and licenses. It reads the chosen file locally in read-only mode. The [historical five-year Namwon replay](https://github.com/oralb/CitrusFSPM/tree/edf4097e2b03188c74d7ce85d63f356082787035/viewer) remains a separate study with its own files.
+
+1. **Select an organ.** Click a leaf, stem or fruit, or use the type and ID menus. Drag to orbit, scroll to zoom, use **Locate** to centre the selection and **Fit tree** to return to the canopy. Change the variable to follow the same ID. The reader uses a projected view when WebGL is unavailable. A replay without geometry still has charts and tables.
+2. **Select a time.** Step, play, enter an accepted hour or click a chart. The canopy uses the latest saved geometry at or before the interval start. Fruit positions and available radii come from that hour. Display lighting and enlarged markers are illustrative. For runs over 550 hours the lines summarize means and ranges in time bins. The cursor and adjacent records always use exact hours.
+3. **Check coverage.** The 48-hour example pairs leaf assimilation with horizontal PPFD. Fruit records show root-zone water potential alongside the selected variable. Frost replays use the available assessment or temperature records. A dash means the value or record is absent. Select **First record** to jump to an organ that is absent at the chosen hour. A fruit stays in the results when a thermal measurement is missing.
+4. **Inspect the source.** Use **Selected records** to check the preceding, selected and following intervals. **Save selection** writes JSON with field names, units, organ ID, KST intervals, geometry timestamps, full-precision values and SHA-256 of each selected database. Hashing large files can take time. **Data tables** includes the field dictionary, settings and documents. Expand a document or geometry cell to read it.
+
+### Fruit events and comparisons
+
+**Fruit by hour** shows up to 30 IDs and 96 hours per page. Select a cell or a first-crossing event to move the canopy, plots and table together. A new crossing can also have the persistent flag set in the same hour. Count only first crossings to avoid counting the same fruit again. The 48 h label refers to the rind relaxation time. These model flags alone cannot establish damage or a safe irrigation rate.
+
+For a fruit branch with a recorded parent tree hash, select **Compare fruit runs** and choose another branch. The reader checks the parent tree SHA-256, every accepted interval, hourly fruit counts, unique organ IDs and lineage, including flower, parent, shoot and node links. An incompatible second file leaves the first run open.
+
+The first file is A (solid), the second B (dashed). The difference is always A minus B. For percentages it is in percentage points. **Displayed run** changes which file supplies the canopy, event matrix, summaries and data tables. Numeric canopy layers share a colour scale. The two plots and adjacent rows retain both runs. Check **Data sources** and each file’s settings before attributing any difference to a treatment.
+
 ## Retention after completion
 
 For a completed tree or frost replay, Julia reopens the published database read-only, checks integrity, foreign keys and the full receipt clock, then compares the native CSV fields in row order using the writer's type and missing-value rules. It also compares JSONL frames, documents and input snapshots. Only verified runs release their intermediate files and final checkpoints. The optional viewer must be written first. Full manuscript scenarios can publish the database without a viewer.
@@ -25,7 +42,7 @@ Use `julia run.jl smoke --keep-work` or append `--keep-work` to a scenario comma
 
 Keep the full working set for interrupted or failed jobs. Intermediate stops, root death, branches initialized at a trial boundary, and evidence of missing or unmatched records keep their working files. Trial inputs remain outside the cleanup scope. Logged runs verify the native artifacts before cleanup. The journal records their hashes as observed at that time. Input checks, preparation, manual database rebuilds and viewer-only exports never clean a source run.
 
-CPU, Metal and CUDA lighting use the same result writer. The selected backend, requested backend, thread count, weather, model settings, thresholds and requested interval are available in the database. The file picker opens one independent simulation.
+CPU, Metal and CUDA lighting use the same result writer. The selected backend, requested backend, thread count, weather, model settings, thresholds and requested interval are available in the database.
 
 The simulation and result writer use Julia 1.12.7. Julia calls the native SQLite library. Set CITRUS_SQLITE_LIBRARY to the absolute library path if your platform does not provide libsqlite3. The browser runs the packaged JavaScript and SQLite WebAssembly locally.
 
@@ -70,3 +87,7 @@ FROM organ_frost_hourly GROUP BY kind;
 ## Reopening a saved run
 
 From the repository root, use `julia run.jl viewer path/to/results.sqlite` to make a new HTML reader. To rebuild a database from retained native tables (use `--keep-work` when running), select a fresh destination with `julia --project=. tools/results_database.jl build RUN --destination-dir NEW_DIR --viewer`. The example subcommand accepts a saved run and a new SQLite filename and converts absolute metadata paths to portable names.
+
+## Reader checks
+
+`julia run.jl test` checks the offline HTML package and database handling. For additional tests of the embedded SQLite worker and paired queries, use Node.js 22.13 or later and run `node --test test/viewer_source.cjs`. Set `CITRUS_JULIA` to the Julia 1.12.7 executable or `VIEWER_HTML` to a newly generated reader. These tests use temporary synthetic databases. Node.js is optional for development and is unnecessary to view a run.

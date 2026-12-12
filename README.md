@@ -16,7 +16,11 @@ The example starts on 1 March 2015 at 00:00 KST and simulates 48 hours on the CP
 
 ## Read the results
 
-Open `viewer/index.html` in the new run directory, select **Open simulation file** and choose `results.sqlite` from that directory. The viewer works offline. To inspect a database with SQL, use the [tables and queries](docs/RESULTS.md).
+Open `viewer/index.html` in the new run directory, select **Open simulation file** and choose `results.sqlite` from that directory. The viewer works offline. In the 48-hour example, select a leaf in the canopy to see its net assimilation alongside horizontal light. Click either chart to inspect the same hour in the tree and the tables.
+
+For fruit-bearing runs, select a first crossing in **Fruit by hour** or follow a single fruit through time. **Compare fruit runs** overlays two compatible branches after checking their starting tree, clocks and organ identities. **Save selection** exports the selected and adjacent records with file hashes. See the [viewer guide and SQL examples](docs/RESULTS.md).
+
+Use the viewer command below to inspect an older database with the current reader. It creates a new HTML file and leaves the original run intact.
 
 Julia verifies the database against the recorded simulation hours, native tables, scene frames and input snapshots before removing intermediate files. Add `--keep-work` before starting a run if you need the original CSV files or a checkpoint for a later experiment. Interrupted runs and checkpoint-based treatment branches retain their working files.
 

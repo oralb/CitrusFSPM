@@ -164,3 +164,30 @@ end
         @test readdir(dest)==["results.sqlite"] && open(sha256,target)==original
     end
 end
+
+@testset "Offline canopy explorer assembly" begin
+    page = CitrusResults.render_viewer()
+    @test !occursin(r"<(?:script[^>]*\bsrc=|link[^>]*\bhref=)"i, page)
+    @test !occursin(r"__(?:CSS|RESULT_CLIENT|SQLITE_ASSETS|LICENSES)__", page)
+    @test occursin("Open simulation file", page)
+    @test occursin("wa-sqlite.wasm", page)
+    @test occursin("Compare fruit runs", page)
+    @test occursin("Save selection", page)
+    assets = joinpath(@__DIR__, "..", "src", "viewer")
+    for name in ("assets/THREE_LICENSE.txt", "assets/three-r180.bundle.js", "database/vendor/LICENSE",
+                 "database/source.js", "database/records.js", "database/plot.js", "database/canopy.js",
+                 "database/tables.js", "database/matrix.js", "database/client.js", "database/viewer.css", "database/matrix.css")
+        @test occursin(read(joinpath(assets,name), String),page)
+    end
+    mktempdir() do tmp
+        file, _, _ = result_fixture(tmp)
+        CitrusResults.build(tmp,file;status="STOPPED_WITH_ERROR")
+        out = joinpath(tmp,"viewer")
+        before = open(sha256,file)
+        CitrusResults.from_database(file,out)
+        @test open(sha256,file) == before
+        @test read(joinpath(out,"index.html"),String) == page
+        @test CitrusResults.jread(joinpath(out,"viewer_receipt.json"))["index_sha256"] == bytes2hex(sha256(page))
+        @test_throws ErrorException CitrusResults.from_database(file,out)
+    end
+end

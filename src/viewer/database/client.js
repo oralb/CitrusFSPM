@@ -1,219 +1,432 @@
 "use strict";
-const $ = id => document.getElementById(id);
-const asset = JSON.parse($("sqliteAssets").textContent);
-const bytes = key => Uint8Array.from(atob(asset[key]), c => c.charCodeAt(0));
-const source = key => new TextDecoder().decode(bytes(key));
-const entry=URL.createObjectURL(new Blob([source("worker.js")],{type:"text/javascript"}));
-let worker, sequence=0, generation=0, renderVersion=0, tableVersion=0, plotVersion=0, records={}, meta={}, page=0, total=0;
-let currentScene, currentLeaves=[], currentFruit=[], currentFrost=[], turn=0.4, pitch=0.14, drag, geometryCache={};
-const pending=new Map(), pageSize=35;
-function request(obj) {
-  return new Promise((resolve,reject) => { const id=++sequence; pending.set(id,{resolve,reject}); worker.postMessage({...obj,id}); });
-}
-const query=(sql,params=[])=>request({op:"query",sql,params});
-function setOptions(el, pairs) {
-  el.replaceChildren(...pairs.map(([value,label])=>{const o=document.createElement("option"); o.value=value; o.textContent=label; return o;}));
-}
-const show = v => v==null ? "—" : typeof v==="number" && !Number.isInteger(v) ? Number(v.toPrecision(7)).toString() : String(v);
-function errorMessage(err) { if (err.message==="File changed") return; $("status").className="error"; $("status").textContent=err.message; }
-const watch=fn=>(...args)=>Promise.resolve(fn(...args)).catch(errorMessage);
-function selectedHour() { return Number($("hour").value); }
-const metrics=[
-  ["Total tree carbon (g C)","clock_hourly","total_c_g"],["Gross carbon assimilation (g C per hour)","clock_hourly","gross_assimilation_c_g"],
-  ["Leaf temperature (°C)","leaf_temperature_hourly","leaf_temperature_C","leaf_id"],
-  ["Leaf net photosynthesis (µmol m⁻² s⁻¹)","organ_hourly","net_assimilation_umol_m2_s","organ_id","kind='leaf'"],
-  ["Stomatal conductance (mol m⁻² s⁻¹)","organ_hourly","gs_mol_m2_s","organ_id","kind='leaf'"],
-  ["Leaf water-use efficiency (µmol mol⁻¹)","organ_hourly","wue_umol_co2_mol_water","organ_id","kind='leaf'"],
-  ["Fruit dry mass (g)","fruit_exchange_hourly","dry_mass_g","fruit_id"],["Fruit water mass (g)","fruit_exchange_hourly","water_g","fruit_id"],
-  ["Fruit fresh mass (g)","fruit_exchange_hourly","fresh_mass_g","fruit_id"],["Mean peel temperature (°C)","canopy_rind_hourly","rind_C","fruit_id"],
-  ["Net fruit sugar import (g C per hour)","canopy_rind_hourly","net_sugar_c_g","fruit_id"],
-  ["Xylem water inflow (g per hour)","fruit_water_hourly","xylem_water_g","fruit_id"],["Fruit turgor (MPa)","canopy_rind_hourly","fruit_turgor_mpa","fruit_id"],
-  ["Albedo strain, 48 h (%)","canopy_rind_hourly","albedo_strain_pct_48h","fruit_id"],["Flavedo strain, 48 h (%)","canopy_rind_hourly","flavedo_strain_pct_48h","fruit_id"],
-  ["Leaf frost death probability","organ_frost_hourly","death_probability","organ_id","kind='leaf'"],
-  ["Bud frost death probability","organ_frost_hourly","death_probability","organ_id","kind='bud'"],
-  ["Preceding cool hours / 500","organ_frost_hourly","prior_cool_hours_500","organ_id","kind='leaf'"],
-  ["Shoot frost death probability","organ_frost_hourly","death_probability","organ_id","kind='shoot'"],
-  ["Root frost death probability","organ_frost_hourly","death_probability","organ_id","kind='root'"],
-  ["Fruit surface water loss (g per hour)","fruit_water_hourly","surface_water_loss_g","fruit_id"],
-  ["Fruit maintenance respiration (g C per hour)","canopy_rind_hourly","maintenance_c_g","fruit_id"],
-  ["Fruit growth respiration (g C per hour)","canopy_rind_hourly","growth_respiration_c_g","fruit_id"],
-  ["Root-zone water potential (MPa)","clock_hourly","soil_psi_mpa"]
-];
-async function openFile(file) {
-  if (!file) return;
-  const g=++generation;
-  if (worker) worker.terminate();
-  pending.forEach(p=>p.reject(Error("File changed"))); pending.clear();
-  worker=new Worker(entry);
-  worker.onmessage=({data:m})=>{const p=pending.get(m.id);if(!p)return; pending.delete(m.id); m.error?p.reject(Error(m.error)):p.resolve(m.value);};
-  worker.onerror=e=>{if (g!==generation) return; pending.forEach(p=>p.reject(Error(e.message || "The database engine could not start."))); pending.clear();};
-  $("workspace").hidden=true; $("status").className=""; $("status").textContent="Reading the database…";
-  geometryCache={}; currentScene=null; page=0;
-  await request({op:"open",file,wasm:bytes("wa-sqlite.wasm")});
-  const [info, tables]=await Promise.all([query("SELECT * FROM run_info"),query("SELECT * FROM catalog ORDER BY name")]);
-  if (g!==generation) return;
-  meta=Object.fromEntries(info.map(r=>[r.key,r.value])); records=Object.fromEntries(tables.map(r=>[r.name,r]));
-  total=Number(meta.hours);
-  $("status").textContent=[file.name,meta.status,total+" hours",meta.light_backend_selected,
-      meta.first_kst && (meta.first_kst+" to "+meta.end_exclusive_kst+" KST (end exclusive)")].filter(Boolean).join(" · ");
-  $("workspace").hidden=false;
-  setOptions($("tables"),tables.map(r=>[r.name,r.name+" ("+r.row_count.toLocaleString()+")"]));
-  $("tables").value=meta.run_kind==="frost exposure replay" ? "organ_frost_hourly" : "clock_hourly";
-  $("hour").max=$("hourNumber").max=Math.max(total,1); $("hour").value=$("hourNumber").value=1;
-  const available=metrics.flatMap((m,i)=>records[m[1]]?.row_count?[[i,m[0]]]:[]);
-  setOptions($("metric"),available);
-  await updateMetric(); await changeHour(1);
-}
-async function updateMetric() {
-  const chosen=$("metric").value, g=generation;
-  const metric=chosen===""?null:metrics[Number(chosen)];
-  $("idLabel").hidden=!metric?.[3];
-  if (metric?.[3]) {
-    const [,table,,id,filter]=metric;
-    const ids=await query("SELECT DISTINCT "+id+" AS id FROM "+table+(filter?" WHERE "+filter:"")+" ORDER BY "+id);
-    if (g!==generation || $("metric").value!==chosen) return;
-    setOptions($("entity"),ids.map(r=>[r.id,r.id]));
+
+// A render ticket owns one coherent run / time / organ / field selection.
+// Keep only the last pending scrub request while a worker reads the previous one.
+(() => {
+  const $ = id => document.getElementById(id), db = ViewerRecords;
+  const colors = ["#b74517","#226a9b"];
+  const format = value => Number.isFinite(value) ? String(Number(value.toPrecision(6))) : "—";
+  const label = kind => kind[0].toUpperCase()+kind.slice(1);
+  function make(tag,text,className) {
+    const node=document.createElement(tag);
+    if(text!=null)node.textContent=text;
+    if(className)node.className=className;
+    return node;
   }
-  await renderPlot();
-}
-function svgElement(name,attr,text) {
-  const node=document.createElementNS("http://www.w3.org/2000/svg",name);
-  for (const [k,v] of Object.entries(attr)) node.setAttribute(k,v);
-  if (text!=null) node.textContent=text;
-  return node;
-}
-async function renderPlot() {
-  const token=++plotVersion, s=$("plot"); s.replaceChildren(); $("chartNote").textContent="";
-  const choice=$("metric").value;
-  if (choice==="") return;
-  const [,table,col,id,filter]=metrics[Number(choice)];
-  const conditions=[col+" IS NOT NULL"]; const params=[];
-  if (id) { conditions.push(id+"=?"); params.push(Number($("entity").value)); }
-  if (filter) conditions.push(filter);
-  const stride=Math.max(1, Math.ceil(total/550));
-  const points=await query("SELECT min(hour_id) h, avg("+col+") y, min("+col+") low, max("+col+") high FROM "+table+
-    " WHERE "+conditions.join(" AND ")+" GROUP BY CAST((hour_id-1)/"+stride+" AS INTEGER) ORDER BY h",params);
-  if(token!==plotVersion) return;
-  if(!points.length){$("chartNote").textContent="No recorded value for this selection."; return;}
-  const w=500,h=213,l=65,r=13,t=17,b=28; s.setAttribute("viewBox","0 0 "+w+" "+h);
-  let ymin=Math.min(...points.map(p=>p.low)), ymax=Math.max(...points.map(p=>p.high));
-  if(ymin===ymax){const pad=Math.max(.01,Math.abs(ymin)*.08);ymin-=pad;ymax+=pad;}
-  const X=v=>l+(v-1)/Math.max(1,total-1)*(w-l-r),Y=v=>h-b-(v-ymin)/(ymax-ymin)*(h-b-t);
-  for (let i=0;i<=3;i++){
-    const v=ymin+(ymax-ymin)*i/3,y=Y(v);
-    s.append(svgElement("line",{x1:l,x2:w-r,y1:y,y2:y,stroke:"#dce5dc"}),svgElement("text",{x:l-5,y:y+4,"text-anchor":"end"},Number(v.toPrecision(3))));
+  function options(key,items,value){
+    $(key).replaceChildren(...items.map(([v,name])=>new Option(name,String(v))));
+    if(value!=null)$(key).value=String(value);
   }
-  for(const n of new Set([1,total])) s.append(svgElement("text",{x:X(n),y:h-8,"text-anchor":n===1?"start":"end"},"h "+n));
-  let d="",prev=null;
-  for(const p of points){
-    d+=(prev!=null && p.h-prev<=stride ? " L" : " M")+X(p.h)+" "+Y(p.y); prev=p.h;
-    if(stride>1) s.append(svgElement("line",{x1:X(p.h),x2:X(p.h),y1:Y(p.low),y2:Y(p.high),stroke:"#9abab0"}));
-    if(points.length===1) s.append(svgElement("circle",{cx:X(p.h),cy:Y(p.y),r:3,fill:"#226248"}));
+  const message=(text,error=false)=>{
+    $("status").className=error?"error":"";
+    $("status").textContent=text;
+  };
+  const report=e=>{if(e.name!=="AbortError"){stop();message(e.message||String(e),true)}};
+  const guard=fn=>(...args)=>Promise.resolve().then(()=>fn(...args)).catch(report);
+  let sources=[],active=0,state={},snapshot,canopy,exportData;
+  let epoch=0,revision=0,pending=false,drawing=false,reset=true,timer,previousKind,plotKey;
+  const selected=()=>sources[active];
+  const mainPlot=makePlot($("chart"),hour=>change({hour}));
+  const subPlot=makePlot($("secondary"),hour=>change({hour}));
+  const tables=makeTables(change,report);
+  const matrix=makeMatrix(next=>{
+    change({...next,layer:"cross"});
+    $("hour").focus({preventScroll:true});
+    document.querySelector(".timecard").scrollIntoView({block:"start"});
+  },report);
+
+  function stop(){
+    clearInterval(timer);timer=null;
+    $("play").textContent="▶";
+    $("play").setAttribute("aria-label","Play hours");
+    $("play").title="Play hours";
   }
-  s.append(svgElement("path",{d,fill:"none",stroke:"#226248","stroke-width":2}),
-    svgElement("line",{id:"cursor",x1:X(selectedHour()),x2:X(selectedHour()),y1:t,y2:h-b,stroke:"#ac601e","stroke-dasharray":"3 3"}));
-  $("chartNote").textContent=stride===1?"Hourly values. The dashed line marks the selected hour.":"Mean and range within "+stride+"-hour bins. The dashed line marks the selected hour.";
-}
-function setCanvas() {
-  const canvas=$("tree"), ratio=Math.min(devicePixelRatio||1,2), w=canvas.clientWidth,h=canvas.clientHeight;
-  canvas.width=w*ratio;canvas.height=h*ratio;const c=canvas.getContext("2d");c.scale(ratio,ratio); return {c,w,h};
-}
-function drawTree() {
-  const {c,w,h}=setCanvas(), leaves=currentScene?.leaves||[], wood=currentScene?.wood||[];
-  if(!leaves.length&&!wood.length){c.fillStyle="#526358";c.fillText("No canopy geometry in this run.",15,30);$("tempScale").textContent="";return;}
-  const layer=$("layer").value;
-  const frostLeaves=new Map(currentFrost.filter(r=>r.kind==="leaf").map(r=>[r.organ_id,r]));
-  const frostShoots=new Map(currentFrost.filter(r=>r.kind==="shoot").map(r=>[r.shoot_id,r]));
-  const vitality=r=>!r || r.assessment==="missing_tissue_temperature" ? "#a2aaa7" :
-    ({dead:"#ac332c",support_lost:"#78548a",injured:"#d69534",no_confirmed_injury:"#40785d"}[r.vitality]||"#a2aaa7");
-  const lookup=new Map(currentLeaves.map(a=>[a.leaf_id,a.leaf_temperature_C]));
-  const temps=[...lookup.values(),...currentFruit.map(f=>f.rind_C)].filter(Number.isFinite);
-  const lo=temps.length?Math.min(...temps):0,hi=temps.length?Math.max(...temps):0;
-  const palette=[[100,66,148],[50,154,155],[236,199,93],[207,88,47]];
-  function colour(v){if(v==null)return "#919d93"; const t=hi===lo?.5:Math.max(0,Math.min(1,(v-lo)/(hi-lo)));const k=Math.min(2,Math.floor(t*3)),f=t*3-k;return "rgb("+palette[k].map((a,i)=>Math.round(a+(palette[k+1][i]-a)*f)).join(",")+")";}
-  $("tempScale").textContent=temps.length?lo.toFixed(2)+" to "+hi.toFixed(2)+" °C at selected hour":"No tissue temperatures recorded";
-  $("ramp").hidden=layer!=="temperature";
-  if(layer==="frost") $("tempScale").textContent="Green · no confirmed injury   Amber · injured   Red · dead   Purple · support lost   Grey · unavailable";
-  if(layer==="cracking") $("tempScale").textContent="Fruit: red · cracked   Ochre · below threshold   Grey · unavailable";
-  function project([a,b,z]){const x=a*Math.cos(turn)-b*Math.sin(turn),y=a*Math.sin(turn)+b*Math.cos(turn);return [x,z*Math.cos(pitch)-y*Math.sin(pitch),y*Math.cos(pitch)+z*Math.sin(pitch)];}
-  const items=[...wood.map(a=>({kind:"wood",a,p:project(a.tip)})),...leaves.map(a=>({kind:"leaf",a,p:project(a.centre)})),...currentFruit.filter(f=>f.x_m!=null).map(a=>({kind:"fruit",a,p:project([a.x_m,a.y_m,a.z_m])}))];
-  if(!items.length)return;
-  const all=items.map(i=>i.p).concat(wood.map(a=>project(a.base)));
-  const xl=Math.min(...all.map(p=>p[0])),xr=Math.max(...all.map(p=>p[0])),zb=Math.min(...all.map(p=>p[1])),zt=Math.max(...all.map(p=>p[1]));
-  const scale=Math.min((w-32)/Math.max(.05,xr-xl),(h-30)/Math.max(.05,zt-zb)), X=p=>w/2+(p[0]-(xr+xl)/2)*scale,Y=p=>h/2-(p[1]-(zt+zb)/2)*scale;
-  for(const {kind,a,p} of items.sort((u,v)=>u.p[2]-v.p[2])){
-    if(kind==="wood"){const b=project(a.base);c.beginPath();c.moveTo(X(b),Y(b));c.lineTo(X(p),Y(p));c.lineWidth=Math.max(1,2*a.radius_m*scale);c.strokeStyle=layer==="frost"?vitality(frostShoots.get(a.shoot_id)):"#786c57";c.stroke();continue;}
-    c.beginPath();
-    if(kind==="fruit"){c.arc(X(p),Y(p),Math.max(2,a.radius_mm/1000*scale),0,2*Math.PI);c.fillStyle=layer==="cracking"?(a.albedo_crossed_48h==null?"#a2aaa7":a.albedo_crossed_48h?"#ac332c":"#d7aa55"):layer==="frost"?"#a2aaa7":colour(a.rind_C);c.fill();c.strokeStyle=a.albedo_crossed_48h?"#ac311a":"#603d17";c.lineWidth=1.3;c.stroke();}
-    else {const size=Math.max(1,Math.sqrt(a.area_m2)*scale*.62);const d=project(a.major);c.ellipse(X(p),Y(p),size,Math.max(.8,size*.4),Math.atan2(-d[1],d[0]),0,Math.PI*2);c.fillStyle=layer==="frost"?vitality(frostLeaves.get(a.id)):layer==="cracking"?"#b8c6b9":colour(lookup.get(a.id));c.fill();}
+
+  function change(next,playing=false){
+    if(!selected()?.total)return;
+    if(!playing)stop();
+    if(next.kind && !selected().choices.has(next.kind))next={hour:next.hour};
+    if(next.kind && next.kind!==state.kind){
+      state.id=undefined;state.index=0;
+    }
+    Object.assign(state,next);
+    state.hour=Math.min(selected().total,Math.max(1,Math.round(state.hour)||1));
+    if(state.hour===selected().total)stop();
+    $("hour").value=$("hourNumber").value=state.hour;
+    $("export").disabled=true;
+    $("explorer").setAttribute("aria-busy","true");
+    revision++;pending=true;
+    if(!drawing)void drain();
   }
-}
-async function changeHour(value) {
-  const ver=++renderVersion, h=Math.max(1,Math.min(total||1,Number(value)||1));
-  $("hour").value=$("hourNumber").value=h;
-  $("previous").disabled=h<=1;$("next").disabled=h>=total;
-  const cursor=$("cursor");if(cursor){const x=65+(h-1)/Math.max(1,total-1)*422;cursor.setAttribute("x1",x);cursor.setAttribute("x2",x);}
-  const result=await Promise.all([
-    query("SELECT * FROM hours WHERE hour_id=?",[h]),
-    query("SELECT timestamp_kst FROM geometry_intervals WHERE timestamp_kst<=(SELECT interval_start_kst FROM hours WHERE hour_id=?) ORDER BY timestamp_kst DESC LIMIT 1",[h]),
-    query("SELECT leaf_id,leaf_temperature_C FROM leaf_temperature_hourly WHERE hour_id=?",[h]),
-    query("SELECT e.fruit_id,e.x_m,e.y_m,e.z_m,r.radius_mm,r.rind_C,r.albedo_crossed_48h,e.albedo_first_crack_48h FROM fruit_exchange_hourly e JOIN canopy_rind_hourly r USING(hour_id,fruit_id) WHERE e.hour_id=?",[h]),
-    query("SELECT f.kind,f.organ_id,f.assessment,f.vitality,o.shoot_id FROM organ_frost_hourly f LEFT JOIN organ_hourly o ON f.hour_id=o.hour_id AND f.organ_id=o.organ_id WHERE f.hour_id=?",[h]),
-    query("SELECT organ_count,frost_enabled,fruit_count FROM clock_hourly WHERE hour_id=?",[h])]);
-  if(ver!==renderVersion)return;
-  const [[clock],[geometry],leaves,fruits,frost,[crop]]=result;
-  if (geometry && geometryCache.stamp!==geometry.timestamp_kst) {
-    const [frame]=await query("SELECT frame_json FROM geometry_intervals WHERE timestamp_kst=?",[geometry.timestamp_kst]);if(ver!==renderVersion)return;
-    geometryCache={stamp:geometry.timestamp_kst,frame:JSON.parse(frame.frame_json)};
+
+  async function drain(){
+    drawing=true;
+    while(pending){
+      pending=false;
+      const ticket=revision;
+      try{await render(ticket)}catch(e){if(ticket===revision)report(e)}
+    }
+    $("explorer").setAttribute("aria-busy","false");
+    drawing=false;
   }
-  currentScene=geometry?geometryCache.frame:null;currentLeaves=leaves;currentFruit=fruits;currentFrost=frost;drawTree();
-  $("time").textContent=clock?clock.interval_start_kst.replace("T"," ")+" KST":"No accepted intervals";
-  const frostN=frost.length, num=pred=>frost.filter(pred).length;
-  const kpis=[
-    ["Organs",crop?.organ_count??"—"],["Attached fruit IDs",crop?.fruit_count??"—"],
-    ["Cracked fruit · 48 h",fruits.length?fruits.filter(f=>f.albedo_crossed_48h).length+" / "+fruits.length:"No attached fruit"],
-    ["First cracks this hour · 48 h",fruits.length?fruits.filter(f=>f.albedo_first_crack_48h).length:"—"],
-    ["Frost organ records",frostN||((crop&&!crop.frost_enabled)?"Module off":"No exposure records")],
-    ["Dead / temperature unavailable",frostN?num(r=>r.vitality==="dead")+" / "+num(r=>r.assessment==="missing_tissue_temperature"):"—"]];
-  $("kpis").replaceChildren(...kpis.map(([k,v])=>{const item=document.createElement("div"),b=document.createElement("strong");b.textContent=v;item.append(k,b);return item;}));
-  if($("onlyHour").checked) page=0;
-  await drawTable();
-}
-async function drawTable() {
-  const ver=++tableVersion, name=$("tables").value;
-  if (!records[name]) return;
-  const byHour=["hour","hour end","accepted interval","assay clock"].includes(records[name].cadence);
-  $("onlyHour").disabled=!byHour;
-  const filter=byHour&&$("onlyHour").checked, params=filter?[selectedHour()]:[];
-  const searchable={settings:["document","path"],documents:["path","role"],fields:["table_name","column_name"],run_info:["key"]}[name];
-  $("filterWrap").hidden=!searchable;
-  let where=filter?" WHERE hour_id=?":"";
-  if(searchable && $("filter").value.trim()){
-    where=" WHERE "+searchable.map(k=>k+" LIKE ?").join(" OR ");
-    params.push(...searchable.map(()=>"%"+$("filter").value.trim()+"%"));
+
+  function activate(index,initial=false,previous=selected()){
+    // Optional thermal and frost fields can change the order of the variable list.
+    const prior=previous?.choices.get(state.kind)?.[state.index];
+    stop();active=index;
+    const s=selected(),paired=sources.length===2;
+    previousKind=plotKey=snapshot=exportData=null;
+    if(initial){state={...s.initial,index:0};reset=true}
+    if(!s.choices.has(state.kind))Object.assign(state,s.initial,{index:0});
+    else if(!initial && prior && previous!==s){
+      state.index=Math.max(0,s.choices.get(state.kind).findIndex(
+        m=>m.table===prior.table && m.field===prior.field));
+    }
+    if(!s.layers.some(l=>l[0]===state.layer))state.layer=s.initial.layer;
+    for(const [i,d] of sources.entries()){
+      const amount=Number.isFinite(d.irrigation)&&d.irrigation>0?" · "+format(d.irrigation)+" mm":"";
+      d.label=paired?(i?"B":"A")+amount:"Selected run";
+    }
+    $("welcome").hidden=true;
+    $("workspace").hidden=false;
+    $("compare").hidden=paired || !s.meta.branch_tree_sha256 || !s.choices.has("fruit");
+    $("branch").hidden=$("unpair").hidden=!paired;
+    options("branch",sources.map((d,i)=>[i,d.label+" · "+d.file.name]),active);
+    $("profile").textContent=[s.file.name,s.total+" hours",s.meta.light_backend_selected,s.meta.status].filter(Boolean).join(" · ");
+    $("title").textContent=paired?"Fruit run comparison":s.choices.has("fruit")?"Fruit development":
+      s.exposure?"Frost exposure":s.choices.has("leaf")?"Leaf exchange":"Simulation results";
+    $("metadata").textContent=sources.map(d=>[d.label+" · "+d.file.name,
+      d.meta.first_kst+" to "+d.meta.end_exclusive_kst+" KST (end exclusive)",
+      d.meta.run_kind+" · schema "+d.meta.schema_version+" · "+d.meta.status,
+      d.meta.branch_tree_sha256?"Parent tree SHA-256 "+d.meta.branch_tree_sha256:""].join("\n")).join("\n\n");
+    $("explorer").hidden=!(s.total&&s.choices.size);
+    const hasGeometry=db.populated(s,"geometry_intervals");
+    $("panels").classList.toggle("noGeometry",!hasGeometry);
+    if(!hasGeometry)$("profile").textContent+=" · No canopy geometry";
+    matrix.open(s);
+    tables.open(s,s.choices.get(state.kind)?.[state.index]?.table||"run_info");
+    message("");
+    if($("explorer").hidden){
+      revision++;pending=false;
+      message(s.total?"No organ or clock series. Inspect the saved tables.":"No accepted intervals. Inspect the run metadata.");
+      tables.update({hour:null,kind:null,id:null});
+      return;
+    }
+    options("kind",[...s.choices.keys()].map(k=>[k,label(k)]),state.kind);
+    options("layer",s.layers,state.layer);
+    $("counter").textContent=s.total;
+    $("hour").max=$("hourNumber").max=s.total;
+    $("daymarks").replaceChildren(...[s.meta.first_kst,s.meta.end_exclusive_kst].map(t=>make("span",t?.slice(0,10))));
+    mainPlot.clear();subPlot.clear();
+    change({});
   }
-  const quoted='"'+name.replaceAll('"','""')+'"';
-  const rows=await query("SELECT * FROM "+quoted+where+" LIMIT ? OFFSET ?",[...params,pageSize+1,page*pageSize]);
-  if(ver!==tableVersion)return;
-  $("back").disabled=page===0;$("forward").disabled=rows.length<=pageSize;
-  $("pageInfo").textContent=rows.length?(page*pageSize+1)+"–"+(page*pageSize+Math.min(rows.length,pageSize)):"0 rows";
-  const root=$("grid");root.replaceChildren();
-  if(!rows.length){root.textContent=filter?"No rows for this hour.":"No rows recorded.";return;}
-  const table=document.createElement("table"),head=table.createTHead().insertRow(),body=table.createTBody();
-  for(const col of Object.keys(rows[0])){const th=document.createElement("th");th.textContent=col;head.append(th);}
-  for(const row of rows.slice(0,pageSize)){const tr=body.insertRow();for(const v of Object.values(row)){
-    const td=tr.insertCell(),str=show(v);if(str.length>140){const details=document.createElement("details"),summary=document.createElement("summary"),pre=document.createElement("pre");summary.textContent=str.slice(0,84)+"…";pre.textContent=str;details.append(summary,pre);td.append(details);}else td.textContent=str;}}
-  root.append(table);
-}
-$("layer").onchange=drawTree;
-$("file").onchange=watch(e=>openFile(e.target.files[0]));
-$("hour").onchange=watch(e=>changeHour(e.target.value));$("hourNumber").onchange=$("hour").onchange;
-$("previous").onclick=watch(()=>changeHour(selectedHour()-1));$("next").onclick=watch(()=>changeHour(selectedHour()+1));
-$("metric").onchange=watch(updateMetric);$("entity").onchange=watch(renderPlot);
-$("tables").onchange=$("onlyHour").onchange=watch(()=>{page=0;return drawTable();});
-$("filter").oninput=watch(()=>{page=0;return drawTable();});
-$("back").onclick=watch(()=>{page=Math.max(0,page-1);return drawTable();});$("forward").onclick=watch(()=>{page++;return drawTable();});
-$("tree").onpointerdown=e=>{drag=[e.clientX,e.clientY];$("tree").setPointerCapture(e.pointerId);};
-$("tree").onpointermove=e=>{if(!drag)return;turn+=(e.clientX-drag[0])*.016;pitch=Math.max(-1,Math.min(1,pitch+(e.clientY-drag[1])*.008));drag=[e.clientX,e.clientY];drawTree();};
-$("tree").onpointerup=$("tree").onpointercancel=()=>{drag=null;};
-addEventListener("resize",()=>{if(!$("workspace").hidden)drawTree();});
+
+  async function open(file,compare=false){
+    if(!file)return;
+    stop();
+    const attempt=++epoch;
+    message(compare?"Checking the parent tree, intervals and organ identities…":"Reading the simulation…");
+    let candidate;
+    try{
+      candidate=await ViewerSource.open(file);
+      if(compare)await ViewerSource.validatePair(sources[0],candidate);
+      await db.prepare(candidate);
+      if(attempt!==epoch){candidate.close();return}
+      if(compare){
+        sources.push(candidate);
+      }else{
+        for(const old of sources)old.close();
+        sources=[candidate];
+      }
+      activate(compare?active:0,!compare);
+    }catch(e){
+      if(candidate && !sources.includes(candidate))candidate.close();
+      if(attempt===epoch)report(e);
+    }
+  }
+
+  async function render(ticket){
+    const s=selected(), runs=sources.slice(), sel={...state}, {kind,hour,layer}=sel;
+    const choices=s.choices.get(kind);
+    const ids=await db.ids(s,kind);
+    if(ticket!==revision)return;
+    if(!ids.includes(sel.id))state.id=sel.id=ids[0]??null;
+    if(!choices[sel.index])state.index=sel.index=0;
+    const id=sel.id,metric=choices[sel.index],context=db.context(s,metric);
+    const key=[kind,id,metric.table,metric.field].join("/");
+    const stride=Math.max(1,Math.ceil(s.total/550));
+    const [snap,domains,rows,series]=await Promise.all([
+      snapshot?.clock.hour_id===hour?snapshot:db.snapshot(s,hour),
+      Promise.all(runs.map(source=>db.domain(source,layer))),
+      Promise.all(runs.map(async source=>({
+        main:await db.around(source,metric,id,hour),
+        secondary:await db.around(source,context,id,hour)
+      }))),
+      key===plotKey?null:Promise.all([metric,context].map(m=>Promise.all(runs.map(async(source,i)=>({
+        color:colors[i],points:await db.series(source,m,id,stride)
+      })))))
+    ]);
+    if(ticket!==revision)return;
+    snapshot=snap;
+    const {clock,time,geo}=snap;
+    if(previousKind!==kind){
+      options("entity",ids.map(n=>[n,"#"+n]),id);
+      $("entity").hidden=!ids.length;
+      options("metric",choices.map((m,i)=>[i,m.name]),sel.index);
+      previousKind=kind;
+    }
+    $("kind").value=kind;$("entity").value=String(id);
+    $("metric").value=sel.index;$("layer").value=layer;
+    $("previous").disabled=hour===1;$("next").disabled=hour===s.total;
+    $("play").disabled=s.total<2;
+    const first=clock.interval_start_kst,last=clock.interval_end_kst;
+    $("date").textContent=first.slice(0,10);
+    $("interval").textContent=first.slice(11,16)+"–"+last.slice(11,16)+(first.slice(0,10)===last.slice(0,10)?"":" +1d")+" KST";
+    if(db.populated(s,"geometry_intervals")){
+      if(!canopy)canopy=makeCanopy((type,n)=>change({kind:type,id:n}));
+      const values=domains.flat();
+      const range=values.length?[Math.min(...values),Math.max(...values)]:[];
+      canopy.update({...snap,frame:geo?.frame,kind,id,layer,range,reset});
+      reset=false;
+      legend(snap,layer,range,runs.length===2);
+    }
+    const main=rows.map(r=>r.main.find(v=>v.hour_id===hour));
+    const sub=rows.map(r=>r.secondary.find(v=>v.hour_id===hour));
+    if(series){
+      mainPlot.set({curves:series[0],total:s.total,unit:metric.name+" ("+metric.unit+")",firstKst:s.meta.first_kst,stride});
+      subPlot.set({curves:series[1],total:s.total,unit:context.name+" ("+context.unit+")",firstKst:s.meta.first_kst,stride});
+      plotKey=key;
+    }
+    mainPlot.cursor(hour,main.map(r=>r?.[metric.field]));
+    subPlot.cursor(hour,sub.map(r=>r?.[context.field]));
+    $("unit").textContent=metric.unit;
+    $("chartNote").textContent=(stride>1?"Means and ranges in "+stride+"-hour bins. Dots show exact values. ":"Hourly values. ")+"Select a time on either plot.";
+    drawValues(runs,main,sub,metric,context);
+    summary(snap,sel,main[active],metric,ticket);
+    selectedRecords(runs,rows,time,sel,metric,context,snap);
+    tables.update(sel);matrix.update(sel);
+    exportData={runs,rows,time,selection:sel,metric,context,active};
+    $("export").disabled=false;
+    details(ticket).catch(e=>{if(ticket===revision)report(e)});
+  }
+
+  function legend({geo,leaves,fruits},layer,range,paired){
+    $("tally").textContent=geo?leaves.length+" leaves"+(fruits.length?"\n"+fruits.length+" fruit":""):"";
+    const key=$("key");key.replaceChildren();
+    if(!geo){key.textContent="No geometry available at this interval start.";return}
+    const swatch=(c,t)=>{
+      const entry=make("span",t),icon=make("i");
+      icon.style.setProperty("--c",c);entry.prepend(icon);key.append(entry);
+    };
+    if(layer==="cross"){
+      swatch("#df491c","New crossing");swatch("#933759","Earlier crossing");swatch("#e5ab28","No crossing");
+    }else if(layer==="frost"){
+      swatch("#cf4823","Dead");swatch("#d69534","Injured");swatch("#78548a","Support lost");swatch("#38836d","No confirmed injury");
+    }else if(layer==="natural"){
+      key.textContent="Illustrative materials · saved organ dimensions";return;
+    }else if(range.length){
+      const unit={temp:"°C",light:"µmol m⁻² s⁻¹",carbon:"g C · sugar + starch"}[layer];
+      key.append(format(range[0]),make("span",null,"ramp"),format(range[1])+" "+unit+(paired?" · both runs":""));
+    }
+    swatch("#adb5b1","Unavailable");
+  }
+
+  function drawValues(runs,main,sub,m,c){
+    $("values").replaceChildren();$("contextValue").replaceChildren();
+    $("contextName").textContent=c.name+" · "+c.unit;
+    function append(title,value,color){
+      const item=make("div",null,"vv");item.style.setProperty("--c",color);
+      item.append(make("span",title),make("b",value));$("values").append(item);
+    }
+    const values=main.map(r=>r?.[m.field]);
+    runs.forEach((s,i)=>{
+      append(s.label+(i?" · dashed":runs.length>1?" · solid":""),format(values[i]),colors[i]);
+      const value=make("span",format(sub[i]?.[c.field]));value.style.color=colors[i];
+      if(i)$("contextValue").append(" / ");
+      $("contextValue").append(value);
+    });
+    if(runs.length===2){
+      const delta=values.every(Number.isFinite)?values[0]-values[1]:null;
+      append("A − B"+(m.unit==="%"?" · percentage points":""),(delta>0?"+":"")+format(delta),"#26483c");
+    }
+  }
+
+  function summary(snap,sel,r,m,ticket){
+    const s=selected(),{clock,frost,fruits}=snap,box=$("insight");
+    const info=[["Air temperature",format(clock.temperature_C)+" °C"],["Horizontal PPFD · µmol m⁻² s⁻¹",format(clock.horizontal_ppfd)],
+      ["Gross C gain",format(clock.gross_assimilation_c_g)+" g C"],["Soil potential",format(clock.soil_psi_mpa)+" MPa"]];
+    if(s.meta.run_kind==="frost exposure replay")info.length=0;
+    if(s.choices.has("fruit")){
+      const count=i=>fruits.length&&fruits.every(f=>f[i]!=null)?fruits.filter(f=>f[i]===1).length+" / "+fruits.length:"—";
+      info.push(["Irrigation this hour",format(clock.irrigation_mm)+" mm"],["First crossings · 48 h",count(9)],["Persistent · 48 h",count(10)]);
+    }
+    if(s.exposure)info.push(["Frost records",frost.n],["Dead / temperature absent",frost.n?frost.dead+" / "+frost.unavailable:"—"]);
+    else if(clock.frost_enabled===0)info.push(["Frost module","Off"]);
+    else info.push(["Frost assessment","Unavailable"]);
+    $("strip").replaceChildren(...info.map(([key,value])=>{
+      const item=make("div");item.append(make("span",key),make("b",value));return item;
+    }));
+    const who=label(sel.kind)+(sel.id==null?"":" #"+sel.id);
+    box.className="";box.replaceChildren();
+    if(!r){
+      box.textContent=who+" has no record at h"+sel.hour+".";
+      if(m.key){
+        s.query("SELECT min(hour_id) h FROM "+m.table+" WHERE "+m.key+"=?"+(m.where?" AND "+m.where:""),[sel.id])
+          .then(([first])=>{
+            if(ticket!==revision || first?.h==null)return;
+            const jump=make("button","First record · h"+first.h);
+            jump.onclick=()=>change({hour:first.h});box.append(jump);
+          }).catch(report);
+      }
+    }else if(m.kind==="fruit"){
+      const flag=r.albedo_first_crack_48h===1?"First crossing this hour":r.albedo_first_crack_48h!==0?"Flag unavailable":
+        r.albedo_cracked_48h===1?"Crossed earlier":r.albedo_cracked_48h===0?"No crossing recorded":"Flag unavailable";
+      if(r.albedo_first_crack_48h===1)box.className="hot";
+      box.textContent=who+" · Albedo, 48 h · "+flag+".";
+    }else if(m.table==="organ_frost_hourly"){
+      box.textContent=who+" · "+[r.vitality,r.assessment].filter(Boolean).join(" · ").replaceAll("_"," ")+
+        (r.death_probability==null?". No probability recorded for this hour.":"");
+    }else if(sel.kind==="leaf"){
+      box.textContent=who+" · "+format(r.leaf_temperature_C)+" °C · absorbed PPFD "+format(r.absorbed_ppfd_umol_m2_s)+" µmol m⁻² s⁻¹";
+    }else box.textContent=who+" · "+m.name+" · "+format(r[m.field])+" "+m.unit;
+  }
+
+  function selectedRecords(runs,rows,time,sel,m,c,snap){
+    const table=$("rows");
+    const current=rows[active].main.find(r=>r.hour_id===sel.hour);
+    const special=m.kind==="fruit"?[["albedo_first_crack_48h","New"],["albedo_cracked_48h","Persistent"]]:
+      m.table==="organ_frost_hourly"?[["vitality","Vitality"],["assessment","Assessment"]]:[];
+    const details=[label(sel.kind)+(sel.id==null?"":" #"+sel.id),m.table+"."+m.field];
+    if(current)for(const field of ["flower_id","parent_id","shoot_id","node_rank"]){
+      if(current[field]!=null)details.push(field+" "+current[field]);
+    }
+    if(snap.geo)details.push("Geometry from "+snap.geo.stamp.replace("T"," ")+" KST");
+    $("lineage").textContent=details.join(" · ");
+    table.replaceChildren();
+    const head=table.createTHead().insertRow(),body=table.createTBody();
+    for(const col of ["Run","Interval start · KST","Hour",m.name+" ("+m.unit+")",...special.map(a=>a[1]),c.name+" ("+c.unit+")"]){
+      head.append(make("th",col));
+    }
+    for(const t of time)runs.forEach((run,i)=>{
+      const h=t.hour_id,r=rows[i].main.find(x=>x.hour_id===h),side=rows[i].secondary.find(x=>x.hour_id===h);
+      const tr=body.insertRow(),button=make("button",run.label);
+      if(h===sel.hour)tr.className="now";
+      button.onclick=()=>{if(active!==i)activate(i);change({hour:h})};
+      tr.insertCell().append(button);
+      for(const value of [t.interval_start_kst.replace("T"," ").slice(0,16),h,format(r?.[m.field]),...special.map(a=>r?.[a[0]]??"—"),format(side?.[c.field])]){
+        tr.insertCell().textContent=value;
+      }
+    });
+    $("rowNote").textContent=(m.kind==="fruit"?"New and persistent flags refer to albedo at 48 h. ":"")+
+      "Dashes indicate unavailable records or values. The JSON export preserves the saved precision.";
+  }
+
+  async function details(ticket){
+    const s=selected(),{hour,id,kind}=state, surface=$("surface"),events=$("eventsDetail");
+    surface.hidden=kind!=="fruit"||!db.populated(s,"fruit_surface_hourly");
+    events.hidden=!db.populated(s,"reproduction_events");
+    if(!surface.hidden && surface.open){
+      const [r]=await s.query("SELECT temperature_C_by_cell FROM fruit_surface_hourly WHERE hour_id=? AND fruit_id=?",[hour,id]);
+      if(revision!==ticket)return;
+      const cells=$("cells");cells.replaceChildren();
+      if(!r?.temperature_C_by_cell)cells.textContent="No recorded surface cells at this hour.";
+      else{
+        const values=JSON.parse(r.temperature_C_by_cell);
+        const grid=await s.query("SELECT cell_id,east,north,up FROM fruit_surface_grid ORDER BY cell_id");
+        if(revision!==ticket)return;
+        const bounds=(await Promise.all(sources.map(d=>db.domain(d,"temp")))).flat();
+        if(revision!==ticket)return;
+        const lo=Math.min(...bounds),hi=Math.max(...bounds);
+        cells.append(make("p","Peel temperature by saved grid cell in °C. Hover for the cell direction."));
+        for(const [i,v] of values.entries()){
+          const el=make("span",(i+1)+" · "+(Number.isFinite(v)?v.toFixed(2):"—"));
+          const g=grid.find(x=>x.cell_id===i+1);
+          if(g)el.title="East "+format(g.east)+" · North "+format(g.north)+" · Up "+format(g.up);
+          if(Number.isFinite(v)&&bounds.length){
+            const f=Math.min(1,Math.max(0,(v-lo)/(hi-lo||1)));
+            el.style.backgroundColor="hsl("+(212-185*f)+" 60% 87%)";
+          }
+          cells.append(el);
+        }
+      }
+    }
+    if(!events.hidden && events.open){
+      const records=await s.query("SELECT timestamp_kst,event,flower_id,fruit_id FROM reproduction_events WHERE hour_id=? ORDER BY event_key",[hour]);
+      if(revision!==ticket)return;
+      const list=$("eventList");list.replaceChildren();
+      if(!records.length)list.textContent="No events linked to this hour. See reproduction_events for all original timestamps.";
+      for(const r of records){
+        const item=make("p",r.timestamp_kst+" · "+r.event+" ");
+        for(const type of ["flower","fruit"]){
+          const n=r[type+"_id"];if(n==null)continue;
+          const b=make("button",label(type)+" #"+n);
+          b.disabled=!s.choices.has(type)||!(await db.ids(s,type)).includes(n);
+          if(revision!==ticket)return;
+          b.onclick=()=>change({kind:type,id:n});item.append(b);
+        }
+        list.append(item);
+      }
+    }
+  }
+
+  async function save(){
+    stop();
+    const saved=exportData;
+    if(!saved)return;
+    $("export").disabled=true;
+    message("Computing file SHA-256 for the selected records…");
+    try{
+      const files=await Promise.all(saved.runs.map(async(s,i)=>({
+        file:s.file.name,sha256:await s.hash(),branch_tree_sha256:s.meta.branch_tree_sha256,
+        geometry_kst:(await dbGeometryStamp(s,saved.selection.hour)),records:saved.rows[i]
+      })));
+      if(!files.length||saved.runs[0]!==sources[0])return;
+      const selection=saved.selection;
+      const data={format:"CitrusFSPM selection 1",category:"simulated",timezone:"Asia/Seoul",
+        interval:"[start,end)",selection,displayed_file_index:saved.active,field:saved.metric,secondary:saved.context,
+        clock:saved.time.map(({hour_id,interval_start_kst,interval_end_kst})=>({hour_id,interval_start_kst,interval_end_kst})),files};
+      const a=make("a");
+      a.download="CitrusFSPM-"+selection.kind+"-"+(selection.id??"tree")+"-h"+selection.hour+".json";
+      a.href=URL.createObjectURL(new Blob([JSON.stringify(data,null,2)],{type:"application/json"}));
+      a.click();setTimeout(()=>URL.revokeObjectURL(a.href),10000);
+      message("");
+    }finally{if(exportData===saved)$("export").disabled=false}
+  }
+
+  async function dbGeometryStamp(s,h){
+    const [r]=await s.query("SELECT max(timestamp_kst) stamp FROM geometry_intervals WHERE timestamp_kst<=(SELECT interval_start_kst FROM hours WHERE hour_id=?)",[h]);
+    return r?.stamp??null;
+  }
+
+  $("open").onclick=$("choose").onclick=()=>$("file").click();
+  $("compare").onclick=()=>$("secondFile").click();
+  for(const key of ["file","secondFile"]){
+    $(key).onchange=e=>{const file=e.target.files[0];e.target.value="";open(file,key==="secondFile")};
+  }
+  document.addEventListener("dragover",e=>e.preventDefault());
+  document.addEventListener("drop",e=>{e.preventDefault();if(e.dataTransfer.files.length===1)open(e.dataTransfer.files[0])});
+  $("unpair").onclick=()=>{
+    const previous=selected();
+    epoch++;sources.pop().close();activate(0,false,previous);
+  };
+  $("branch").onchange=e=>activate(Number(e.target.value));
+  $("sourceBtn").onclick=()=>{stop();$("source").open=true;$("source").scrollIntoView()};
+  $("hour").oninput=$("hourNumber").onchange=e=>change({hour:Number(e.target.value)});
+  $("previous").onclick=()=>change({hour:state.hour-1});
+  $("next").onclick=()=>change({hour:state.hour+1});
+  $("play").onclick=()=>{
+    if(timer){stop();return}
+    if(state.hour===selected().total)change({hour:1});
+    $("play").textContent="Ⅱ";$("play").title="Pause";$("play").setAttribute("aria-label","Pause");
+    timer=setInterval(()=>{if(!drawing)change({hour:state.hour+1},true)},650);
+  };
+  document.addEventListener("visibilitychange",()=>{if(document.hidden)stop()});
+  $("layer").onchange=e=>change({layer:e.target.value});
+  $("kind").onchange=e=>change({kind:e.target.value});
+  $("entity").onchange=e=>change({id:Number(e.target.value)});
+  $("metric").onchange=e=>change({index:Number(e.target.value)});
+  $("locate").onclick=()=>canopy?.locate();
+  $("fit").onclick=()=>canopy?.fit();
+  $("export").onclick=guard(save);
+  $("surface").ontoggle=$("eventsDetail").ontoggle=guard(()=>{if(!drawing&&selected())return details(revision)});
+})();
