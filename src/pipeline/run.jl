@@ -11,7 +11,7 @@ const PIPELINE_DIRECTORY = @__DIR__
 const REPOSITORY_DIRECTORY = normpath(joinpath(PIPELINE_DIRECTORY, "../.."))
 const MODEL_PROJECT_DIRECTORY = REPOSITORY_DIRECTORY
 include(joinpath(PIPELINE_DIRECTORY,"../results/export.jl"))
-const EXPECTED_MANIFEST_SHA256 = "3b5504d377e34e486bda36d5001dbf499045d705079161168d8a3fd1264cafd7"
+const EXPECTED_MANIFEST_SHA256 = "06fa8059f208307a0e14d72cabaf58832ec5507b67d15d16d8b091878f04449b"
 const NAMWON_WEATHER_SHA256 = "35663a17ed2dbdf2540be04bea1079cddfd12332a6d1bd989ada8f1009a483ec"
 const NAMWON_PRECIPITATION_SHA256 = "7c3a2d89ee7d0c0319ef70ca269218887ea8a18a927448a91e8c46190d7e7f3c"
 const NAMWON_SAMPLE_SHA256 = "a4e7caebcde48f1495c2c3d9965e93e23d6553e661f86c3ce67f193ccfdb2359"
@@ -21,7 +21,7 @@ const SOIL_PROFILE_IDS = Dict("volcanic-ash"=>"volcanic","non-volcanic-ash"=>"no
 function print_usage()
     entrypoint = isfile(joinpath(REPOSITORY_DIRECTORY, "run.jl")) ? "run.jl" : "src/pipeline/run.jl"
     println("""
-    CitrusFSPM: Julia simulation -> CSV -> offline interactive HTML
+    CitrusFSPM: Julia simulation -> SQLite + offline HTML
 
     julia $entrypoint [options]
 
@@ -31,7 +31,8 @@ function print_usage()
     --soil-profile PATH      Override the soil parameter TOML for the selected soil
     --irrigation PATH        Optional sparse hourly KST schedule of irrigation in mm
     --irrigation-fc FRACTION  Apply fraction (0..1) of each plot’s field-capacity deficit at 06:00 KST
-    --native-layout        Keep working tables beside the results database (script compatibility)
+    --keep-work             Retain CSV, metadata and checkpoints after a successful export
+    --native-layout         Keep working tables beside the results database (script compatibility)
     --fruit-water-hourly    Accepted water fluxes and stocks are always recorded (compatibility flag)
     --start-date YYYY-MM-DD   Planting / simulation origin (default 2015-01-01)
     --days N                 Number of whole simulation days (default 1461)
@@ -78,7 +79,7 @@ function print_usage()
     --checkpoint-days N      Save accepted daily state every N days (default 30)
     --resume                 Continue the same incomplete output with identical inputs
     --check-inputs           Validate input coverage and settings, then stop
-    --export-only RUN_DIR    Generate CSV + HTML from an existing completed run
+    --export-only RUN_DIR    Build a viewer from a saved database or native run
     --fruit-cracking-csv PATH  Add saved per-fruit cracking records with --export-only
     --help                   Print this help without loading the crop model
 
@@ -96,7 +97,7 @@ function print_usage()
     radiation. Default light uses public total/diffuse PAR energy with the inherited spectral shape.
     Synthetic light is available only through the explicit --light-source synthetic option.
     Simulation progress appears in the terminal about every 15 seconds when a stage yields.
-    Instantiate tools/gpu/metal or tools/gpu/cuda in a release before using that GPU.
+    Instantiate environments/metal or environments/cuda in a release before using that GPU.
     CITRUS_GPU_PROJECT can override the bundled optional GPU project.
     auto probes the platform GPU before starting; explicit metal or cuda reports any failure.
     --fruit-weather FILE supplies hourly shortwave, longwave and wind for developing fruit.
@@ -114,7 +115,7 @@ end
 "Keep option parsing explicit so future users can see every supported setting."
 function parse_options(arguments)
     options = Dict{String,String}()
-    flags = Set(["help", "resume", "native-layout", "check-inputs", "internal-worker", "leaf-temperature", "no-leaf-temperature", "no-fruit-temperature", "fruit-water-hourly",
+    flags = Set(["help", "resume", "native-layout", "keep-work", "check-inputs", "internal-worker", "leaf-temperature", "no-leaf-temperature", "no-fruit-temperature", "fruit-water-hourly",
         "reserve-trunk-maintenance","no-frost"])
     value_options = Set(["weather", "soil-water-potential", "soil-type", "soil-profile", "irrigation", "irrigation-fc",
         "start-date", "days", "years", "end-date",
@@ -150,7 +151,7 @@ function parse_options(arguments)
             error("supply a supported --frost-mode")
         parse(Int,get(options,"frost-seed","20261121"))
         if haskey(options,"frost-replay")
-            allowed=("frost-mode","frost-seed","frost-root-profile","frost-replay","weather","output","internal-worker","help","threads")
+            allowed=("frost-mode","frost-seed","frost-root-profile","frost-replay","weather","output","internal-worker","help","threads","keep-work","native-layout")
             all(k->k in allowed,keys(options)) && haskey(options,"output") ||
                 error("frost replay needs --output and accepts only frost mode/seed/root profile, hourly weather and threads")
             return options
@@ -278,9 +279,8 @@ function resolve_thermal_input_paths(options, weather_path=resolve_simulation_we
     else
         resolve_fruit_weather_path(options,weather_path,digest)
     end
-    spectrum = joinpath(directory, "astmg173_pvlib_v0.15.0.csv")
-    isfile(spectrum) || (spectrum=joinpath(REPOSITORY_DIRECTORY,"config/optics/astmg173_pvlib_v0.15.0.csv"))
-    optics = joinpath(REPOSITORY_DIRECTORY, "config/optics/gausman_fig1_optical_points.csv")
+    spectrum = joinpath(REPOSITORY_DIRECTORY, "data/optics/astmg173_pvlib_v0.15.0.csv")
+    optics = joinpath(REPOSITORY_DIRECTORY, "data/optics/gausman_fig1_optical_points.csv")
     (; thermal_weather, spectrum, optics)
 end
 
@@ -405,9 +405,11 @@ function main(arguments=ARGS; export_viewer::Bool=true, record_leaf_light_hourly
         include(joinpath(PIPELINE_DIRECTORY,"../frost/organ_frost.jl"))
         include(joinpath(PIPELINE_DIRECTORY,"../frost/frost_input.jl"))
         if haskey(options,"frost-replay")
-            result_python()
+            prepare_result_writer()
             receipt=Base.invokelatest(() -> FrostInput.replay(options))
-            export_result_database(abspath(options["output"]),options;viewer=export_viewer,status="FROST_EXPOSURE_REPLAY")
+            result = abspath(options["output"])
+            export_result_database(result,options;viewer=export_viewer,status="FROST_EXPOSURE_REPLAY")
+            finish_result_storage(result,result,options;viewer=export_viewer)
             return receipt
         end
     end
@@ -421,9 +423,8 @@ function main(arguments=ARGS; export_viewer::Bool=true, record_leaf_light_hourly
         source_run = abspath(options["export-only"])
         database=isdir(source_run) ? joinpath(source_run,"results.sqlite") : source_run
         if isfile(database) && !haskey(options,"fruit-cracking-csv")
-            python=result_python()
-            cli=joinpath(REPOSITORY_DIRECTORY,"tools","results_database.py")
-            run(`$python $cli viewer $database $output_directory`)
+            prepare_result_writer()
+            Base.invokelatest(() -> CitrusResults.from_database(database, output_directory))
             return
         end
         isdir(joinpath(source_run,"work")) && (source_run=joinpath(source_run,"work"))
@@ -447,7 +448,7 @@ function main(arguments=ARGS; export_viewer::Bool=true, record_leaf_light_hourly
         include(joinpath(PIPELINE_DIRECTORY, "../thermal/leaf_temperature_inputs.jl"))
     end
     fruit_temperature_enabled(options) && include(joinpath(PIPELINE_DIRECTORY, "../thermal/fruit_weather_input.jl"))
-    haskey(options,"check-inputs") || result_python()
+    haskey(options,"check-inputs") || prepare_result_writer()
     Base.invokelatest(run_configured_simulation, options; export_viewer, record_leaf_light_hourly, stop_after_days)
 end
 
@@ -515,7 +516,7 @@ function run_configured_simulation(options; export_viewer::Bool=true, record_lea
     end
     diffuse_fraction = parse(Float64, get(options, "diffuse-fraction", "0"))
     0 <= diffuse_fraction <= 1 || error("Diffuse fraction must be between 0 and 1")
-    conversion = HourlyRadiationInput.inherited_photon_conversion(joinpath(REPOSITORY_DIRECTORY, "config/optics/spectral_inputs.toml"))
+    conversion = HourlyRadiationInput.inherited_photon_conversion(joinpath(REPOSITORY_DIRECTORY, "config/spectral_inputs.toml"))
     light_days = Dict{Date,Any}()
     for date in period.calendar_dates
         hours = selected_hours(period, date)
@@ -886,9 +887,11 @@ function execute_pipeline(options, period, runtime_options, weather, light_days,
     write_forcing_csv(joinpath(output_directory, "forcing.csv"), weather, light_days, period,
         runtime_options, minimum_temperature_C; soil_water_potential_driver,root_zone)
     export_result_database(output_directory,options;destination=result_directory,viewer=export_viewer)
+    finish_result_storage(output_directory,result_directory,options;viewer=export_viewer)
     CitrusRunProgress.report!(progress, "Complete", period.duration_h, period.end_timestamp;
         force=true, estimate=false)
-    println("Complete: ", export_viewer ? joinpath(result_directory, "viewer", "index.html") : joinpath(result_directory,"results.sqlite"))
+    println("Complete: ", joinpath(result_directory,"results.sqlite"))
+    export_viewer && println("Viewer: ", joinpath(result_directory,"viewer","index.html"))
     receipt
 end
 

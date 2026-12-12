@@ -142,7 +142,7 @@ function record_source_inputs(path, root, sources)
     for (relative,expected) in sources
         label=replace(relative,'\\'=>'/')
         code=startswith(label,"src/") && endswith(label,".jl")
-        input=(startswith(label,"config/") || startswith(label,"evidence/")) &&
+        input=any(prefix -> startswith(label, prefix), ("config/", "evidence/", "data/plant/", "data/optics/")) &&
             any(ext->endswith(label,ext),(".toml",".json",".csv"))
         code || input || endswith(label,".toml") || continue
         bytes=read(joinpath(root,relative))

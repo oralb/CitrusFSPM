@@ -17,7 +17,7 @@ function prime(state,n;at=start)
 end
 
 @testset "Assumed floral-bud response on the seven published treatments" begin
-    path = joinpath(@__DIR__, "../study/inputs/flower_bud_proxy_assay.csv")
+    path = joinpath(@__DIR__, "../data/samples/flower_bud_proxy_assay.csv")
     schedule = FrostInput.read_exposures(path)
     hours = sort(collect(keys(schedule)))
     @test length(hours) == 4

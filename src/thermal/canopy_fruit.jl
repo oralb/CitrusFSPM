@@ -11,7 +11,7 @@ using .FruitWeatherInput: read_weather
 import .RindMechanics: equivalent_radius_mm, rind_strain
 const CONFIG=normpath(joinpath(@__DIR__,"../../config"))
 const MATERIAL=joinpath(CONFIG,"orange_fruit_thermal.toml")
-const PEEL=joinpath(CONFIG,"huangyan_peel_mass_fraction.csv")
+const PEEL=joinpath(dirname(CONFIG),"data/plant/huangyan_peel_mass_fraction.csv")
 const V3=G.Vec{Float64}
 const TAUS=(24.,48.,72.)
 const SIGMA=5.670374419e-8

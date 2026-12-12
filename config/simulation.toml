@@ -9,9 +9,9 @@ minimum_biochemical_capacity_new_leaf = "reuse full per-actual-area capacity; ex
 wood_geometry = "initial branch C/volume reference; no observed density claim"
 woody_growth = "gradient potential rate scaled by current structural C, gated by old activity windows"
 activity_source = "config/phenology.toml"
-structural_source = "config/structure.json"
+structural_source = "data/plant/structure.json"
 functional_source = "config/functional.toml"
-initial_inventory = "config/initial_carbon_inventory.json"
+initial_inventory = "data/plant/initial_carbon_inventory.json"
 
 [environment]
 environmental_minimum_C = 13.0 # P079 user-approved hourly facility heating setpoint; not a fruit coefficient or outdoor claim

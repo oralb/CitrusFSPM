@@ -3,8 +3,8 @@ message: "When using CitrusFSPM in research, please cite this software, the comp
 title: "CitrusFSPM: a functional–structural model of satsuma mandarin"
 type: software
 license: MIT
-version: "0.1.0"
-date-released: 2026-11-22
+version: "0.0.1"
+date-released: 2026-12-12
 authors:
   - family-names: Chung
     given-names: Sun Woo

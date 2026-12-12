@@ -1,29 +1,33 @@
 # One database per simulation
 
-Run `./run.sh example runs/first-tree`. Open the package's [Open simulation tab](../viewer/index.html#results), or open `runs/first-tree/viewer/index.html`, then choose `runs/first-tree/results.sqlite`. The file picker works offline. Choose `fruit_hourly` for a single row with each fruit’s growth, water and carbon exchange, peel temperature and cracking status. Choose `leaf_hourly` for leaf gas exchange, temperature and frost status. A copied database can be opened on its own in another copy of the viewer. Python 3.11+ with sqlite3 packages the observations after Julia finishes. Set `CITRUS_PYTHON` to choose the interpreter.
+From the repository root, use `julia run.jl` to compute the two-day run. Open its viewer/index.html, choose **Open simulation file** and select results.sqlite from that same run. The reader works offline.
 
 ```text
 runs/first-tree/
   results.sqlite       Queryable results, settings and source records for one run
   viewer/index.html    Offline reader for the database
-  work/                Solver checkpoints and native streams for resume and figure scripts
 ```
 
-CPU, Metal and CUDA lighting use the same result writer. The selected backend, requested backend, thread count, weather, model settings, thresholds and requested interval are available in the database. The five-year Namwon replay and historical paper treatments in the distributed viewer retain their original observations. The file picker opens one independent simulation.
+The SQLite file is the primary analysis output. To inspect which CSV streams were saved and how many accepted rows each contributed, run this query against the database.
 
-## Recorded examples
+```sql
+SELECT native_source, name, row_count
+FROM catalog
+WHERE native_source LIKE '%.csv'
+ORDER BY name;
+```
 
-Select one file in the viewer. Each example contains one 72-hour canopy simulation. The two irrigation runs share the 12 May 2016 bearing tree and dry soil at the start of treatment. The February run starts from a separate winter tree and its preceding temperature history.
+## Retention after completion
 
-| Database | Treatment in Namwon |
-|---|---|
-| [22 mm irrigation](../data/samples/results/namwon_irrigation_22mm.sqlite) | 12–14 May 2016, 22 mm over eight hours from 04:00 KST on 12 May. |
-| [72 mm irrigation](../data/samples/results/namwon_irrigation_72mm.sqlite) | The same tree, soil boundary and treatment window, with 72 mm over eight hours. |
-| [February frost](../data/samples/results/namwon_frost_february_minus10.sqlite) | 14–16 February 2016, hourly orchard air temperature reduced by 10 °C. Shoots and buds use the air proxy. |
+For a completed tree or frost replay, Julia reopens the published database read-only, checks integrity, foreign keys and the full receipt clock, then compares the native CSV fields in row order using the writer's type and missing-value rules. It also compares JSONL frames, documents and input snapshots. Only verified runs release their intermediate files and final checkpoints. The optional viewer must be written first. Full manuscript scenarios can publish the database without a viewer.
 
-With the 48-hour rind adaptation setting, 0 of 27 fruit crossed the 10% strain threshold after 22 mm, and 27 of 27 crossed it after 72 mm. The first crossing in the 72 mm treatment occurred in the hour ending at 17:00 KST on 12 May. Albedo and flavedo shared the same threshold and adaptation rule. At 24-hour adaptation neither treatment crossed; at 72-hour adaptation all 27 fruit crossed in each treatment. In the winter treatment 13 of 163 leaves died, with zero deaths among 32 buds and 13 shoots. Root temperature was unavailable for all 72 hours. These counts are model outputs for the recorded scenarios.
+Use `julia run.jl smoke --keep-work` or append `--keep-work` to a scenario command to retain raw CSV formatting, standalone files and checkpoints. Choose this before running a future donor tree. The lower-level `--native-layout` flag also retains native files beside the database. The SQLite file cannot resume a tree or provide a binary checkpoint. Run documents can be read with `SELECT path, content FROM documents WHERE path LIKE 'run/%'`.
 
-The same databases can be queried from SQLite outside the browser. To prepare a shareable example from a saved run, use `python3.12 tools/results_database.py example RUN NEW.sqlite`. This translates machine-specific paths in provenance records and preserves the original hashes.
+Keep the full working set for interrupted or failed jobs. Intermediate stops, root death, branches initialized at a trial boundary, and evidence of missing or unmatched records keep their working files. Trial inputs remain outside the cleanup scope. Logged runs verify the native artifacts before cleanup. The journal records their hashes as observed at that time. Input checks, preparation, manual database rebuilds and viewer-only exports never clean a source run.
+
+CPU, Metal and CUDA lighting use the same result writer. The selected backend, requested backend, thread count, weather, model settings, thresholds and requested interval are available in the database. The file picker opens one independent simulation.
+
+The simulation and result writer use Julia 1.12.7. Julia calls the native SQLite library. Set CITRUS_SQLITE_LIBRARY to the absolute library path if your platform does not provide libsqlite3. The browser runs the packaged JavaScript and SQLite WebAssembly locally.
 
 ## Reading the tables
 
@@ -63,4 +67,6 @@ SELECT kind, count(DISTINCT organ_id) AS assessed_or_listed,
 FROM organ_frost_hourly GROUP BY kind;
 ```
 
-To build a fresh HTML reader for a copied database, run `./run.sh --export-only /path/to/results.sqlite --output runs/reader`. To repeat packaging of a current working tree, run `python3.12 tools/results_database.py build runs/first-tree --viewer`. The writer checks organ and fruit coverage, checks SQLite integrity and atomically replaces the report. The pinned publication renderer can use `--run runs/first-tree/work`. Named research runners and `--native-layout` retain their flat working paths for existing figure scripts. Historical runs without an accepted-hour recorder can still use their native archived viewer export.
+## Reopening a saved run
+
+From the repository root, use `julia run.jl viewer path/to/results.sqlite` to make a new HTML reader. To rebuild a database from retained native tables (use `--keep-work` when running), select a fresh destination with `julia --project=. tools/results_database.jl build RUN --destination-dir NEW_DIR --viewer`. The example subcommand accepts a saved run and a new SQLite filename and converts absolute metadata paths to portable names.

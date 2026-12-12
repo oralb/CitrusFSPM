@@ -6,7 +6,7 @@ Julia/VPL dependencies retain their own licenses. Exact versions are in Manifest
 
 Sun Woo Chung licenses the original CitrusFSPM code under the [MIT License](LICENSE), copyright © 2026 Sun Woo Chung. The companion manuscript and third-party inputs have their own terms. The project requests citation of both the package and the manuscript when used in research. [Research citation](README.md#license-and-research-citation)
 
-The supplied meteorological series contain NASA POWER data and, for the Huangyan and organ-energy inputs, ERA5-derived and Open-Meteo data. Use the provider acknowledgements and request metadata linked in [the weather catalogue](data/weather_catalog.csv). Weather, upstream reference spectra, published observations and previously published articles have their own attribution and use terms. The included Three.js viewer bundle carries its [MIT notice](src/viewer/assets/THREE_LICENSE.txt) and [version provenance](src/viewer/assets/asset_provenance.json). The original figure-data archive retains its source attributions.
+The supplied meteorological series contain NASA POWER data and, for the Huangyan and organ-energy inputs, ERA5-derived and Open-Meteo data. Use the provider acknowledgements and request metadata linked in [the weather catalogue](data/weather_catalog.csv). Weather, upstream reference spectra, published observations and previously published articles have their own attribution and use terms. The included Three.js viewer bundle carries its [MIT notice](src/viewer/assets/THREE_LICENSE.txt) and [version provenance](src/viewer/assets/asset_provenance.json).
 
 ## Offline SQLite reader
 

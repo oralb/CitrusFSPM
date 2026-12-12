@@ -1,7 +1,7 @@
 # Reproduce a Namwon air-cooling treatment from a new January 2015 planting.
-# Example: ./run.sh script scenarios/namwon_frost.jl february -10 runs/feb10
+# Example: julia --project=. scenarios/namwon_frost.jl february -10 runs/feb10
 using Dates
-const RELEASE = normpath(joinpath(@__DIR__, ".."))
+const RELEASE = dirname(@__DIR__)
 include(joinpath(RELEASE,"src/pipeline/run.jl"))
 module FrostScenarioWeather
 include(joinpath(@__DIR__,"../src/pipeline/weather_input.jl"))
@@ -54,9 +54,9 @@ function winter_trial(args)
         # entry points have distinct module identities.
         pointer=abspath(args[5])
         isfile(pointer) || error("missing canopy checkpoint pointer")
-        init_script=joinpath(RELEASE,"study/canopy_irrigation/run_to_boundary.jl")
+        init_script=joinpath(RELEASE,"tools/checkpoints/run_to_boundary.jl")
         run(`$(Base.julia_cmd()) --threads=$(Threads.nthreads()) --project=$RELEASE $init_script $RELEASE 0 $options`)
-        boundary_script=joinpath(RELEASE,"study/canopy_irrigation/establish_boundary.jl")
+        boundary_script=joinpath(RELEASE,"tools/checkpoints/establish_boundary.jl")
         run(`$(Base.julia_cmd()) --threads=$(Threads.nthreads()) --project=$RELEASE $boundary_script $RELEASE $pointer $(joinpath(folder,"canopy")) carry $original`)
         push!(options,"--resume")
     elseif length(args)==4

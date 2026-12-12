@@ -1,5 +1,5 @@
 # January-planted reference for winter leaf exposure and August fruit surface temperatures.
-const RELEASE = normpath(joinpath(@__DIR__, ".."))
+const RELEASE = dirname(@__DIR__)
 include(joinpath(RELEASE, "src/pipeline/run.jl"))
 weather=joinpath(RELEASE,"data/optional/weather")
 options=["--start-date","2015-01-01","--end-date","2017-01-01","--weather",joinpath(weather,"namwon_2015_2025_hourly_with_precipitation.csv"),

@@ -62,3 +62,15 @@ end
         @test_throws ErrorException FruitWeatherInput.read_weather(companion;period)
     end
 end
+
+@testset "SQLite retention defaults and opt-outs" begin
+    withenv("CITRUS_KEEP_WORK"=>nothing) do
+        @test !keep_work(parse_options(String[]))
+        @test keep_work(parse_options(["--keep-work"]))
+        @test keep_work(parse_options(["--native-layout"]))
+        @test keep_work(parse_options(["--frost-replay","input.csv","--output","new","--keep-work"]))
+    end
+    withenv("CITRUS_KEEP_WORK"=>"1") do
+        @test keep_work(parse_options(String[]))
+    end
+end

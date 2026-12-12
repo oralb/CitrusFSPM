@@ -6,7 +6,7 @@ include("../src/frost/frost_input.jl")
 include("../src/frost/frost_crop.jl")
 
 @testset "Shoot support, living fractions and reproductive stocks" begin
-    cfg=J.parsefile(joinpath(ROOT,"config/structure.json"))
+    cfg=J.parsefile(joinpath(ROOT,"data/plant/structure.json"))
     nursery=initialize(cfg)
     tree=nursery.plant
     state=OrganFrost.State("january")
@@ -70,7 +70,7 @@ include("../src/frost/frost_crop.jl")
 end
 
 @testset "Canopy temperature provenance and one assessment per floral site" begin
-    nursery=initialize(J.parsefile(joinpath(ROOT,"config/structure.json")))
+    nursery=initialize(J.parsefile(joinpath(ROOT,"data/plant/structure.json")))
     tree=nursery.plant; t=DateTime(2016,2,14); state=OrganFrost.State("january")
     bud=(id=702,parent_id=4,node_rank=2,bud_on=Date(t)-Day(3),status=:bud)
     md=(id=703,parent_id=4,node_rank=3,bud_on=Date(t)-Day(3),status=:bud)

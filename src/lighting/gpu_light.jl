@@ -24,7 +24,7 @@ function gpu_environment(name="metal")
     directory = get(ENV, "CITRUS_GPU_PROJECT", "")
     origin = "CITRUS_GPU_PROJECT"
     if isempty(directory)
-        directory = joinpath(PROJECT_ROOT, "tools", "gpu", name)
+        directory = joinpath(PROJECT_ROOT, "environments", name)
         isdir(directory) || return nothing
         origin = "Bundled $name GPU project"
     end

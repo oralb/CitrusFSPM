@@ -68,16 +68,16 @@ end
 function checkpoint_source_paths(cfg)
     paths=String[joinpath(ROOT,"config","simulation.toml"),
         joinpath(ROOT,"evidence","fruit_temperature_provenance.toml"),
-        joinpath(ROOT,"config","flower_geometry.json")]
+        joinpath(ROOT,"data/plant/flower_geometry.json")]
     for (directory,_,files) in walkdir(joinpath(ROOT,"src")), name in files
         endswith(name,".jl") && push!(paths,joinpath(directory,name))
     end
     for rel in ("Project.toml","Manifest.toml",
             "config/parameters.toml","evidence/parameter_ledger.json",
             "config/leaf_profile.toml","config/functional.toml",
-            "config/nursery.toml","config/structure.json",
-            "config/phenology.toml","config/optics/spectral_inputs.toml",
-            "config/optics/digitization/band_representatives_10nm.csv",cfg["initial_inventory"])
+            "config/nursery.toml","data/plant/structure.json",
+            "config/phenology.toml","config/spectral_inputs.toml",
+            "data/optics/band_representatives_10nm.csv",cfg["initial_inventory"])
         push!(paths,joinpath(ROOT,rel))
     end
     paths
@@ -223,7 +223,7 @@ function run_phase1(out;days=1461,nrays=2000,resume=false,stop_after_days=nothin
             open(joinpath(out,"pipeline_options.toml"),"w") do io;TOML.print(io,runtime_metadata;sorted=true);end
         end
     end
-    cfg=J.parsefile(joinpath(ROOT, "config/structure.json"))
+    cfg=J.parsefile(joinpath(ROOT, "data/plant/structure.json"))
     cfg["phase1_architecture"]=reference_config()
     for legacy_key in ("initial_polar_deg", "renewal_polar_deg", "extra_polar_deg")
         delete!(cfg["branching"],legacy_key)
@@ -300,9 +300,9 @@ function run_phase1(out;days=1461,nrays=2000,resume=false,stop_after_days=nothin
         expansion_days=35.,expansion_provenance="Legacy age label for senescence; new leaf growth reads the paid thermal target.")
     schedule=profile.schedules[:spring]
     ac=TOML.parsefile(joinpath(ROOT, "config/phenology.toml"))["development"]
-    optical_path=joinpath(ROOT, "config/optics/spectral_inputs.toml")
+    optical_path=joinpath(ROOT, "config/spectral_inputs.toml")
     rawopt=TOML.parsefile(optical_path);optics=only(filter(o->o["id"]=="joint_high_reading_endpoints",rawopt["cases"]))
-    @assert rawopt["source_csv_sha256"]==digest(joinpath(dirname(optical_path),"digitization/band_representatives_10nm.csv"))
+    @assert rawopt["source_csv_sha256"]==digest(joinpath(ROOT,"data/optics/band_representatives_10nm.csv"))
     firstclock=ThermalClock(ThermalIntervalRule(base_C=7.6,threshold=109.,provenance="P060 existing first spring proxy");origin=start+Day(start_hour>0 ? 1 : 0),initial_gdd=0.)
     recurrence=ThermalIntervalRule(base_C=9.,threshold=833.33,provenance="P061 transferred citrus GDD")
     clocks=Dict{Int,ThermalClock}();done=Set{Int}();firstdone=false;nextsid=2

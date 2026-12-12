@@ -7,7 +7,7 @@ include("../src/thermal/citrus_thermal_cache.jl")
 end
 
 @testset "Identical coupled-leaf response on each clamped hydraulic plateau" begin
-    model=initialize(J.parsefile(joinpath(ROOT,"config/structure.json")));plant=model.plant
+    model=initialize(J.parsefile(joinpath(ROOT,"data/plant/structure.json")));plant=model.plant
     leaves=[o.id for o in plant.state.organs if o.kind==:leaf]; params=plant.parameters.leaf_parameters
     sat(T)=0.6108*exp(17.27*T/(T+237.3))
     for photons in (0.,850.)
@@ -27,7 +27,7 @@ end
 end
 
 @testset "Day and night gas exchange use the solved cold leaf temperature" begin
-    plant=initialize(J.parsefile(joinpath(ROOT,"config/structure.json"))).plant
+    plant=initialize(J.parsefile(joinpath(ROOT,"data/plant/structure.json"))).plant
     leaves=[o.id for o in plant.state.organs if o.kind==:leaf]
     id=first(leaves); param=plant.parameters.leaf_parameters
     sat(T)=0.6108*exp(17.27*T/(T+237.3))

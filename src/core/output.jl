@@ -55,7 +55,7 @@ end
 
 function source_hashes()
     hashes=Dict{String,String}()
-    for dir in ("src","config","evidence")
+    for dir in ("src","config","evidence","data/plant","data/optics")
         for (root,_,files) in walkdir(joinpath(PACKAGE_ROOT,dir))
             for file in files
                 path=joinpath(root,file);hashes[relpath(path,PACKAGE_ROOT)]=bytes2hex(sha256(read(path)))
@@ -112,7 +112,7 @@ function write_results(result,p::Parameters,directory;seed=result.tree.seed,forc
     write_obj(result.tree,p,joinpath(directory,"tree_final.obj"))
     write_evidence(p,joinpath(directory,"provenance"))
     r=result.tree_records
-    manifest=Dict("model_version"=>"0.1.0","julia_version"=>string(VERSION),"seed"=>seed,
+    manifest=Dict("model_version"=>TOML.parsefile(joinpath(PACKAGE_ROOT,"Project.toml"))["version"],"julia_version"=>string(VERSION),"seed"=>seed,
         "forcing_source"=>forcing_source,"forcing_file_sha256"=>bytes2hex(sha256(read(weather_path))),"validation_status"=>"synthetic demonstration; not calibrated or field validated",
         "first_time"=>isempty(r) ? "" : string(first(r).time),"last_time"=>string(result.tree.time),
         "forcing_step_seconds"=>result.forcing_step_seconds,"fruit_max_step_seconds"=>result.fruit_max_step_seconds,

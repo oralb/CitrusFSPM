@@ -108,6 +108,7 @@ function cli_defaults()
     end
     defaults["fruit-water-hourly"] = "true"
     defaults["native-layout"] = "false"
+    defaults["keep-work"] = "false"
     defaults["flowering-profile"] = ExistingCLI.DEFAULT_FLOWERING_PROFILE
     defaults["thermal-weather"] = "MATCHED_SITE_COMPANION"
     defaults
@@ -202,7 +203,7 @@ function setting_changes(options,defaults,reasons)
             option in ("sky-zenith-bands","sky-azimuth-sectors") ? "patch subdivisions (count)" :
             option=="threads" ? "Julia worker threads (count or auto)" :
             option=="gpu-workgroup-size" ? "GPU threads per workgroup (count)" :
-            option in ("parallel-light","resume","check-inputs","leaf-temperature","no-leaf-temperature","no-fruit-temperature","fruit-water-hourly","native-layout") ? "boolean" :
+            option in ("parallel-light","resume","check-inputs","leaf-temperature","no-leaf-temperature","no-fruit-temperature","fruit-water-hourly","native-layout","keep-work") ? "boolean" :
             option=="weather" ? "CSV path or bundled selector 2015_2025 or 2015_2025_precip" :
             option in ("output","light-csv","export-only","thermal-weather","soil-water-potential","soil-profile","irrigation") ?
                 "filesystem path" : "named option"
@@ -487,7 +488,8 @@ end
 
 function execute_child(arguments,stdout_path,stderr_path)
     executable=joinpath(Sys.BINDIR,Base.julia_exename())
-    command=Cmd(vcat([executable,"--startup-file=no",CLI_PATH],arguments))
+    # The parent verifies the raw streams and their hashes before releasing them.
+    command=addenv(Cmd(vcat([executable,"--startup-file=no",CLI_PATH],arguments)), "CITRUS_KEEP_WORK"=>"1")
     open(stdout_path,"w") do stdout_io
         open(stderr_path,"w") do stderr_io
             stdout_pipe, stderr_pipe = Pipe(), Pipe()
@@ -571,6 +573,18 @@ function main(arguments=ARGS; child_executor=execute_child)
                 "comparison_scope"=>sort!(collect(keys(expected))),
                 "observation_scope"=>result.details["observation_scope"],"requested_interpretation"=>expected,
                 "observed_julia_options"=>result.applied))
+        end
+        if result.status == "RUN_COMPLETE" && !ExistingCLI.keep_work(request.options)
+            out = result.details["observed_output_directory"]
+            work = isdir(joinpath(out,"work","checkpoints")) ? joinpath(out,"work") : out
+            pushfirst!(LOAD_PATH,PROJECT_PATH)
+            try
+                ExistingCLI.prepare_result_writer()
+                result.details["intermediates_removed"] =
+                    ExistingCLI.finish_result_storage(work,out,request.options;viewer=true)
+            finally
+                popfirst!(LOAD_PATH)
+            end
         end
         append_status(log_dir,result.status;details=result.details)
         println("Logged status: ",result.status," — ",log_dir)

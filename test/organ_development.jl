@@ -2,7 +2,7 @@ using Test
 include("../src/simulation/run_phase1.jl")
 
 @testset "Leaf thermal window, paid expansion and mature ceiling" begin
-    cfg=J.parsefile(joinpath(ROOT,"config/structure.json"))
+    cfg=J.parsefile(joinpath(ROOT,"data/plant/structure.json"))
     x=initialize(cfg)
     params=TOML.parsefile(joinpath(ROOT,"config/phenology.toml"))["development"]
     id=10001
@@ -36,7 +36,7 @@ include("../src/simulation/run_phase1.jl")
 end
 
 @testset "Individual BBCH, finite donor, stage and cohort clocks" begin
-    x=initialize(J.parsefile(joinpath(ROOT,"config/structure.json")))
+    x=initialize(J.parsefile(joinpath(ROOT,"data/plant/structure.json")))
     ac=TOML.parsefile(joinpath(ROOT,"config/phenology.toml"))["development"]
     prof=TOML.parsefile(BUD_PROFILE_PATH)
     bud=SETTINGS["reproduction"]
@@ -93,7 +93,7 @@ end
 @testset "One petal-fall payment, retry from a living ovary and carbon balance at expiry" begin
     cfg=SETTINGS["reproduction"]
     @test (cfg["petal_fall_days"],cfg["transition_days"],cfg["set_deadline_dafb"])==(3,25,27)
-    x=initialize(J.parsefile(joinpath(ROOT,"config/structure.json")))
+    x=initialize(J.parsefile(joinpath(ROOT,"data/plant/structure.json")))
     opening=Date(year(x.plant.origin.planted_at)+1,4,16)
     function plant_at(date,sugar)
         elapsed=Float64(Dates.value(date-Date(x.plant.origin.planted_at))*24)

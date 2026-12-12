@@ -1,66 +1,52 @@
-# CitrusFSPM
-Sun Woo Chung · Version 0.1.0 · 23 November 2026 · Julia 1.12.7
+# CitrusFSPM v0.0.1
 
-An hourly functional–structural model of an unpruned ‘Miyagawa Wase’ satsuma mandarin. The tree retains the identities of expanding leaves, reproductive sites and attached fruit. Each leaf can have its own radiation load, temperature and gas exchange. Each fruit has its own sugar and water budget, peel and pulp temperatures, turgor and rind-strain history.
+CitrusFSPM simulates the hourly development of a satsuma mandarin tree. It tracks canopy light, leaf temperature and gas exchange, fruit carbon and water balances, rind strain and frost exposure. The five Julia scenarios use weather records from Namwon, Korea, and Huangyan, China.
 
-**Explore the Namwon tree hour by hour.** Extract the complete package and open the [offline 3D viewer](viewer/index.html). Choose a Korean date and hour from 1 January 2015 to the closing boundary on 1 January 2020. Step through time, rotate the canopy or locate one fruit to follow its radius, dry mass and water mass. The viewer loads the selected month from the adjacent `months/` folder. It covers all 43,824 hourly intervals and the initial state.
+## Run the 48-hour example
 
-The [unified offline viewer](viewer/index.html) opens new SQLite results in **Open simulation**. Its **Hourly canopy**, **Seasonal scenes**, **Frost injury** and **Ray-traced plates** tabs contain the recorded study examples.
-
-The hourly view replays the historical January-planted tree with its original fruit-water equations. Branch and leaf geometry updates daily. Attached fruit size and mass follow accepted hourly states. The [seasonal scenes and daily records](viewer/index.html#daily-growth) preserve that tree from 2015 through 2019. The March planting in the revised manuscript uses the 0.1.0 elastic fruit-water model. [Viewer data and provenance](viewer/README.md)
-
-## Run a new tree
-
-From the extracted source folder, use Julia 1.12.7 and a new output directory. Setup downloads the pinned dependencies on the first installation. Set `CITRUS_JULIA` to the Julia 1.12.7 executable if the default Julia on your PATH is a different version. On Apple silicon the launcher also recognizes an existing private installation at `~/Library/Caches/CitrusFSPM/0.1.0/`.
+Use **Julia 1.12.7** and a system SQLite library. From the repository root, run the following commands. The first command installs the dependencies pinned in [Manifest.toml](Manifest.toml).
 
 ```sh
-./run.sh setup
-./run.sh verify-release
-./run.sh verify-inputs
-./run.sh example runs/first-tree
+julia run.jl setup
+julia run.jl check
+julia run.jl smoke
 ```
 
-Each run produces one portable `results.sqlite` with its hourly tree, organ, fruit cracking and frost results, applied parameters and source fingerprints. Results packaging uses Python 3.11+ with sqlite3. Open [Open simulation](viewer/index.html#results) or the run’s `viewer/index.html` and select the database. Solver checkpoints and native streams are in `work/`. [Tables and SQL examples](docs/RESULTS.md). This example covers 48 hours beginning 1 January 2015 and starts with a nursery tree. On Windows the same example runs with `julia --project=. examples/namwon_48h.jl runs/first-tree` after `julia --project=. -e "using Pkg; Pkg.instantiate()"`.
+The example starts on 1 March 2015 at 00:00 KST and simulates 48 hours on the CPU. Each run creates a new directory under `runs/`. On macOS, double-click [Run.command](Run.command) after setup to start the same example. Set `CITRUS_JULIA` to the Julia 1.12.7 executable if the launcher cannot find it. Set `CITRUS_SQLITE_LIBRARY` to the path of the native library if your system cannot locate it.
 
-Open a [packaged SQLite example](docs/RESULTS.md#recorded-examples) to explore fruit cracking or winter injury without running Julia.
+## Read the results
 
-The default canopy run includes organ frost injury. A living leaf's solved temperature drives both photosynthesis and respiration. Cold extrapolation from −5 to −12 °C and the use of hourly air temperature for a shoot or flower bud are recorded in the output. Explore the twelve Namwon winter treatments by organ and hour in the [Frost injury section (Figure 5)](viewer/index.html#frost). The [cold-response documentation](docs/FROST.md) gives the equations, assumptions and outputs.
+Open `viewer/index.html` in the new run directory, select **Open simulation file** and choose `results.sqlite` from that directory. The viewer works offline. To inspect a database with SQL, use the [tables and queries](docs/RESULTS.md).
 
-## Use as a Julia package
+Julia verifies the database against the recorded simulation hours, native tables, scene frames and input snapshots before removing intermediate files. Add `--keep-work` before starting a run if you need the original CSV files or a checkpoint for a later experiment. Interrupted runs and checkpoint-based treatment branches retain their working files.
 
-After running the setup command above to install the simulation's pinned dependencies, point `Pkg.develop` from your own Julia 1.12.7 project to the extracted folder. The package UUID and dependency versions are in the [Julia project](Project.toml) and [pinned manifest](Manifest.toml).
-
-```julia
-using Pkg
-Pkg.develop(path="/path/to/CitrusFSPM")
-using CitrusFSPM
-CitrusFSPM.run_canopy(["--help"])
-include(joinpath(pkgdir(CitrusFSPM), "examples", "namwon_48h.jl"))
+```sh
+julia run.jl smoke --keep-work
+julia run.jl viewer path/to/results.sqlite
 ```
 
-The included example writes to a new `runs/example` directory in the caller's working directory when no output argument is supplied. The exported `run_canopy` launches the same pinned hourly crop runner as the CLI. Named [scenarios](scenarios/) supply the paper's joint fruit-transport settings, including the Namwon orchard forcing and the Huangyan weather proxy. From a Julia project with CitrusFSPM installed, use `Pkg.test("CitrusFSPM")` for the numerical and integration tests. From the source folder, use `./run.sh script test/runtests.jl`.
+## Select a scenario
 
-## Find model inputs and results
+Run `julia run.jl list` to see the available scenarios. A named scenario uses its full configured period unless you request an input check or preparation only. Review the [weather catalogue](data/README.md) before changing locations or time windows.
 
-| Task | Entry point |
-|---|---|
-| Choose site, dates, time zone and matching weather files | [Weather catalogue](data/weather_catalog.csv) and [data guide](data/README.md) |
-| Understand equations, transfers and assumptions | [Model description](docs/MODEL.md), [fruit equations](docs/FRUIT_EQUATIONS.txt), [parameter ledger](evidence/parameter_ledger.json) |
-| Locate a mechanism, file or output column | [File tree and code map](docs/FILE_MAP.md) and [run options](docs/RUNS.md) |
-| Inspect the published canopy, BBCH and organ-development plates | [Offline ray-traced gallery](viewer/index.html#plates) and [rendering commands](study/visualization/README.md) |
-| Reuse the eight manuscript figures | [Figure source archive](study/figure_source_data.zip) · [experiment provenance and scenarios](study/README.md) |
-| Automate a model run | [Repository instructions](AGENTS.md) and [agent skill](.agents/skills/run-citrus-fspm/SKILL.md) |
-| Check the tested platform, package installation and example output | [Release verification](docs/VERIFICATION.md) |
-| Cite or reuse the software and third-party inputs | [Citation](CITATION.cff) and [attributions](NOTICE.md) |
+| Scenario | Purpose | Command to check or prepare inputs |
+|---|---|---|
+| [namwon_march_five_years](scenarios/namwon_march_five_years.jl) | March planting with a five-year horizon | `julia run.jl namwon_march_five_years --check-inputs` |
+| [namwon_organ_reference](scenarios/namwon_organ_reference.jl) | January planting for leaf and fruit temperature comparisons | `julia run.jl namwon_organ_reference --check-inputs` |
+| [namwon_frost](scenarios/namwon_frost.jl) | December or February cold treatment | `julia run.jl namwon_frost february -10 --check-inputs` |
+| [namwon_rind_trial](scenarios/namwon_rind_trial.jl) | Paired 22 mm and 72 mm irrigation treatments | `julia run.jl namwon_rind_trial --prepare-only` |
+| [huangyan](scenarios/huangyan.jl) | Fruit development in 1999–2000 | `julia run.jl huangyan --check-inputs` |
 
-The Huangyan fit uses five dry-mass observations. The tree counts, temperatures and rind-threshold crossings in the Namwon figures are simulated. Figure source data identify the model configuration and numerical horizon used for each series.
+Remove the final check or preparation flag to start the simulation. Some long scenarios write only the database after verification. Use `julia run.jl viewer path/to/results.sqlite` to generate a reader later.
+
+## Configure and verify the model
+
+- Run `julia run.jl options` for the available settings. Use `julia run.jl run` followed by model options to create a timestamped output directory. For an explicit output directory or to resume an incomplete run, pass the model flags directly to `julia run.jl`.
+- Edit [TOML settings](config/). Plant and optical data are in [data](data/). The [parameter ledger](evidence/parameter_ledger.json) identifies sources and assumptions.
+- The default example uses the CPU. For GPU ray tracing, instantiate the matching [Metal](environments/metal/) or [CUDA](environments/cuda/) project with Julia 1.12.7 and select the backend with `--light-backend` in a custom run.
+- Run `julia run.jl test` for numerical and integration checks. Run `julia --project=. tools/data/verify_inputs.jl` to verify the input files. These checks do not establish biological validity.
+- To use the package from Julia, start `julia --project=.` and enter `using CitrusFSPM`. Call `CitrusFSPM.run_canopy(["--help"])` to list model options.
 
 ## License and research citation
 
-The original CitrusFSPM code is copyright © 2026 Sun Woo Chung and is distributed under the [MIT License](LICENSE). When redistributing copies or substantial portions of the code, retain the copyright and permission notices. The [attribution notice](NOTICE.md) identifies third-party software, weather and other source material.
-
-**If you use CitrusFSPM in research, please cite both the package and the companion manuscript.**
-
-*TBD*
-
-The [machine-readable citation record](CITATION.cff) includes both works. Please also credit the original sources of any weather or observations used in your analysis.
+Sun Woo Chung licenses the original code under the [MIT License](LICENSE). See [CITATION.cff](CITATION.cff) for citation information and [NOTICE.md](NOTICE.md) for third-party attribution and data sources.

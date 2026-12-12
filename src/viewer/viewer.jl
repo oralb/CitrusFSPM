@@ -415,7 +415,7 @@ function generate_viewer(output_dir; run_dir=output_dir, frame_indices=nothing,
         cp(events_path,joinpath(output_dir,"csv","reproduction_events.json"))
         output_hashes["csv/reproduction_events.json"]=source_hashes["reproduction_events.json"]
     end
-    flower_path=joinpath(HERE, "../../config/flower_geometry.json")
+    flower_path=joinpath(HERE, "../../data/plant/flower_geometry.json")
     flower_geometry=JSON.parsefile(flower_path)
     payload=Dict("schema"=>"citrus-csv-webgl-v1","ui_language"=>"en","title"=>title,"preview_label"=>preview_label,
         "source_run"=>run_dir,"source_frames"=>source_count,"frames"=>count,"chunks"=>chunks,

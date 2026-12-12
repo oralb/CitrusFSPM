@@ -271,7 +271,7 @@ function run_year(out;days=365,nrays=2000)
     1<=days<=365 || error("this P074 runner covers the first fruit-free year only")
     nrays>0 || error("positive ray budget required")
     mkpath(out)
-    cfg=J.parsefile(joinpath(ROOT, "config/structure.json"))
+    cfg=J.parsefile(joinpath(ROOT, "data/plant/structure.json"))
     x=initialize(cfg);plant=x.plant;meta=x.meta;shoots=x.shoots
     start=Date(cfg["scope"]["start_date"])
     profile=load_assumed_leaf_profile(joinpath(ROOT, "config/leaf_profile.toml");
@@ -280,9 +280,9 @@ function run_year(out;days=365,nrays=2000)
         expansion_days=35.,expansion_provenance="P074 retains35-day legacy linear target")
     schedule=profile.schedules[:spring]
     ac=TOML.parsefile(joinpath(ROOT, "config/phenology.toml"))["development"]
-    optical_path=joinpath(ROOT, "config/optics/spectral_inputs.toml")
+    optical_path=joinpath(ROOT, "config/spectral_inputs.toml")
     rawopt=TOML.parsefile(optical_path);optics=only(filter(o->o["id"]=="joint_high_reading_endpoints",rawopt["cases"]))
-    @assert rawopt["source_csv_sha256"]==digest(joinpath(dirname(optical_path),"digitization/band_representatives_10nm.csv"))
+    @assert rawopt["source_csv_sha256"]==digest(joinpath(ROOT,"data/optics/band_representatives_10nm.csv"))
     firstclock=ThermalClock(ThermalIntervalRule(base_C=7.6,threshold=109.,provenance="P060 existing first spring proxy");origin=start,initial_gdd=0.)
     recurrence=ThermalIntervalRule(base_C=9.,threshold=833.33,provenance="P061 transferred citrus GDD")
     clocks=Dict{Int,ThermalClock}();done=Set{Int}();firstdone=false;nextsid=2

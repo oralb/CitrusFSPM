@@ -1,4 +1,4 @@
-const RELEASE = normpath(joinpath(@__DIR__, ".."))
+const RELEASE = dirname(@__DIR__)
 include(joinpath(RELEASE, "src/pipeline/run.jl"))
 data = joinpath(RELEASE, "data/huangyan")
 options = ["--start-date","1999-01-01","--end-date","2000-12-03",

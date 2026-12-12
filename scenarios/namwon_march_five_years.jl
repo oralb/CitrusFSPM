@@ -1,10 +1,13 @@
 # One unpruned, rain-fed tree. March 2015 planting and five calendar anniversaries.
-const RELEASE = normpath(joinpath(@__DIR__, ".."))
+const RELEASE = dirname(@__DIR__)
 include(joinpath(RELEASE, "src/pipeline/run.jl"))
 function five_years(args)
-    backend = get(ENV, "CITRUS_LIGHT_BACKEND", "cpu")
+    smoke = !isempty(args) && first(args) == "--smoke"
+    smoke && popfirst!(args)
+    backend = smoke ? "cpu" : get(ENV, "CITRUS_LIGHT_BACKEND", "cpu")
+    stop = smoke ? "2015-03-03" : "2020-03-01"
     weather = joinpath(RELEASE, "data", "optional", "weather")
-    options = ["--start-date","2015-03-01","--end-date","2020-03-01",
+    options = ["--start-date","2015-03-01","--end-date",stop,
         "--weather",joinpath(weather,"namwon_2015_2025_hourly_with_precipitation.csv"),
         "--thermal-weather",joinpath(weather,"namwon_2015_2025_leaf_energy_hourly.csv"),
         "--fruit-weather",joinpath(weather,"namwon_2015_2025_canopy_fruit_weather.csv"),
@@ -14,6 +17,6 @@ function five_years(args)
         "--rays","2000","--light-backend",backend,"--threads",string(Threads.nthreads()),
         "--checkpoint-days","90"]
     append!(options, args)
-    main(options;export_viewer=false,record_leaf_light_hourly=false)
+    main(options;export_viewer=smoke,record_leaf_light_hourly=smoke)
 end
 five_years(ARGS)

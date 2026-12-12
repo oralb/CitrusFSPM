@@ -8,7 +8,7 @@ target_cultivar = "Miyagawa-wase (explicit display extrapolation)"
 doi = "10.3389/fpls.2022.918226"
 conditions = "On-tree commercial orchard, Takamatsu, Japan, 2017; no isolated-fruit treatment mixed in"
 observation = "Digitized mean CCI from Fig3B; original instrument described as Hunter Lab"
-provenance = "study/provenance/mitalo2022_digitization_provenance.json"
+provenance = "evidence/mitalo2022_digitization_provenance.json"
 biological_validation = false
 
 [display]

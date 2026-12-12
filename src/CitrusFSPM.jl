@@ -30,27 +30,8 @@ Pass `["--help"]` to list the available arguments.
 """
 function run_canopy(arguments::AbstractVector{<:AbstractString})
     root = pkgdir(@__MODULE__)
-    launcher = joinpath(root, "run.jl")
+    launcher = joinpath(root, "src", "pipeline", "run.jl")
     run(`$(Base.julia_cmd()) --startup-file=no --project=$root $launcher $arguments`)
-    return nothing
-end
-
-"""
-    render_publication(arguments; python=nothing)
-
-Render saved canopy, developmental or daylight views with the publication cameras.
-Use `["verify"]` to check the distributed images or `["--help"]` for the options.
-The renderer reads existing simulation results and resolves relative paths from the caller.
-"""
-function render_publication(arguments::AbstractVector{<:AbstractString}; python=nothing)
-    root = pkgdir(@__MODULE__)
-    venv = joinpath(root, ".runtime", "render-python", Sys.iswindows() ? "Scripts" : "bin",
-                    Sys.iswindows() ? "python.exe" : "python")
-    executable = isnothing(python) ? get(ENV, "CITRUS_RENDER_PYTHON",
-        isfile(venv) ? venv : (Sys.iswindows() ? "python" : "python3")) : python
-    entry = joinpath(root, "tools", "visualization", "render.py")
-    julia = joinpath(Sys.BINDIR, Base.julia_exename())
-    run(addenv(`$executable $entry $arguments`, "CITRUS_JULIA" => julia))
     return nothing
 end
 
@@ -65,6 +46,6 @@ export SpectralPARBand, raytrace_spectral_par, SpectralRayTracedPAR
 export parent_frame, parent_relative_direction, ExplicitLeafPose, connected_leaf_scene
 export AttachedLeafPose, resolve_attached_leaf_poses, attached_leaf_scene
 export SimulationSession, record_development_state
-export run_canopy, render_publication
+export run_canopy
 
 end
