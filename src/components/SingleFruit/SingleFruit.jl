@@ -339,5 +339,6 @@ end
 
 include("saturation_pressure.jl")
 include("fishman_scheme.jl")
+include("cell_dynamics.jl")
 
 end # module

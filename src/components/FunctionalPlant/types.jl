@@ -50,15 +50,16 @@ struct FruitUnit
     age_offset_h::Float64
     time_origin_h::Float64
     turgor_bar::Union{Nothing,Float64}
+    cells::Union{Nothing,SingleFruit.CellState}
     function FruitUnit(;id,hydraulic_node,count,state,bulk_density_g_cm3,parameters,age_offset_h,time_origin_h=0.,
-            turgor_bar=nothing)
+            turgor_bar=nothing,cells=nothing)
         id isa Integer && id>0 || throw(ArgumentError("positive fruit ID required"))
         hydraulic_node isa Integer && hydraulic_node>0 || throw(ArgumentError("invalid node"))
         count isa Integer && count>0 || throw(ArgumentError("fruit count must be positive integer"))
         new(id,hydraulic_node,count,state,
             scalar(bulk_density_g_cm3,:bulk_density_g_cm3;positive=true),parameters,
             scalar(age_offset_h,:age_offset_h),scalar(time_origin_h,:time_origin_h),
-            isnothing(turgor_bar) ? nothing : scalar(turgor_bar,:fruit_turgor_bar))
+            isnothing(turgor_bar) ? nothing : scalar(turgor_bar,:fruit_turgor_bar),cells)
     end
 end
 
@@ -118,16 +119,19 @@ struct FunctionalForcing
     fruit_active_clock::Union{Nothing,SingleFruit.DeVisserTransportClock}
     fruit_bulk_modulus_mpa::Union{Nothing,Float64}
     fruit_environment::Dict{Int,@NamedTuple{tissue_C::Float64,evaporation_g_h::Float64}}
+    fruit_cell_parameters::Union{Nothing,SingleFruit.CellParameters}
     function FunctionalForcing(;temperature_C,ambient_rh,vpd_kpa,co2_ppm,
             pressure_kpa,soil_psi_mpa,absorbed_ppfd,leaf_light_samples=Dict(),
             allow_temperature_extrapolation=false,frost_temperature_extrapolation::Bool=false,fruit_saturation_pressure_model::Symbol=:fishman_1998,
             fruit_active_clock::Union{Nothing,SingleFruit.DeVisserTransportClock}=nothing,
-            fruit_bulk_modulus_mpa=nothing,fruit_environment=Dict())
+            fruit_bulk_modulus_mpa=nothing,fruit_environment=Dict(),fruit_cell_parameters=nothing)
         allow_temperature_extrapolation isa Bool || throw(ArgumentError(
             "temperature extrapolation opt-in must be Boolean"))
         frost_temperature_extrapolation && !allow_temperature_extrapolation &&
             throw(ArgumentError("cold-temperature scenarios require temperature extrapolation"))
         SingleFruit.fruit_temperature_bounds_K(fruit_saturation_pressure_model)
+        isnothing(fruit_cell_parameters) || !isnothing(fruit_bulk_modulus_mpa) || throw(ArgumentError(
+            "the cell-number sink limit acts through the elastic fruit turgor and requires a fruit bulk modulus"))
         light=Dict(Int(k)=>scalar(v,:absorbed_ppfd) for (k,v) in pairs(absorbed_ppfd))
         samples=Dict{Int,Vector{LeafLightSample}}()
         for (id,rows) in pairs(leaf_light_samples)
@@ -149,7 +153,8 @@ struct FunctionalForcing
             scalar(co2_ppm,:co2_ppm;positive=true),scalar(pressure_kpa,:pressure_kpa;positive=true),
             scalar(soil_psi_mpa,:soil_psi_mpa;lower=-Inf),
             light,samples,allow_temperature_extrapolation,frost_temperature_extrapolation,fruit_saturation_pressure_model,fruit_active_clock,
-            isnothing(fruit_bulk_modulus_mpa) ? nothing : scalar(fruit_bulk_modulus_mpa,:fruit_bulk_modulus_mpa;positive=true),thermal)
+            isnothing(fruit_bulk_modulus_mpa) ? nothing : scalar(fruit_bulk_modulus_mpa,:fruit_bulk_modulus_mpa;positive=true),thermal,
+            fruit_cell_parameters)
     end
 end
 

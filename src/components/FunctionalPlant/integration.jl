@@ -5,7 +5,7 @@ radius. The logarithmic ratio is exact for the accepted mass change. Evaluate
 irreversible wall extension by the trapezoid rule, solving the endpoint yield
 term implicitly. Modulus is registered in MPa, Fishman pressures in bar.
 """
-function advance_fruit_turgor(fruit, initial_bar, rates, dt, modulus_mpa)
+function advance_fruit_turgor(fruit, initial_bar, rates, dt, modulus_mpa; wall_extensibility_per_bar_h=nothing)
     if isnothing(modulus_mpa)
         isnothing(fruit.turgor_bar) || throw(ArgumentError("A fruit with stored turgor requires an elastic water model"))
         return nothing
@@ -15,7 +15,9 @@ function advance_fruit_turgor(fruit, initial_bar, rates, dt, modulus_mpa)
     epsilon_bar=10*modulus_mpa
     v=fruit.parameters.values
     yield_bar=v.yield_pressure_bar
-    half_relaxation=epsilon_bar*v.wall_extensibility_per_bar_h*dt/2
+    # The cell-number sink limit supplies phi; otherwise the Fishman constant applies.
+    phi=isnothing(wall_extensibility_per_bar_h) ? v.wall_extensibility_per_bar_h : wall_extensibility_per_bar_h
+    half_relaxation=epsilon_bar*phi*dt/2
     free_bar=initial_bar+epsilon_bar*log1p(relative_volume_change)-half_relaxation*max(initial_bar-yield_bar,0.)
     final_bar=free_bar>yield_bar ? yield_bar+(free_bar-yield_bar)/(1+half_relaxation) : free_bar
     isfinite(final_bar) && final_bar>=0 || throw(DomainError(final_bar,
@@ -49,10 +51,19 @@ function propose_step(s::PlantState,f::FunctionalForcing,p::FunctionalParameters
         dry=fruit.state.dry_mass_g+dt*r.dry_change_g_h
         water>0 && dry>=0 || throw(DomainError(fruit.id,"negative fruit mass proposal"))
         state=SingleFruit.MassState(water,dry)
-        turgor_bar=advance_fruit_turgor(fruit,hydraulic.fruit.Pf_bar,r,dt,f.fruit_bulk_modulus_mpa)
+        cells=fruit.cells;phi=nothing
+        if !isnothing(f.fruit_cell_parameters)
+            isnothing(cells) && throw(ArgumentError("Fruit $(fruit.id) has no cell state under the cell-number sink limit"))
+            micro=get(f.fruit_environment,fruit.id,nothing)
+            tissue_C=isnothing(micro) ? f.temperature_C : micro.tissue_C
+            phi=SingleFruit.cell_wall_extensibility(cells,tissue_C,f.fruit_cell_parameters)
+            cells=SingleFruit.advance_cells(cells,tissue_C,dt,f.fruit_cell_parameters)
+        end
+        turgor_bar=advance_fruit_turgor(fruit,hydraulic.fruit.Pf_bar,r,dt,f.fruit_bulk_modulus_mpa;
+            wall_extensibility_per_bar_h=phi)
         push!(fruits,FruitUnit(id=fruit.id,hydraulic_node=fruit.hydraulic_node,count=fruit.count,
             state=state,bulk_density_g_cm3=fruit.bulk_density_g_cm3,parameters=fruit.parameters,
-            age_offset_h=fruit.age_offset_h,time_origin_h=fruit.time_origin_h,turgor_bar=turgor_bar))
+            age_offset_h=fruit.age_offset_h,time_origin_h=fruit.time_origin_h,turgor_bar=turgor_bar,cells=cells))
         fruit_resp+=fruit.count*p.fruit_carbon_fraction*r.respiration_dry_g_h
     end
     updated=PlantState(s.time_h+dt,organs,fruits)

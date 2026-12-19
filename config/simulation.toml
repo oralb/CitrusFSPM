@@ -58,3 +58,33 @@ new_fruit_age_role = "Retain existing numerical Fishman elapsed origin0 at initi
 all_committed_flowers_become_fruit = false
 natural_drop = false # No fitted background physiological-drop probability.
 endogenous_alternate_bearing = false
+
+# Optional cell-number sink limit (De Visser, Molenaar & Struik 2026, J Exp Bot,
+# Supplementary Protocol S1 eqs 14-22 and S2). Disabled by default. When enabled
+# it replaces the constant Fishman wall extensibility with phi = f * dln(potential FW)/dt
+# and requires fruit_water_model = "elastic". Every value below is provisional.
+[reproduction.fruit_cells]
+enabled = false
+status = "provisional; not calibrated; transfer and timing assumptions listed in sources"
+# Cell clock starts at the fruit account (young-fruit transition, 25 DAFB).
+base_temperature_C = 13.0
+# Mean 2015-2025 Namwon hourly degree-days above 13 C from the model's full bloom + 25 d to 25 Nov (range 1598-2203).
+thermal_time_to_ripe_dd = 1876.0
+reference_temperature_C = 21.0
+# Remaining division after 25 DAFB; peel division stops 20-40 DAFB (Kuraoka et al. 1975),
+# Stage I ends a little over two months after anthesis (Agusti et al. 2026). Fold is a placeholder.
+division_fold = 1.5
+division_b = 60.0
+division_c = 0.03
+division_d = 1.23
+division_q10 = 1.60
+# Juice sacs reach full length about 18 weeks after anthesis (Nii & Coombe 1988), DVS about 0.54 here.
+# Fold sets potential fresh mass = 1.053725 g * division_fold * expansion_fold (about 120 g here; placeholder).
+expansion_fold = 76.0
+expansion_b = 7.0
+expansion_c = 0.30
+expansion_d = 2.31
+expansion_q10 = 3.97
+# S2 scales phi by 1.8 per MPa (Tune_fi_cell), i.e. 0.18 per bar.
+extensibility_scale_per_bar = 0.18
+sources = ["De Visser et al. 2026 doi:10.1093/jxb/erag331 S1-S2 (Cappricia Q10, d values)", "Kuraoka et al. 1975 doi:10.2503/jjshs.44.7", "Nii & Coombe 1988 doi:10.2503/jjshs.56.375", "Agusti et al. 2026 doi:10.3390/horticulturae12010018", "Abdel-Sattar et al. 2024 Horticulturae (13 C base)"]

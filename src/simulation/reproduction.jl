@@ -248,7 +248,8 @@ An unpaid transaction preserves the floral inventory. The daily crop driver retr
 """
 function commit_fruit_transition(FP,plant,r::ReproductionState;flower_id,fruit_id,donor_id,
         dry_mass_g,water_g,external_water_input_g,transition_respiration_c_g,
-        fruit_parameters,bulk_density_g_cm3,fruit_elapsed_h,provenance,event_id,reserve_c_g=0.)
+        fruit_parameters,bulk_density_g_cm3,fruit_elapsed_h,provenance,event_id,reserve_c_g=0.,
+        start_cell_clock=false)
     event_id=event_available(plant,r,event_id)
     haskey(r.flowers,flower_id) || throw(ArgumentError("unknown flower ID"))
     flower=r.flowers[flower_id]
@@ -281,7 +282,9 @@ function commit_fruit_transition(FP,plant,r::ReproductionState;flower_id,fruit_i
     isnothing(paid.organs) && return rejected(plant,r,cost,paid.available)
     fruit=FP.FruitUnit(id=id,hydraulic_node=parent.hydraulic_node,count=1,
         state=FP.SingleFruit.MassState(water,dw),bulk_density_g_cm3=density,
-        parameters=fruit_parameters,age_offset_h=age,time_origin_h=plant.state.time_h)
+        parameters=fruit_parameters,age_offset_h=age,time_origin_h=plant.state.time_h,
+        # The cell clock of the cell-number sink limit starts at this fruit account.
+        cells=start_cell_clock ? FP.SingleFruit.CellState(initial_fresh_mass_g=water+dw) : nothing)
     state=FP.PlantState(plant.state.time_h,paid.organs,[plant.state.fruits;fruit])
     records=copy(plant.provenance)
     records[id]=FP.OrganProvenance(organ_id=id,lineage=:scion,parent_id=parent.id,

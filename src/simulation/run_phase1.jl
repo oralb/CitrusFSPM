@@ -199,6 +199,15 @@ function run_phase1(out;days=1461,nrays=2000,resume=false,stop_after_days=nothin
     fruit_water_model in ("elastic","fishman") || error("Unknown fruit water model: $fruit_water_model")
     regs=Dict(x["id"]=>x["value"] for x in TOML.parsefile(joinpath(ROOT,"config/parameters.toml"))["parameter"])
     fruit_bulk_modulus_mpa=fruit_water_model=="elastic" ? regs["fruit_bulk_modulus"] : nothing
+    # Optional cell-number sink limit (De Visser et al. 2026 S1 eqs 14-22).
+    # Absent [reproduction.fruit_cells] keeps the constant Fishman extensibility.
+    cell_config=get(rconf,"fruit_cells",nothing)
+    fruit_cell_parameters=if isnothing(cell_config) || !get(cell_config,"enabled",false)
+        nothing
+    else
+        isnothing(fruit_bulk_modulus_mpa) && error("The cell-number sink limit requires fruit_water_model = \"elastic\"")
+        FP.SingleFruit.CellParameters(;(Symbol(k)=>v for (k,v) in cell_config if k ∉ ("enabled","sources","status"))...)
+    end
     clock_mode=Symbol(get(settings["environment"],"fruit_active_clock","fishman"))
     clock_scale=get(settings["environment"],"fruit_clock_scale",nothing)
     !isnothing(clock_scale) && clock_mode!==:s2_miyagawa && error("Only the Miyagawa transport clock accepts an age scale")
@@ -264,6 +273,7 @@ function run_phase1(out;days=1461,nrays=2000,resume=false,stop_after_days=nothin
     resume || record_source_inputs(joinpath(out,"source_inputs.json"),ROOT,identity["source_sha256"])
     record_fruit_water && (identity["record_fruit_water"]=true)
     identity["fruit_water_model"]=fruit_water_model
+    isnothing(fruit_cell_parameters) || (identity["fruit_cell_parameters"]=Dict(string(k)=>v for (k,v) in pairs(fruit_cell_parameters.values)))
     if !isnothing(fruit_bulk_modulus_mpa)
         identity["fruit_bulk_modulus_mpa"]=fruit_bulk_modulus_mpa
         identity["fruit_initial_turgor"]="Fishman pressure of the converged canopy at fruit set"
@@ -650,7 +660,7 @@ function run_phase1(out;days=1461,nrays=2000,resume=false,stop_after_days=nothin
                             fruit_parameters,bulk_density_g_cm3=fruit_source.bulk_density_g_cm3,
                             fruit_elapsed_h=rconf["fishman_initial_elapsed_h"],
                             provenance="P077 approved 25DAA Nii1980 proxy; water=FW-DW; mismatch with separate printed water preserved in evidence; initialization is not a fitted fruit trajectory",
-                            event_id="transition_$(flower.id)")
+                            event_id="transition_$(flower.id)",start_cell_clock=!isnothing(fruit_cell_parameters))
                     elseif flower.status==:fruit && date==flower.harvest_on
                         result=R.commit_harvest(FP,plant,reproduction;flower_id=flower.id,event_id="harvest_$(flower.id)")
                         daily_harvest+=1;harvest_total+=1
@@ -783,7 +793,8 @@ function run_phase1(out;days=1461,nrays=2000,resume=false,stop_after_days=nothin
                     absorbed_ppfd=absorbed_ppfd,allow_temperature_extrapolation=environment_settings["temperature_extrapolation"],
                     frost_temperature_extrapolation=frost_enabled && thermal_today && environment_settings["temperature_extrapolation"],
                     fruit_saturation_pressure_model=fruit_pressure_model,fruit_active_clock=fruit_active_clock,
-                    fruit_bulk_modulus_mpa=fruit_bulk_modulus_mpa,fruit_environment=micro)
+                    fruit_bulk_modulus_mpa=fruit_bulk_modulus_mpa,fruit_environment=micro,
+                    fruit_cell_parameters=fruit_cell_parameters)
                 leaf_increment=max(0.,temperature_C-leaf_base)/24
                 window=(start_gdd=leaf_gdd,increment=leaf_increment,duration=leaf_span,shoots=shoots)
                 hourly_parameters=demand_parameters(plant,meta,x.base,x.bk,date,Tmean,day,hour,ac;leaf_window=window)
