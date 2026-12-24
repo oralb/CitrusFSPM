@@ -52,6 +52,7 @@ function print_usage()
     --new-shoot-axial-fraction VALUE  Experimental new-shoot length cap fraction (default 1.0)
     --reserve-trunk-maintenance  Hold the next hourly trunk respiration cost before bud and fruit payments
     --flowering-profile high|low|reference  Prescribe potential flowering density (default high)
+    --leaf-surface off|flat|slight|strong  Leaf blade from the Riemannian L-system in config/simulation.toml (default off)
     --light-source weather-par|synthetic  Default uses PAR energy in the weather CSV
     --diffuse-fraction VALUE Required only for synthetic light
     --peak-ppfd VALUE        Synthetic maximum hourly horizontal PPFD (default 1000)
@@ -121,7 +122,7 @@ function parse_options(arguments)
         "start-date", "days", "years", "end-date",
         "start-datetime", "end-datetime", "output",
         "threads", "parallel-light", "light-backend", "gpu-workgroup-size", "latitude", "longitude", "minimum-temperature", "fruit-saturation-pressure",
-        "new-shoot-axial-fraction", "flowering-profile", "fruit-active-clock", "fruit-vmax", "fruit-clock-scale", "fruit-water-model",
+        "new-shoot-axial-fraction", "flowering-profile", "leaf-surface", "fruit-active-clock", "fruit-vmax", "fruit-clock-scale", "fruit-water-model",
         "diffuse-fraction", "peak-ppfd", "light-csv", "light-source", "par-forcing-description", "fruit-weather", "fruit-map-date", "leaf-temperature-date", "leaf-temperature-end-date", "sky-model", "sky-zenith-bands",
         "sky-azimuth-sectors", "rays", "checkpoint-days", "export-only", "thermal-weather", "fruit-cracking-csv",
         "frost-mode", "frost-organs", "frost-seed", "frost-root-profile", "frost-replay"])
@@ -173,6 +174,9 @@ function parse_options(arguments)
     resolve_flowering_profile(options)
     haskey(options, "flowering-profile") && haskey(options, "export-only") &&
         error("--flowering-profile requires a simulation; --export-only uses saved results")
+    resolve_leaf_surface(options)
+    haskey(options, "leaf-surface") && haskey(options, "export-only") &&
+        error("--leaf-surface requires a simulation; --export-only uses saved results")
     !leaf_temperature_enabled(options) && any(k -> haskey(options,k),
         ("leaf-temperature","thermal-weather","leaf-temperature-date","leaf-temperature-end-date")) &&
         error("--no-leaf-temperature conflicts with coupled leaf temperature options")
@@ -216,6 +220,17 @@ function resolve_flowering_profile(options)
     profile = lowercase(get(options, "flowering-profile", DEFAULT_FLOWERING_PROFILE))
     profile in ("high", "low", "reference") || error("--flowering-profile must be high, low, or reference")
     profile
+end
+
+"Return the leaf surface settings with a command-line choice applied, or nothing without one."
+function resolve_leaf_surface(options)
+    haskey(options, "leaf-surface") || return nothing
+    settings = TOML.parsefile(joinpath(PIPELINE_DIRECTORY, "../../config/simulation.toml"))["leaf_surface"]
+    choice = options["leaf-surface"]
+    choice == "off" && return merge(settings, Dict{String,Any}("enabled" => false))
+    haskey(settings["shapes"], choice) ||
+        error("--leaf-surface must be off or one of $(join(sort!(collect(keys(settings["shapes"]))), ", "))")
+    merge(settings, Dict{String,Any}("enabled" => true, "shape" => choice))
 end
 
 function resolve_gpu_workgroup_size(options)
@@ -613,6 +628,8 @@ function run_configured_simulation(options; export_viewer::Bool=true, record_lea
             "experimental paid-wood geometry; earlier radial partition; no additional NSC withdrawal or new cambial kinetics",
         "fruit_surface_equation_changed" => fruit_pressure_model != "fishman_1998"))
     runtime_options["flowering_profile"] = flowering_profile
+    leaf_surface = resolve_leaf_surface(options)
+    isnothing(leaf_surface) || (runtime_options["leaf_surface"] = leaf_surface)
     haskey(options,"reserve-trunk-maintenance") && (runtime_options["reserve_trunk_maintenance"]=true)
     haskey(options,"par-forcing-description") && (runtime_options["light_source"]=options["par-forcing-description"])
     if !isnothing(light_records)
@@ -733,6 +750,7 @@ function execute_pipeline(options, period, runtime_options, weather, light_days,
     effective_settings["new_shoot_axial_fraction"] = runtime_options["new_shoot_axial_fraction"]
     effective_settings["reproduction"]["flowering_profile"] = runtime_options["flowering_profile"]
     effective_settings["reproduction"]["fruit_water_model"] = runtime_options["fruit_water_model"]
+    haskey(runtime_options,"leaf_surface") && (effective_settings["leaf_surface"] = runtime_options["leaf_surface"])
     if get(runtime_options,"reserve_trunk_maintenance",false)
         effective_settings["reproduction"]["reserve_trunk_maintenance"]=true
     end

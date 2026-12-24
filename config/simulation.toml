@@ -25,6 +25,35 @@ temperature_extrapolation = true
 sky = "previous synthetic06..18h direct sine sky, not observed annual weather"
 peak_horizontal_ppfd = 1000.0
 
+# Optional curved leaf blades drawn by a Riemannian L-system (Godin & Boudon 2025,
+# Quant Plant Biol 6:e38, doi:10.1017/qpb.2025.10014). Disabled by default: leaves stay
+# the flat 16-triangle fan. Only the ray-traced blade changes. Leaf area, width used
+# for the boundary layer, petiole and mean leaf direction stay the same.
+[leaf_surface]
+enabled = false
+shape = "slight"
+status = "assumed shapes for sensitivity tests; no citrus measurement of fold, bend or ripple was found"
+ripple_waves = 3.0
+fold_width_ratio = 0.05
+rim_subdivisions = 2
+lateral_segments = 2
+
+# The same program on a flat surface. It separates the effect of more triangles from that of shape.
+[leaf_surface.shapes.flat]
+fold_deg = 0.0
+bend_deg = 0.0
+ripple_ratio = 0.0
+
+[leaf_surface.shapes.slight]
+fold_deg = 10.0
+bend_deg = 30.0
+ripple_ratio = 0.1
+
+[leaf_surface.shapes.strong]
+fold_deg = 25.0
+bend_deg = 70.0
+ripple_ratio = 0.2
+
 [numerics]
 max_step_h = 0.08333333333333333
 min_step_h = 0.000002777777777777778

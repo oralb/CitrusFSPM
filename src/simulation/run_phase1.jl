@@ -238,6 +238,10 @@ function run_phase1(out;days=1461,nrays=2000,resume=false,stop_after_days=nothin
         delete!(cfg["branching"],legacy_key)
     end
     axial_fraction!=1 && (cfg["phase1_architecture"]["new_shoot_axial_fraction"]=Float64(axial_fraction))
+    # Optional curved blades from the Riemannian L-system. Without them the leaf stays the flat 16-triangle fan.
+    leaf_surface=get(settings,"leaf_surface",nothing)
+    curved_leaves=!isnothing(blade_shape(leaf_surface))
+    curved_leaves && (cfg["phase1_architecture"]["leaf_surface"]=leaf_surface)
     if !isnothing(start_date)
         cfg["scope"]["start_date"]=string(start_date)
         cfg["scope"]["end_date"]=string(start_date+Day(days))
@@ -270,6 +274,7 @@ function run_phase1(out;days=1461,nrays=2000,resume=false,stop_after_days=nothin
     identity=source_identity(ROOT,source_paths;
         days=days,nrays=nrays,start_hour=start_hour,end_hour=end_hour,hourly_window=window_mode)
     synthetic_parallel_bands && (identity["synthetic_parallel_bands"]=true)
+    curved_leaves && (identity["leaf_surface"]=leaf_surface)
     resume || record_source_inputs(joinpath(out,"source_inputs.json"),ROOT,identity["source_sha256"])
     record_fruit_water && (identity["record_fruit_water"]=true)
     identity["fruit_water_model"]=fruit_water_model
@@ -687,7 +692,7 @@ function run_phase1(out;days=1461,nrays=2000,resume=false,stop_after_days=nothin
             # Solar geometry and weather vary with date. Custom drivers may only
             # reuse the same date, geometry and configuration, never another day.
             mesh_key=bytes2hex(sha256(string([(l.id,l.centre,l.major,l.minor) for l in g.leaves],optics,nrays,
-                isnothing(trace_driver) ? "" : string(date,runtime_metadata))))
+                isnothing(trace_driver) ? "" : string(date,runtime_metadata),curved_leaves ? repr(g.leaf_shape) : "")))
             # Thermal PAR energy is only retained for the active day. It must
             # come from that day's spectral trace, never a stale cache entry.
             executed=thermal_today || !haskey(trace_cache,mesh_key)
