@@ -2,6 +2,14 @@
 
 CitrusFSPM simulates the hourly development of a satsuma mandarin tree. It tracks canopy light, leaf temperature and gas exchange, fruit carbon and water balances, rind strain and frost exposure. The five Julia scenarios use weather records from Namwon, Korea, and Huangyan, China.
 
+## Updated
+
+Added to v0.0.1 on this branch:
+
+- **19 December 2026, fruit cells:** An optional module limits fruit expansion by cell number, after [De Visser et al. (2026)](https://doi.org/10.1093/jxb/erag331). Wall extensibility follows the potential rate of cell division and cell growth in place of a constant, so the fruit wall stops stretching when its cells stop growing. The cell clock starts when a flower becomes a young fruit.
+- **How to switch it on:** Set `enabled = true` under `[reproduction.fruit_cells]` in [simulation.toml](config/simulation.toml). It needs the default `--fruit-water-model elastic`. It is off by default, and the results then equal those of `main`.
+- **Limits:** The values are provisional. The expansion curve was fitted to five published fruit masses from Huangyan in 2000, and no full season has been compared with measurements yet.
+
 ## Run the 48-hour example
 
 Use **Julia 1.12.7** and a system SQLite library. From the repository root, run the following commands. The first command installs the dependencies pinned in [Manifest.toml](Manifest.toml).
