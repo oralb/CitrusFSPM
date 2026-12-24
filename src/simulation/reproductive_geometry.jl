@@ -15,10 +15,10 @@ const PETIOLE_RADIUS_M = 0.0006
 pedicel_radius(r) = max(0.0007,0.04r)  # covers both manuscript and browser geometry
 squared(v) = dot(v,v)
 
-struct BladeObstacle
+struct BladeObstacle{N}
     centre::V3
     normal::V3
-    rim::NTuple{16,V3}
+    rim::NTuple{N,V3}
     bound::Float64
     relief::Float64
 end
@@ -28,10 +28,23 @@ struct StemObstacle
     radius::Float64
 end
 
+"Each triangle of a curved blade is its own flat obstacle."
+function triangle_obstacles(mesh)
+    corners = G.vertices(mesh)
+    map(1:3:length(corners)) do i
+        rim = (V3(corners[i]),V3(corners[i+1]),V3(corners[i+2]))
+        c = sum(rim)/3
+        BladeObstacle(c,normalize(cross(rim[2]-rim[1],rim[3]-rim[1])),rim,maximum(norm(p-c) for p in rim),0.0)
+    end
+end
+
 function canopy_obstacles(geometry)
-    blades = BladeObstacle[]
+    curved = !isnothing(get(geometry,:leaf_shape,nothing)) && !isempty(geometry.leaves)
+    blades = curved ? triangle_obstacles(geometry.mesh) : BladeObstacle{16}[]
     stems = [StemObstacle(w.base,w.tip,w.radius_m) for w in geometry.wood]
     for leaf in geometry.leaves
+        push!(stems,StemObstacle(leaf.petiole_start,leaf.petiole_end,PETIOLE_RADIUS_M))
+        curved && continue
         c,a,b = leaf.centre,leaf.major,leaf.minor
         # This polygon circumscribes the smooth display ellipse and the 16 optical triangles.
         rim = ntuple(16) do i
@@ -40,7 +53,6 @@ function canopy_obstacles(geometry)
         end
         relief = 0.07norm(b)  # maximum height of the browser leaf above its plane
         push!(blades,BladeObstacle(c,normalize(cross(a,b)),rim,max(norm(a),norm(b))/cos(pi/16)+relief,relief))
-        push!(stems,StemObstacle(leaf.petiole_start,leaf.petiole_end,PETIOLE_RADIUS_M))
     end
     (;blades,stems)
 end

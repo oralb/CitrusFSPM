@@ -2,8 +2,10 @@ module AnnualGeometry
 
 using LinearAlgebra
 import PlantGeomPrimitives as G
+include("riemannian_leaf.jl")
+using .RiemannianLeaf: BladeShape, blade_shape, blade_template
 
-export build_connected_geometry, geometry_frame
+export build_connected_geometry, geometry_frame, blade_shape
 
 # Existing source-labelled nursery geometry, not new anatomical measurements.
 # research/evergreen_cycle_20261114/scenario.json, initial_geometry/new_leaf_geometry.
@@ -36,6 +38,10 @@ legacy taper unless the caller supplies `internode_weights`. Leaves require
 id,shoot_id,node_rank,area_m2,capacity; optional born_on/age_days/season are retained.
 Zero-area leaves remain absent from the optical mesh. All positive areas use
 16 equal-angle triangles with EXACT polygon area, not an ellipse approximation.
+An optional `leaf_shape` replaces that flat fan with a curved blade of the same
+paid area drawn by the Riemannian L-system in `riemannian_leaf.jl`. The leaf record
+(centre, major, minor) stays the flat reference frame in both cases, so blade
+height, width and attachment do not change with the shape.
 
 This function does not infer growth, biomass, organ birth, leaf age or hydraulics.
 The caller supplies already-paid lengths/radii/areas. Rootstock is a labelled
@@ -44,7 +50,7 @@ only: branch/fruit shading remains outside the reused radiation approximation.
 """
 function build_connected_geometry(shoots,leaves; base_z_m=0.10,
         rootstock_radius_m=0.006,leaf_polar_deg=60.,phyllotaxis_deg=135.,
-        petiole_m=LEGACY_PETIOLE_M,aspect_ratio=LEGACY_ASPECT)
+        petiole_m=LEGACY_PETIOLE_M,aspect_ratio=LEGACY_ASPECT,leaf_shape=nothing)
     basez=checked(base_z_m,"rootstock length";positive=true)
     rootr=checked(rootstock_radius_m,"rootstock radius";positive=true)
     petiole=checked(petiole_m,"petiole length";nonnegative=true)
@@ -95,6 +101,7 @@ function build_connected_geometry(shoots,leaves; base_z_m=0.10,
         end
         readyids=Set(s.id for s in ready);filter!(s->!(s.id in readyids),pending)
     end
+    blade=isnothing(leaf_shape) ? nothing : blade_template(leaf_shape,aspect).corners
     records=NamedTuple[];vertices=G.Vec{Float64}[];triangle_ids=Int[]
     for l in sort(collect(leaves);by=x->x.id)
         haskey(nodes,(l.shoot_id,l.node_rank)) || error("leaf attachment node not found")
@@ -111,8 +118,16 @@ function build_connected_geometry(shoots,leaves; base_z_m=0.10,
         major=a*direction;minor=b*tangent
         petiole_end=node.tip+petiole*direction;centre=petiole_end+major
         rim=[centre+cos(k*pi/8)*major+sin(k*pi/8)*minor for k in 0:15]
-        for k in 1:16
-            append!(vertices,(centre,rim[k],rim[k==16 ? 1 : k+1]));push!(triangle_ids,l.id)
+        if isnothing(blade)
+            for k in 1:16
+                append!(vertices,(centre,rim[k],rim[k==16 ? 1 : k+1]));push!(triangle_ids,l.id)
+            end
+        else
+            normal=cross(direction,tangent);side=sqrt(area)
+            for p in blade
+                push!(vertices,petiole_end+side*(p[1]*direction+p[2]*tangent+p[3]*normal))
+            end
+            append!(triangle_ids,fill(l.id,length(blade)÷3))
         end
         row=(id=Int(l.id),shoot_id=Int(l.shoot_id),node_rank=Int(l.node_rank),
             parent_wood_id=node.id,petiole_start=node.tip,petiole_end=petiole_end,
@@ -140,7 +155,7 @@ function build_connected_geometry(shoots,leaves; base_z_m=0.10,
         push!(gaps,norm(l.petiole_start-bywood[l.parent_wood_id].tip),norm(l.petiole_end-(l.centre-l.major)))
     end
     maximum(gaps)<=1e-12 || error("disconnected paid geometry")
-    (mesh=mesh,leaves=records,wood=wood,axes=axes,
+    (mesh=mesh,leaves=records,wood=wood,axes=axes,leaf_shape=leaf_shape,
         attachment_residual_m=maximum(gaps),total_leaf_area_m2=sum((l.area_m2 for l in records);init=0.))
 end
 

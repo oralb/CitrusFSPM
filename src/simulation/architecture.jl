@@ -116,7 +116,8 @@ function sizes_phase1(plant,meta,shoots,cfg,day)
         season=hasproperty(meta[o.id],:season) ? string(meta[o.id].season) :
             meta[o.id].born_day<0 ? "initial_proxy" : "new_flush")
         for o in plant.state.organs if o.kind==:leaf]
-    B.AnnualGeometry.build_connected_geometry(axes,leaves;
+    leaf_shape=B.AnnualGeometry.blade_shape(get(get(cfg,"phase1_architecture",Dict()),"leaf_surface",nothing))
+    B.AnnualGeometry.build_connected_geometry(axes,leaves;leaf_shape,
         rootstock_radius_m=.006sqrt(by[3].structural_c_g/meta[3].initial_B))
 end
 
