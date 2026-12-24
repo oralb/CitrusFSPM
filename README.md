@@ -2,6 +2,17 @@
 
 CitrusFSPM simulates the hourly development of a satsuma mandarin tree. It tracks canopy light, leaf temperature and gas exchange, fruit carbon and water balances, rind strain and frost exposure. The five Julia scenarios use weather records from Namwon, Korea, and Huangyan, China.
 
+## Updated
+
+Added to v0.0.1 on this branch. Both modules are off by default, and with both off the results equal those of `main`.
+
+- **24 December 2026, curved leaves:** An optional module draws folded, bent leaf blades with a Riemannian L-system, after [Godin & Boudon (2025)](https://doi.org/10.1017/qpb.2025.10014), and traces light on them in place of flat blades. Switch it on with `curved_leaves = true` or `--curved-leaves on`.
+- **24 December 2026, module switches:** Both modules are switched under `[modules]` in [simulation.toml](config/simulation.toml), or for one run with an `on|off` option.
+- **19 December 2026, fruit cells:** An optional module limits fruit expansion by cell number, after [De Visser et al. (2026)](https://doi.org/10.1093/jxb/erag331). Wall extensibility follows the potential rate of cell division and cell growth in place of a constant, so the fruit wall stops stretching when its cells stop growing. Switch it on with `fruit_cells = true` or `--fruit-cells on`.
+- **Limits:** Leaf fold and bend are assumptions, the fruit cell values are provisional, and no full season has been compared with measurements yet.
+
+[Switch the optional modules](#switch-the-optional-modules) explains both in more detail.
+
 ## Run the 48-hour example
 
 Use **Julia 1.12.7** and a system SQLite library. From the repository root, run the following commands. The first command installs the dependencies pinned in [Manifest.toml](Manifest.toml).
