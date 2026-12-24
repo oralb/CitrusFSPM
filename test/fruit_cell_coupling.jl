@@ -5,8 +5,8 @@ include("../src/simulation/run_phase1.jl")
     x=FP.load_scenario(joinpath(ROOT,"config/functional.toml");accept_assumptions=true)
     fruit=only(x.state.fruits)
     light=Dict(o.id=>300. for o in x.state.organs if o.kind==:leaf)
-    conf=TOML.parsefile(joinpath(ROOT,"config/simulation.toml"))["reproduction"]["fruit_cells"]
-    cellp=FP.SingleFruit.CellParameters(;(Symbol(k)=>v for (k,v) in conf if k ∉ ("enabled","sources","status"))...)
+    conf=TOML.parsefile(joinpath(ROOT,"config/simulation.toml"))["fruit_cells"]
+    cellp=FP.SingleFruit.CellParameters(;(Symbol(k)=>v for (k,v) in conf if k ∉ ("sources","status"))...)
     function forcing(cells)
         FP.FunctionalForcing(;temperature_C=25.,ambient_rh=.65,vpd_kpa=1.,co2_ppm=420.,pressure_kpa=101.3,
             absorbed_ppfd=light,soil_psi_mpa=-.03,fruit_bulk_modulus_mpa=8.,

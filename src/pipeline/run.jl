@@ -11,6 +11,7 @@ const PIPELINE_DIRECTORY = @__DIR__
 const REPOSITORY_DIRECTORY = normpath(joinpath(PIPELINE_DIRECTORY, "../.."))
 const MODEL_PROJECT_DIRECTORY = REPOSITORY_DIRECTORY
 include(joinpath(PIPELINE_DIRECTORY,"../results/export.jl"))
+include(joinpath(PIPELINE_DIRECTORY,"../simulation/modules.jl"))
 const EXPECTED_MANIFEST_SHA256 = "06fa8059f208307a0e14d72cabaf58832ec5507b67d15d16d8b091878f04449b"
 const NAMWON_WEATHER_SHA256 = "35663a17ed2dbdf2540be04bea1079cddfd12332a6d1bd989ada8f1009a483ec"
 const NAMWON_PRECIPITATION_SHA256 = "7c3a2d89ee7d0c0319ef70ca269218887ea8a18a927448a91e8c46190d7e7f3c"
@@ -25,6 +26,12 @@ function print_usage()
 
     julia $entrypoint [options]
 
+    Optional modules (default: [modules] in config/simulation.toml, both off)
+    --fruit-cells on|off     Fruit expansion limited by cell number (De Visser et al. 2026)
+    --curved-leaves on|off   Curved leaf blades from a Riemannian L-system (Godin & Boudon 2025)
+    --leaf-shape slight|strong  How far the curved leaves fold and bend (default slight)
+
+    Model options
     --weather PATH|2015_2025|2015_2025_precip  Hourly KST CSV or Namwon example
     --soil-water-potential PATH  Optional hourly root-zone water potential CSV (MPa)
     --soil-type NAME          Root-zone profile (volcanic-ash, non-volcanic-ash, or a key in --soil-profile)
@@ -52,7 +59,6 @@ function print_usage()
     --new-shoot-axial-fraction VALUE  Experimental new-shoot length cap fraction (default 1.0)
     --reserve-trunk-maintenance  Hold the next hourly trunk respiration cost before bud and fruit payments
     --flowering-profile high|low|reference  Prescribe potential flowering density (default high)
-    --leaf-surface off|flat|slight|strong  Leaf blade from the Riemannian L-system in config/simulation.toml (default off)
     --light-source weather-par|synthetic  Default uses PAR energy in the weather CSV
     --diffuse-fraction VALUE Required only for synthetic light
     --peak-ppfd VALUE        Synthetic maximum hourly horizontal PPFD (default 1000)
@@ -122,7 +128,7 @@ function parse_options(arguments)
         "start-date", "days", "years", "end-date",
         "start-datetime", "end-datetime", "output",
         "threads", "parallel-light", "light-backend", "gpu-workgroup-size", "latitude", "longitude", "minimum-temperature", "fruit-saturation-pressure",
-        "new-shoot-axial-fraction", "flowering-profile", "leaf-surface", "fruit-active-clock", "fruit-vmax", "fruit-clock-scale", "fruit-water-model",
+        "new-shoot-axial-fraction", "flowering-profile", "fruit-cells", "curved-leaves", "leaf-shape", "fruit-active-clock", "fruit-vmax", "fruit-clock-scale", "fruit-water-model",
         "diffuse-fraction", "peak-ppfd", "light-csv", "light-source", "par-forcing-description", "fruit-weather", "fruit-map-date", "leaf-temperature-date", "leaf-temperature-end-date", "sky-model", "sky-zenith-bands",
         "sky-azimuth-sectors", "rays", "checkpoint-days", "export-only", "thermal-weather", "fruit-cracking-csv",
         "frost-mode", "frost-organs", "frost-seed", "frost-root-profile", "frost-replay"])
@@ -174,9 +180,9 @@ function parse_options(arguments)
     resolve_flowering_profile(options)
     haskey(options, "flowering-profile") && haskey(options, "export-only") &&
         error("--flowering-profile requires a simulation; --export-only uses saved results")
-    resolve_leaf_surface(options)
-    haskey(options, "leaf-surface") && haskey(options, "export-only") &&
-        error("--leaf-surface requires a simulation; --export-only uses saved results")
+    resolve_modules(options)
+    haskey(options, "export-only") && any(k -> haskey(options, k), ("fruit-cells", "curved-leaves", "leaf-shape")) &&
+        error("Module options require a simulation; --export-only uses saved results")
     !leaf_temperature_enabled(options) && any(k -> haskey(options,k),
         ("leaf-temperature","thermal-weather","leaf-temperature-date","leaf-temperature-end-date")) &&
         error("--no-leaf-temperature conflicts with coupled leaf temperature options")
@@ -222,15 +228,31 @@ function resolve_flowering_profile(options)
     profile
 end
 
-"Return the leaf surface settings with a command-line choice applied, or nothing without one."
-function resolve_leaf_surface(options)
-    haskey(options, "leaf-surface") || return nothing
-    settings = TOML.parsefile(joinpath(PIPELINE_DIRECTORY, "../../config/simulation.toml"))["leaf_surface"]
-    choice = options["leaf-surface"]
-    choice == "off" && return merge(settings, Dict{String,Any}("enabled" => false))
-    haskey(settings["shapes"], choice) ||
-        error("--leaf-surface must be off or one of $(join(sort!(collect(keys(settings["shapes"]))), ", "))")
-    merge(settings, Dict{String,Any}("enabled" => true, "shape" => choice))
+"Optional modules after the command line: the [modules] switches and the curved leaf settings in use."
+function resolve_modules(options, settings=TOML.parsefile(joinpath(PIPELINE_DIRECTORY, "../../config/simulation.toml")))
+    switches = module_switches(settings)
+    for name in OPTIONAL_MODULES
+        option = replace(name, "_" => "-")
+        haskey(options, option) || continue
+        options[option] in ("on", "off") || error("--$option must be on or off")
+        switches[name] = options[option] == "on"
+    end
+    leaves = settings["curved_leaves"]
+    if haskey(options, "leaf-shape")
+        switches["curved_leaves"] || error("--leaf-shape needs the curved leaves; add --curved-leaves on")
+        haskey(leaves["shapes"], options["leaf-shape"]) ||
+            error("--leaf-shape must be a shape in [curved_leaves.shapes]: $(join(sort!(collect(keys(leaves["shapes"]))), ", "))")
+        leaves = merge(leaves, Dict{String,Any}("shape" => options["leaf-shape"]))
+    end
+    switches["fruit_cells"] && get(options, "fruit-water-model", "elastic") != "elastic" &&
+        error("The fruit_cells module needs --fruit-water-model elastic; use --fruit-cells off with another model")
+    Dict{String,Any}("modules" => switches, "curved_leaves" => leaves)
+end
+
+function describe_modules(chosen)
+    state(name) = chosen["modules"][name] ? "on" : "off"
+    shape = chosen["modules"]["curved_leaves"] ? " ($(chosen["curved_leaves"]["shape"]))" : ""
+    "Modules: fruit cells $(state("fruit_cells")), curved leaves $(state("curved_leaves"))$shape"
 end
 
 function resolve_gpu_workgroup_size(options)
@@ -628,8 +650,10 @@ function run_configured_simulation(options; export_viewer::Bool=true, record_lea
             "experimental paid-wood geometry; earlier radial partition; no additional NSC withdrawal or new cambial kinetics",
         "fruit_surface_equation_changed" => fruit_pressure_model != "fishman_1998"))
     runtime_options["flowering_profile"] = flowering_profile
-    leaf_surface = resolve_leaf_surface(options)
-    isnothing(leaf_surface) || (runtime_options["leaf_surface"] = leaf_surface)
+    chosen_modules = resolve_modules(options)
+    println(stderr, describe_modules(chosen_modules))
+    runtime_options["modules"] = chosen_modules["modules"]
+    chosen_modules["modules"]["curved_leaves"] && (runtime_options["leaf_shape"] = chosen_modules["curved_leaves"]["shape"])
     haskey(options,"reserve-trunk-maintenance") && (runtime_options["reserve_trunk_maintenance"]=true)
     haskey(options,"par-forcing-description") && (runtime_options["light_source"]=options["par-forcing-description"])
     if !isnothing(light_records)
@@ -750,7 +774,8 @@ function execute_pipeline(options, period, runtime_options, weather, light_days,
     effective_settings["new_shoot_axial_fraction"] = runtime_options["new_shoot_axial_fraction"]
     effective_settings["reproduction"]["flowering_profile"] = runtime_options["flowering_profile"]
     effective_settings["reproduction"]["fruit_water_model"] = runtime_options["fruit_water_model"]
-    haskey(runtime_options,"leaf_surface") && (effective_settings["leaf_surface"] = runtime_options["leaf_surface"])
+    effective_settings["modules"] = runtime_options["modules"]
+    haskey(runtime_options,"leaf_shape") && (effective_settings["curved_leaves"]["shape"] = runtime_options["leaf_shape"])
     if get(runtime_options,"reserve_trunk_maintenance",false)
         effective_settings["reproduction"]["reserve_trunk_maintenance"]=true
     end

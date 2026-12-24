@@ -13,6 +13,70 @@ structural_source = "data/plant/structure.json"
 functional_source = "config/functional.toml"
 initial_inventory = "data/plant/initial_carbon_inventory.json"
 
+# Optional modules: true switches a module on, false leaves the original model as it was.
+# The two work alone or together. For one run use --fruit-cells on|off and --curved-leaves on|off.
+[modules]
+fruit_cells = false   # fruit expansion limited by cell number; settings in [fruit_cells]
+curved_leaves = false # curved leaf blades from a Riemannian L-system; settings in [curved_leaves]
+
+# Settings of the fruit_cells module: cell-number sink limit (De Visser, Molenaar & Struik 2026,
+# J Exp Bot, Supplementary Protocol S1 eqs 14-22 and S2). It replaces the constant Fishman wall
+# extensibility with phi = f * dln(potential FW)/dt and requires fruit_water_model = "elastic".
+# Every value below is provisional.
+[fruit_cells]
+status = "provisional; not calibrated; transfer and timing assumptions listed in sources"
+# Cell clock starts at the fruit account (young-fruit transition, 25 DAFB).
+base_temperature_C = 13.0
+# Namwon 2015-2025 mean from the model's full bloom + 25 d to 25 Nov is 1876 (1598-2203). 2200 keeps the
+# cell clock below DVS 1 through the Chen et al. (2002) Huangyan 2000 Miyagawa series (fit below).
+thermal_time_to_ripe_dd = 2200.0
+reference_temperature_C = 21.0
+# Remaining division after 25 DAFB; peel division stops 20-40 DAFB (Kuraoka et al. 1975),
+# Stage I ends a little over two months after anthesis (Agusti et al. 2026). Fold is a placeholder.
+division_fold = 1.5
+division_b = 60.0
+division_c = 0.03
+division_d = 1.23
+division_q10 = 1.60
+# Fitted (grid, log-RMSE 0.014) to the five Chen et al. (2002) whole-fruit fresh masses, Huangyan 2000,
+# Jul 30 to Nov 4 (40.5 to 133.7 g), assuming full bloom on 8 May and that those fruit grew near potential.
+# Ripening thermal time and the inflection trade off; points before Jul 30 are absent, so early growth is unconstrained.
+expansion_fold = 73.9
+expansion_b = 5.0
+expansion_c = 0.70
+expansion_d = 2.31
+expansion_q10 = 3.97
+# S2 scales phi by 1.8 per MPa (Tune_fi_cell), i.e. 0.18 per bar.
+extensibility_scale_per_bar = 0.18
+sources = ["De Visser et al. 2026 doi:10.1093/jxb/erag331 S1-S2 (Cappricia Q10, d values)", "Kuraoka et al. 1975 doi:10.2503/jjshs.44.7", "Nii & Coombe 1988 doi:10.2503/jjshs.56.375", "Agusti et al. 2026 doi:10.3390/horticulturae12010018", "Abdel-Sattar et al. 2024 Horticulturae (13 C base)", "Chen et al. 2002 Miyagawa-wase whole-fruit series as digitized in the CitrusFSPM evidence (Huangyan 2000)"]
+
+# Settings of the curved_leaves module: blades drawn by a Riemannian L-system (Godin & Boudon
+# 2025, Quant Plant Biol 6:e38, doi:10.1017/qpb.2025.10014). Only the ray-traced blade changes.
+# Leaf area, width used for the boundary layer, petiole and mean leaf direction stay the same.
+[curved_leaves]
+shape = "slight" # slight or strong; for one run use --leaf-shape
+status = "assumed shapes for sensitivity tests; no citrus measurement of fold, bend or ripple was found"
+ripple_waves = 3.0
+fold_width_ratio = 0.05
+rim_subdivisions = 2
+lateral_segments = 2
+
+[curved_leaves.shapes.slight]
+fold_deg = 10.0
+bend_deg = 30.0
+ripple_ratio = 0.1
+
+[curved_leaves.shapes.strong]
+fold_deg = 25.0
+bend_deg = 70.0
+ripple_ratio = 0.2
+
+# Check only: the same program without curvature. It separates the effect of more triangles from that of shape.
+[curved_leaves.shapes.flat_check]
+fold_deg = 0.0
+bend_deg = 0.0
+ripple_ratio = 0.0
+
 [environment]
 environmental_minimum_C = 13.0 # P079 user-approved hourly facility heating setpoint; not a fruit coefficient or outdoor claim
 diurnal_temperature_amplitude_C = 4.0 # half of previous20..28 daily range
@@ -24,35 +88,6 @@ soil_psi_mpa = -0.03
 temperature_extrapolation = true
 sky = "previous synthetic06..18h direct sine sky, not observed annual weather"
 peak_horizontal_ppfd = 1000.0
-
-# Optional curved leaf blades drawn by a Riemannian L-system (Godin & Boudon 2025,
-# Quant Plant Biol 6:e38, doi:10.1017/qpb.2025.10014). Disabled by default: leaves stay
-# the flat 16-triangle fan. Only the ray-traced blade changes. Leaf area, width used
-# for the boundary layer, petiole and mean leaf direction stay the same.
-[leaf_surface]
-enabled = false
-shape = "slight"
-status = "assumed shapes for sensitivity tests; no citrus measurement of fold, bend or ripple was found"
-ripple_waves = 3.0
-fold_width_ratio = 0.05
-rim_subdivisions = 2
-lateral_segments = 2
-
-# The same program on a flat surface. It separates the effect of more triangles from that of shape.
-[leaf_surface.shapes.flat]
-fold_deg = 0.0
-bend_deg = 0.0
-ripple_ratio = 0.0
-
-[leaf_surface.shapes.slight]
-fold_deg = 10.0
-bend_deg = 30.0
-ripple_ratio = 0.1
-
-[leaf_surface.shapes.strong]
-fold_deg = 25.0
-bend_deg = 70.0
-ripple_ratio = 0.2
 
 [numerics]
 max_step_h = 0.08333333333333333
@@ -87,35 +122,3 @@ new_fruit_age_role = "Retain existing numerical Fishman elapsed origin0 at initi
 all_committed_flowers_become_fruit = false
 natural_drop = false # No fitted background physiological-drop probability.
 endogenous_alternate_bearing = false
-
-# Optional cell-number sink limit (De Visser, Molenaar & Struik 2026, J Exp Bot,
-# Supplementary Protocol S1 eqs 14-22 and S2). Disabled by default. When enabled
-# it replaces the constant Fishman wall extensibility with phi = f * dln(potential FW)/dt
-# and requires fruit_water_model = "elastic". Every value below is provisional.
-[reproduction.fruit_cells]
-enabled = false
-status = "provisional; not calibrated; transfer and timing assumptions listed in sources"
-# Cell clock starts at the fruit account (young-fruit transition, 25 DAFB).
-base_temperature_C = 13.0
-# Namwon 2015-2025 mean from the model's full bloom + 25 d to 25 Nov is 1876 (1598-2203). 2200 keeps the
-# cell clock below DVS 1 through the Chen et al. (2002) Huangyan 2000 Miyagawa series (fit below).
-thermal_time_to_ripe_dd = 2200.0
-reference_temperature_C = 21.0
-# Remaining division after 25 DAFB; peel division stops 20-40 DAFB (Kuraoka et al. 1975),
-# Stage I ends a little over two months after anthesis (Agusti et al. 2026). Fold is a placeholder.
-division_fold = 1.5
-division_b = 60.0
-division_c = 0.03
-division_d = 1.23
-division_q10 = 1.60
-# Fitted (grid, log-RMSE 0.014) to the five Chen et al. (2002) whole-fruit fresh masses, Huangyan 2000,
-# Jul 30 to Nov 4 (40.5 to 133.7 g), assuming full bloom on 8 May and that those fruit grew near potential.
-# Ripening thermal time and the inflection trade off; points before Jul 30 are absent, so early growth is unconstrained.
-expansion_fold = 73.9
-expansion_b = 5.0
-expansion_c = 0.70
-expansion_d = 2.31
-expansion_q10 = 3.97
-# S2 scales phi by 1.8 per MPa (Tune_fi_cell), i.e. 0.18 per bar.
-extensibility_scale_per_bar = 0.18
-sources = ["De Visser et al. 2026 doi:10.1093/jxb/erag331 S1-S2 (Cappricia Q10, d values)", "Kuraoka et al. 1975 doi:10.2503/jjshs.44.7", "Nii & Coombe 1988 doi:10.2503/jjshs.56.375", "Agusti et al. 2026 doi:10.3390/horticulturae12010018", "Abdel-Sattar et al. 2024 Horticulturae (13 C base)", "Chen et al. 2002 Miyagawa-wase whole-fruit series as digitized in the CitrusFSPM evidence (Huangyan 2000)"]

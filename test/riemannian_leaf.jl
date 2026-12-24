@@ -7,8 +7,8 @@ const AG=NurseryModel.AnnualGeometry
 const RL=AG.RiemannianLeaf
 const G=AG.G
 const RG=Phase1ReproductiveGeometry
-const TABLE=TOML.parsefile(joinpath(@__DIR__,"../config/simulation.toml"))["leaf_surface"]
-named(shape;extra...)=AG.blade_shape(merge(TABLE,Dict("enabled"=>true,"shape"=>shape),Dict(string(k)=>v for (k,v) in extra)))
+const TABLE=TOML.parsefile(joinpath(@__DIR__,"../config/simulation.toml"))["curved_leaves"]
+named(shape;extra...)=AG.blade_shape(merge(TABLE,Dict("shape"=>shape),Dict(string(k)=>v for (k,v) in extra)))
 
 # Sphere of radius R as a test surface with known geodesics (great circles).
 struct Sphere;R::Float64;end
@@ -50,13 +50,13 @@ mesh_area(p)=sum(norm(cross(p[i+1]-p[i],p[i+2]-p[i])) for i in 1:3:length(p))/2
 up(p)=sum(cross(p[i+1]-p[i],p[i+2]-p[i]) for i in 1:3:length(p))/2
 
 @testset "The same program on a flat surface is the existing leaf" begin
-    @test isnothing(AG.blade_shape(TABLE)) && isnothing(AG.blade_shape(nothing))
+    @test isnothing(AG.blade_shape(nothing))
     @test length(corners(fan,101))==48
-    flat=AG.build_connected_geometry(shoots,leaves;leaf_shape=named("flat"))
+    flat=AG.build_connected_geometry(shoots,leaves;leaf_shape=named("flat_check"))
     @test flat.leaves==fan.leaves
     for l in fan.leaves
         old=corners(fan,l.id);new=corners(flat,l.id)
-        @test length(new)==3RL.triangles_per_leaf(named("flat"))
+        @test length(new)==3RL.triangles_per_leaf(named("flat_check"))
         rim=unique(old[k] for k in 2:3:48)
         @test all(p->minimum(norm(p-q) for q in new)<1e-12,rim)
         @test mesh_area(new)≈l.area_m2
@@ -85,7 +85,7 @@ end
         end
     end
     lift(name)=maximum(q[3] for q in RL.blade_template(named(name),AG.LEGACY_ASPECT).corners)
-    @test 0==lift("flat")<lift("slight")<lift("strong")
+    @test 0==lift("flat_check")<lift("slight")<lift("strong")
     # Geodesics on a doubly curved blade no longer enclose the flat area.
     @test abs(RL.blade_template(named("strong"),AG.LEGACY_ASPECT).surface_to_flat_area-1)>.01
 end

@@ -43,11 +43,31 @@ Run `julia run.jl list` to see the available scenarios. A named scenario uses it
 
 Remove the final check or preparation flag to start the simulation. Some long scenarios write only the database after verification. Use `julia run.jl viewer path/to/results.sqlite` to generate a reader later.
 
+## Switch the optional modules
+
+Two modules extend the original model. Both are off by default, and with both off the results equal those of the original model. Each works alone or together with the other.
+
+| Module | What it changes | In [simulation.toml](config/simulation.toml) | For one run |
+|---|---|---|---|
+| Fruit cells | Cell number limits fruit expansion ([De Visser et al. 2026](https://doi.org/10.1093/jxb/erag331)) | `fruit_cells = true` | `--fruit-cells on` |
+| Curved leaves | A Riemannian L-system draws folded, bent blades in place of flat ones ([Godin & Boudon 2025](https://doi.org/10.1017/qpb.2025.10014)) | `curved_leaves = true` | `--curved-leaves on` |
+
+Set the switches under `[modules]` in the settings file. A run option overrides the file for that run, and `off` switches a module off again. The next command runs both modules for two days.
+
+```sh
+julia run.jl run --start-date 2015-03-01 --days 2 --fruit-cells on --curved-leaves on
+```
+
+Each run prints which modules are on and stores the choice with its results.
+
+- Curved leaves use the `slight` shape. Add `--leaf-shape strong` for a deeper fold and bend. Leaf area stays the same, and the viewer keeps drawing its own leaf shape. A run with curved leaves takes about three times as long.
+- Fruit cells act only after a tree has set fruit, and need the default `--fruit-water-model elastic`.
+- The values in `[fruit_cells]` and `[curved_leaves]` are provisional. Fold and bend are assumptions, not citrus measurements.
+
 ## Configure and verify the model
 
 - Run `julia run.jl options` for the available settings. Use `julia run.jl run` followed by model options to create a timestamped output directory. For an explicit output directory or to resume an incomplete run, pass the model flags directly to `julia run.jl`.
 - Edit [TOML settings](config/). Plant and optical data are in [data](data/). The [parameter ledger](evidence/parameter_ledger.json) identifies sources and assumptions.
-- Leaves are flat 16-triangle blades by default. `--leaf-surface slight` or `strong` replaces them with curved blades whose veins follow geodesics of a curved surface (a Riemannian L-system, [Godin & Boudon 2025](https://doi.org/10.1017/qpb.2025.10014)); `flat` runs the same program without curvature. Leaf area stays the same. Fold, bend and ripple in [simulation.toml](config/simulation.toml) are assumptions, not citrus measurements, and the viewer keeps drawing its own leaf shape.
 - The default example uses the CPU. For GPU ray tracing, instantiate the matching [Metal](environments/metal/) or [CUDA](environments/cuda/) project with Julia 1.12.7 and select the backend with `--light-backend` in a custom run.
 - Run `julia run.jl test` for numerical and integration checks. Run `julia --project=. tools/data/verify_inputs.jl` to verify the input files. These checks do not establish biological validity.
 - To use the package from Julia, start `julia --project=.` and enter `using CitrusFSPM`. Call `CitrusFSPM.run_canopy(["--help"])` to list model options.

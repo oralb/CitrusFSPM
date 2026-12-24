@@ -27,6 +27,7 @@ const FP=Baseline.FunctionalPlant
 include("organ_development.jl")
 include("../results/hourly.jl")
 include("../components/FruitAppearance/FruitAppearance.jl")
+isdefined(@__MODULE__,:OPTIONAL_MODULES) || include("modules.jl")
 const PEEL_PROFILE=FruitAppearance.load_colour_profile(joinpath(@__DIR__,"../../config/aoshima_dafb.toml")).curve
 const BUD_PROFILE_PATH=joinpath(@__DIR__,"../../config/floral_development.toml")
 const SETTINGS=TOML.parsefile(joinpath(@__DIR__, "../../config/simulation.toml"))
@@ -199,14 +200,14 @@ function run_phase1(out;days=1461,nrays=2000,resume=false,stop_after_days=nothin
     fruit_water_model in ("elastic","fishman") || error("Unknown fruit water model: $fruit_water_model")
     regs=Dict(x["id"]=>x["value"] for x in TOML.parsefile(joinpath(ROOT,"config/parameters.toml"))["parameter"])
     fruit_bulk_modulus_mpa=fruit_water_model=="elastic" ? regs["fruit_bulk_modulus"] : nothing
-    # Optional cell-number sink limit (De Visser et al. 2026 S1 eqs 14-22).
-    # Absent [reproduction.fruit_cells] keeps the constant Fishman extensibility.
-    cell_config=get(rconf,"fruit_cells",nothing)
-    fruit_cell_parameters=if isnothing(cell_config) || !get(cell_config,"enabled",false)
+    # Optional module fruit_cells: cell-number sink limit (De Visser et al. 2026 S1 eqs 14-22).
+    # While it is off, the constant Fishman extensibility applies.
+    cell_config=module_settings(settings,"fruit_cells")
+    fruit_cell_parameters=if isnothing(cell_config)
         nothing
     else
-        isnothing(fruit_bulk_modulus_mpa) && error("The cell-number sink limit requires fruit_water_model = \"elastic\"")
-        FP.SingleFruit.CellParameters(;(Symbol(k)=>v for (k,v) in cell_config if k ∉ ("enabled","sources","status"))...)
+        isnothing(fruit_bulk_modulus_mpa) && error("The fruit_cells module requires fruit_water_model = \"elastic\"")
+        FP.SingleFruit.CellParameters(;(Symbol(k)=>v for (k,v) in cell_config if k ∉ ("sources","status"))...)
     end
     clock_mode=Symbol(get(settings["environment"],"fruit_active_clock","fishman"))
     clock_scale=get(settings["environment"],"fruit_clock_scale",nothing)
@@ -238,10 +239,11 @@ function run_phase1(out;days=1461,nrays=2000,resume=false,stop_after_days=nothin
         delete!(cfg["branching"],legacy_key)
     end
     axial_fraction!=1 && (cfg["phase1_architecture"]["new_shoot_axial_fraction"]=Float64(axial_fraction))
-    # Optional curved blades from the Riemannian L-system. Without them the leaf stays the flat 16-triangle fan.
-    leaf_surface=get(settings,"leaf_surface",nothing)
-    curved_leaves=!isnothing(blade_shape(leaf_surface))
-    curved_leaves && (cfg["phase1_architecture"]["leaf_surface"]=leaf_surface)
+    # Optional module curved_leaves: blades from the Riemannian L-system.
+    # While it is off, the leaf stays the flat 16-triangle fan.
+    leaf_config=module_settings(settings,"curved_leaves")
+    curved_leaves=!isnothing(leaf_config)
+    curved_leaves && (cfg["phase1_architecture"]["curved_leaves"]=leaf_config)
     if !isnothing(start_date)
         cfg["scope"]["start_date"]=string(start_date)
         cfg["scope"]["end_date"]=string(start_date+Day(days))
@@ -274,7 +276,7 @@ function run_phase1(out;days=1461,nrays=2000,resume=false,stop_after_days=nothin
     identity=source_identity(ROOT,source_paths;
         days=days,nrays=nrays,start_hour=start_hour,end_hour=end_hour,hourly_window=window_mode)
     synthetic_parallel_bands && (identity["synthetic_parallel_bands"]=true)
-    curved_leaves && (identity["leaf_surface"]=leaf_surface)
+    curved_leaves && (identity["curved_leaves"]=leaf_config)
     resume || record_source_inputs(joinpath(out,"source_inputs.json"),ROOT,identity["source_sha256"])
     record_fruit_water && (identity["record_fruit_water"]=true)
     identity["fruit_water_model"]=fruit_water_model

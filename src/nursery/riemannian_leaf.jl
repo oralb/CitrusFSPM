@@ -53,14 +53,13 @@ Base.@kwdef struct BladeShape
 end
 triangles_per_leaf(s::BladeShape)=2*(2*(8*s.rim_subdivisions-1)*s.lateral_segments)
 
-"Read the named shape from a `[leaf_surface]` settings table; `nothing` when disabled."
+"Read the named shape from a `[curved_leaves]` settings table; `nothing` without one."
 function blade_shape(table)
     isnothing(table) && return nothing
-    get(table,"enabled",false) || return nothing
     name=table["shape"]
     shapes=table["shapes"]
-    haskey(shapes,name) || throw(ArgumentError("unknown leaf surface shape: $name"))
-    common=Dict(Symbol(k)=>v for (k,v) in table if k ∉ ("enabled","shape","shapes","status","sources"))
+    haskey(shapes,name) || throw(ArgumentError("unknown curved leaf shape: $name"))
+    common=Dict(Symbol(k)=>v for (k,v) in table if k ∉ ("shape","shapes","status","sources"))
     BladeShape(;merge(common,Dict(Symbol(k)=>v for (k,v) in shapes[name]))...)
 end
 

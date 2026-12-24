@@ -129,6 +129,11 @@ end
     @test paid.ledger.litter_c_g==0 && paid.ledger.transferred_ovary_c_g≈ovary
     @test paid.ledger.paid_soluble_c_g≈cfg["young_fruit_dry_g"]*paid.plant.parameters.fruit_carbon_fraction-ovary
     @test abs(paid.ledger.carbon_residual_g)<1e-10 && abs(paid.ledger.water_residual_g)<1e-10
+    # The cell clock starts with the fruit, and only when the fruit_cells module asks for it.
+    clocked=R.commit_fruit_transition(FP,plant_at(opening+Day(27),1.),r;kwargs...,start_cell_clock=true)
+    @test isnothing(only(paid.plant.state.fruits).cells)
+    cells=only(clocked.plant.state.fruits).cells
+    @test cells.dvs==0 && cells.initial_fresh_mass_g≈cfg["young_fruit_dry_g"]+cfg["young_fruit_water_g"]
     current=paid.reproduction;last=current.flowers[2_000_002]
     amount_before=R.total_carbon_stock(FP,paid.plant,current)
     dropped=R.expire_unfunded!(current,last,opening+Day(28),paid.plant.state.time_h+24)
