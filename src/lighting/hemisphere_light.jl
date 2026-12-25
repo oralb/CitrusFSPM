@@ -243,9 +243,12 @@ end
 # Every band owns fresh VPL materials, an acceleration structure and Xoshiro RNG
 # through this safe adapter. Workers only read the input mesh/optics. Results
 # are stored by sorted band index and reduced afterwards in that same order.
-function trace_bands(C,mesh,bands;seed,maxiter,pkill,parallel_bands,gpu_tracer=nothing,source_details=true)
+function trace_bands(C,mesh,bands;seed,maxiter,pkill,parallel_bands,gpu_tracer=nothing,source_details=true,tree_scene=nothing)
     ordered,total = C._spectral_par_contract(bands)
-    results = if isnothing(gpu_tracer)
+    results = if !isnothing(tree_scene)
+        # Optional module whole_tree_light: the same rays meet branches, fruit and soil too.
+        tree_scene(C,mesh,ordered;seed,maxiter,pkill,parallel_bands,gpu_tracer)
+    elseif isnothing(gpu_tracer)
         trace_cpu_bands(C,mesh,ordered;seed,maxiter,pkill,parallel_bands)
     else
         gpu_tracer(C,mesh,ordered;seed,maxiter,pkill,source_details)
@@ -311,7 +314,7 @@ function trace_hour_hemisphere(C,mesh::G.Mesh,optical_bands,date::Date,hour::Rea
         sky_patches::Tuple{Integer,Integer}=(3,8),sky_model::Symbol=:uniform_radiance,
         direct_rays_per_band::Integer=2000,diffuse_rays_per_band::Integer=2000,
         seed::Integer=20261115,maxiter::Integer=16,pkill::Real=.2,parallel_bands::Bool=false,
-        gpu_tracer=nothing,source_details::Bool=true)
+        gpu_tracer=nothing,source_details::Bool=true,tree_scene=nothing)
     isempty(strip(forcing_provenance)) && throw(ArgumentError("forcing_provenance is required"))
     seed>=0 || throw(ArgumentError("seed must be nonnegative"))
     maxiter>=1 || throw(ArgumentError("maxiter must be positive"))
@@ -332,7 +335,7 @@ function trace_hour_hemisphere(C,mesh::G.Mesh,optical_bands,date::Date,hour::Rea
     # seeds then use the inherited SHA-based ID/bounds rule, never thread IDs.
     time_key = repr(("hemisphere-hour-v1",seed,string(date),Float64(hour)))
     hour_seed = Int(parse(UInt32,bytes2hex(sha256(time_key))[1:8];base=16))
-    traced = trace_bands(C,mesh,bands;seed=hour_seed,maxiter,pkill,parallel_bands,gpu_tracer,source_details)
+    traced = trace_bands(C,mesh,bands;seed=hour_seed,maxiter,pkill,parallel_bands,gpu_tracer,source_details,tree_scene)
     input_hash = bytes2hex(sha256(repr((time_key,latitude_deg,longitude_deg,timezone_hours,
         sky_patches,sky_model,forcing_provenance,[b.input_sha256 for b in traced.band_budgets]))))
     emitted = sum(b.emitted_umol_s for b in traced.band_budgets)
@@ -361,8 +364,8 @@ end
 Bridge to the existing paid-geometry object (`g.mesh`, `g.leaves`) and existing
 source-optics case dictionary (`optics["bands"]`). This convenience bridge uses
 the inherited equal-photon-per-band spectrum unless explicit `photon_fractions`
-are supplied. It changes no optical coefficients. This bridge is leaf-only;
-use trace_hour_hemisphere with explicit all-organ optics for obstacles.
+are supplied. It changes no optical coefficients. This bridge is leaf-only
+unless `tree_scene` supplies the surfaces of the optional module whole_tree_light.
 
 Return `(anchors, budgets)`: anchors[0:23] contain ACTUAL absorbed PPFD, without
 legacy incident-light normalization or interpolation. The default solar samples
@@ -380,7 +383,7 @@ function trace_day_hemisphere(C,g,optics,nrays::Integer,day::Integer,date::Date;
         sky_patches::Tuple{Integer,Integer}=(3,8),sky_model::Symbol=:uniform_radiance,
         diffuse_rays_per_band::Integer=nrays,photon_fractions=nothing,
         parallel_bands::Bool=false,seed::Integer=20261115,maxiter::Integer=16,pkill::Real=.2,
-        gpu_tracer=nothing,on_trace_hour=nothing,on_par_trace=nothing)
+        gpu_tracer=nothing,on_trace_hour=nothing,on_par_trace=nothing,tree_scene=nothing)
     isempty(strip(forcing_provenance)) && throw(ArgumentError("forcing_provenance is required"))
     seed>=0 || throw(ArgumentError("seed must be nonnegative"))
     maxiter>=1 || throw(ArgumentError("maxiter must be positive"))
@@ -440,7 +443,7 @@ function trace_day_hemisphere(C,g,optics,nrays::Integer,day::Integer,date::Date;
         end
         result = trace_hour_hemisphere(C,g.mesh,optical_bands,date,solar_hour;latitude_deg,longitude_deg,timezone_hours,
             horizontal_ppfd=incident,diffuse_fraction=fraction,forcing_provenance,sky_patches,sky_model,
-            direct_rays_per_band=nrays,diffuse_rays_per_band,parallel_bands,seed,maxiter,pkill,gpu_tracer,source_details=false)
+            direct_rays_per_band=nrays,diffuse_rays_per_band,parallel_bands,seed,maxiter,pkill,gpu_tracer,source_details=false,tree_scene)
         isnothing(on_par_trace) || on_par_trace(hour,result)
         anchors[hour] = Dict(id=>result.absorbed_ppfd[i] for (i,id) in enumerate(result.leaf_ids))
         for b in result.band_budgets

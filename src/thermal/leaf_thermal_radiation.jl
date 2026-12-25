@@ -20,7 +20,7 @@ The caller must supply the actual modeled spectral coverage and forcing.
 function absorbed_nir_energy_by_leaf(C, light, mesh, nir_bands, date, local_hour;
         latitude_deg, longitude_deg, timezone_hours=9., sky_patches=(4, 12),
         sky_model=:uniform_radiance, direct_rays_per_band=2000, diffuse_rays_per_band=2000,
-        seed=20261115, maxiter=16, pkill=.2, gpu_tracer=nothing)
+        seed=20261115, maxiter=16, pkill=.2, gpu_tracer=nothing, tree_scene=nothing, on_nir_trace=nothing)
     isempty(nir_bands) && throw(ArgumentError("Explicit NIR bands are required"))
     time_key = repr(("hemisphere-nir-hour-v1", seed, date, local_hour))
     hour_seed = Int(parse(UInt32, bytes2hex(sha256(time_key))[1:8]; base=16))
@@ -45,9 +45,12 @@ function absorbed_nir_energy_by_leaf(C, light, mesh, nir_bands, date, local_hour
     all(previous.wavelength_max_nm <= next.wavelength_min_nm
         for (previous, next) in zip(transport_bands, Iterators.drop(transport_bands, 1))) ||
         throw(ArgumentError("NIR bands must not overlap"))
-    traced = isnothing(gpu_tracer) ?
+    traced = !isnothing(tree_scene) ?
+        tree_scene(C, mesh, transport_bands; seed=hour_seed, maxiter, pkill, gpu_tracer) :
+        isnothing(gpu_tracer) ?
         light.trace_cpu_bands(C, mesh, transport_bands; seed=hour_seed, maxiter, pkill, parallel_bands=false) :
         gpu_tracer(C, mesh, transport_bands; seed=hour_seed, maxiter, pkill, source_details=false)
+    isnothing(on_nir_trace) || on_nir_trace(traced)
     leaf_ids = first(traced).result.leaf_ids
     total_absorbed = zeros(Float64, length(leaf_ids))
     for band in traced

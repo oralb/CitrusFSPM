@@ -4,14 +4,15 @@ CitrusFSPM simulates the hourly development of a satsuma mandarin tree. It track
 
 ## Updated
 
-Added to v0.0.1 on this branch. Both modules are off by default, and with both off the results equal those of `main`.
+Added to v0.0.1 on this branch. All three modules are off by default, and with all of them off the results equal those of `main`.
 
+- **25 December 2026, whole-tree light:** An optional module traces rays through branches, petioles, fruit and soil as well as leaves, so light scattered by one surface reaches the others. Soil reflectance is 0.15 for wet and 0.25 for dry soil, taken from an apple orchard study (De Melo-Abreu, Snyder & Ribeiro 2002, Acta Hort. 584:73-80). Switch it on with `whole_tree_light = true` or `--whole-tree-light on`.
 - **24 December 2026, curved leaves:** An optional module draws folded, bent leaf blades with a Riemannian L-system, after [Godin & Boudon (2025)](https://doi.org/10.1017/qpb.2025.10014), and traces light on them in place of flat blades. Switch it on with `curved_leaves = true` or `--curved-leaves on`.
-- **24 December 2026, module switches:** Both modules are switched under `[modules]` in [simulation.toml](config/simulation.toml), or for one run with an `on|off` option.
+- **24 December 2026, module switches:** The modules are switched under `[modules]` in [simulation.toml](config/simulation.toml), or for one run with an `on|off` option.
 - **19 December 2026, fruit cells:** An optional module limits fruit expansion by cell number, after [De Visser et al. (2026)](https://doi.org/10.1093/jxb/erag331). Wall extensibility follows the potential rate of cell division and cell growth in place of a constant, so the fruit wall stops stretching when its cells stop growing. Switch it on with `fruit_cells = true` or `--fruit-cells on`.
-- **Limits:** Leaf fold and bend are assumptions, the fruit cell values are provisional, and no full season has been compared with measurements yet.
+- **Limits:** Leaf fold and bend are assumptions, the fruit cell values are provisional, the soil and bark reflectances are not from citrus orchards, and no full season has been compared with measurements yet.
 
-[Switch the optional modules](#switch-the-optional-modules) explains both in more detail.
+[Switch the optional modules](#switch-the-optional-modules) explains them in more detail.
 
 ## Run the 48-hour example
 
@@ -56,14 +57,15 @@ Remove the final check or preparation flag to start the simulation. Some long sc
 
 ## Switch the optional modules
 
-Two modules extend the original model. Both are off by default, and with both off the results equal those of the original model. Each works alone or together with the other.
+Three modules extend the original model. All are off by default, and with all of them off the results equal those of the original model. Each works alone or together with the others.
 
 | Module | What it changes | In [simulation.toml](config/simulation.toml) | For one run |
 |---|---|---|---|
 | Fruit cells | Cell number limits fruit expansion ([De Visser et al. 2026](https://doi.org/10.1093/jxb/erag331)) | `fruit_cells = true` | `--fruit-cells on` |
 | Curved leaves | A Riemannian L-system draws folded, bent blades in place of flat ones ([Godin & Boudon 2025](https://doi.org/10.1017/qpb.2025.10014)) | `curved_leaves = true` | `--curved-leaves on` |
+| Whole-tree light | Branches, petioles, fruit and soil are ray traced together with the leaves | `whole_tree_light = true` | `--whole-tree-light on` |
 
-Set the switches under `[modules]` in the settings file. A run option overrides the file for that run, and `off` switches a module off again. The next command runs both modules for two days.
+Set the switches under `[modules]` in the settings file. A run option overrides the file for that run, and `off` switches a module off again. The next command runs two modules for two days.
 
 ```sh
 julia run.jl run --start-date 2015-03-01 --days 2 --fruit-cells on --curved-leaves on
@@ -73,6 +75,8 @@ Each run prints which modules are on and stores the choice with its results.
 
 - Curved leaves use the `slight` shape. Add `--leaf-shape strong` for a deeper fold and bend. Leaf area stays the same, and the viewer keeps drawing its own leaf shape. A run with curved leaves takes about three times as long.
 - Fruit cells act only after a tree has set fruit, and need the default `--fruit-water-model elastic`.
+- Whole-tree light uses wet soil. Add `--soil-surface dry` for dry soil. The choice holds for the whole run and does not follow the soil water balance. The module needs leaf temperature, which is on by default. It has been run on the CPU only.
+- Soil reflectance comes from an apple orchard study, for total solar radiation (De Melo-Abreu, Snyder & Ribeiro 2002). Bark reflectance is the tree stem value of the land model CLM5. Fruit keeps the reflectance of its heat balance, 0.63, which is not specific to green fruit. Set them in `[whole_tree_light]` and [orange_fruit_thermal.toml](config/orange_fruit_thermal.toml) when you have measurements.
 - The values in `[fruit_cells]` and `[curved_leaves]` are provisional. Fold and bend are assumptions, not citrus measurements.
 
 ## Configure and verify the model

@@ -30,7 +30,7 @@ function surface_grid(nlat=3,nlon=8)
     # Hemisphere quadrature, with separate normalization against unobstructed
     # sky/ground view factors on each surface. Directions also feed VPL rays.
     dirs=[V3(sqrt(1-z*z)*sin(a),sqrt(1-z*z)*cos(a),z) for z in (-.75,-.25,.25,.75) for a in (.5:1:7.5).*(2pi/8)]
-    (;n,w,edges,dirs)
+    (;n,w,edges,dirs,nlat,nlon)
 end
 
 driver(path::AbstractString; options...) = driver(read_weather(path); options...)
@@ -117,7 +117,9 @@ function day_scene(g,repro,sites,fruits,grid)
     (;acc,patches)
 end
 sat_density(C)=saturation_vapour_pressure_bar(C+273.15;model=:ashrae_hyland_wexler)*1e5/(RV*(C+273.15))
-function physics(f,old,env,scene,ctx,stamp,air,rh,substeps)
+# `traced_W` is the shortwave energy absorbed by each heat cell in the optional module
+# whole_tree_light. It replaces the visibility estimate, including the ground term up_sw.
+function physics(f,old,env,scene,ctx,stamp,air,rh,substeps;traced_W=nothing)
     grid=ctx.grid;p=ctx.p;n=length(grid.n);rr=scene.patches[f.id];sun=ctx.solar(stamp)
     direction=V3(sun...);cosine=max.(0.,dot.(grid.n,Ref(direction)))
     normbeam=dot(grid.w,cosine)
@@ -127,6 +129,7 @@ function physics(f,old,env,scene,ctx,stamp,air,rh,substeps)
     visibility=[c>0 && dni>0 && open_ray(o,direction,scene.acc,rr.neighbors) for (c,o) in zip(cosine,rr.origins)]
     direct=dni.*cosine.*visibility
     incoming=direct+rr.sky.*env.diffuse_W_m2+rr.ground.*env.up_sw_W_m2
+    isnothing(traced_W) || (incoming=traced_W./((1-p["shortwave_reflectance"])*radius_m(f)^2 .*grid.w))
     lw=rr.sky.*env.down_lw_W_m2+rr.ground.*env.up_lw_W_m2+(1 .-rr.sky.-rr.ground).*(SIGMA*(air+273.15)^4)
     mass=(f.state.water_g+f.state.dry_mass_g)/1000;r=radius_m(f);fraction=peel_fraction(ctx.peel,Date(stamp))
     vskin=fraction/p["rind_density"];vcore=(1-fraction)/p["pulp_density"]

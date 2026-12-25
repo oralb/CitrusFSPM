@@ -12,7 +12,7 @@ using .CitrusLeafTemperatureDiagnostic: absorbed_par_energy_by_leaf
 using .CitrusThermalCache: prepare_thermal_leaf_exchange, thermal_leaf_exchange
 using .LeafThermalRadiation: absorbed_nir_energy_by_leaf, open_sky_longwave
 
-export absorbed_par_energy_by_leaf, prepare_hour, accepted_leaf_rows, source_paths,
+export absorbed_par_energy_by_leaf, prepare_hour, whole_tree_nir, accepted_leaf_rows, source_paths,
     LEAF_OUTPUT_FIELDS, RADIATION_OUTPUT_FIELDS
 
 const LEAF_OUTPUT_FIELDS = (:timestamp_kst, :leaf_id, :leaf_temperature_C, :air_temperature_C,
@@ -45,7 +45,7 @@ function sensible_conductance(leaf_temperature_C, air_temperature_C, pressure_kp
 end
 
 function trace_nir(inputs, geometry, partition, timestamp, solar_sample_hour; latitude_deg, longitude_deg,
-        sky_patches, sky_model, rays, gpu_tracer)
+        sky_patches, sky_model, rays, gpu_tracer, tree_scene=nothing, on_nir_trace=nothing)
     # Avoid the mesh and spectral setup at night or for an empty canopy.
     if isempty(geometry.leaves) || iszero(partition.total_nonpar_W_m2)
         return Dict(leaf.id => 0. for leaf in geometry.leaves)
@@ -60,7 +60,19 @@ function trace_nir(inputs, geometry, partition, timestamp, solar_sample_hour; la
     end
     return absorbed_nir_energy_by_leaf(C, HemisphereLight, geometry.mesh, bands, Date(timestamp), solar_sample_hour;
         latitude_deg, longitude_deg, sky_patches, sky_model, direct_rays_per_band=rays,
-        diffuse_rays_per_band=rays, gpu_tracer)
+        diffuse_rays_per_band=rays, gpu_tracer, tree_scene, on_nir_trace)
+end
+
+"""
+Near infrared of one hour in the optional module whole_tree_light: absorbed energy by leaf (W/m²)
+and by fruit heat cell (W). The caller passes the leaf values on to `prepare_hour`.
+"""
+function whole_tree_nir(inputs, geometry, tree_scene, fruit_energy, timestamp; options...)
+    (; solar_sample_hour, shortwave) = inputs.hours[timestamp]
+    fruit = nothing
+    leaf = trace_nir(inputs, geometry, shortwave.partition, timestamp, solar_sample_hour; options..., tree_scene,
+        on_nir_trace=traced -> (fruit = fruit_energy(tree_scene, traced)))
+    return (; leaf, fruit)
 end
 
 function leaf_heat_input(leaf, forcing, wind_reference_2m_m_s, longwave_down_W_m2, longwave_up_W_m2, shortwave_W_m2)
@@ -82,11 +94,13 @@ The caller supplies PAR energy from the same spectral trace used for its PPFD.
 NIR is traced over the same canopy and through the selected light backend.
 """
 function prepare_hour(inputs, geometry, par_energy, state, forcing, leaf_parameters, timestamp;
-        latitude_deg, longitude_deg, sky_patches, sky_model, rays, gpu_tracer=nothing)
+        latitude_deg, longitude_deg, sky_patches, sky_model, rays, gpu_tracer=nothing, nir_energy=nothing)
     (; wind_reference_2m_m_s, longwave_down_W_m2, longwave_up_W_m2, solar_sample_hour, shortwave) = inputs.hours[timestamp]
     (; global_shortwave_W_m2, raw_diffuse_shortwave_W_m2, total_par_W_m2, diffuse_par_W_m2, partition) = shortwave
-    nir_energy = trace_nir(inputs, geometry, partition, timestamp, solar_sample_hour;
-        latitude_deg, longitude_deg, sky_patches, sky_model, rays, gpu_tracer)
+    if isnothing(nir_energy)
+        nir_energy = trace_nir(inputs, geometry, partition, timestamp, solar_sample_hour;
+            latitude_deg, longitude_deg, sky_patches, sky_model, rays, gpu_tracer)
+    end
     thermal_by_leaf = Dict(leaf.id => leaf_heat_input(leaf, forcing, wind_reference_2m_m_s, longwave_down_W_m2,
         longwave_up_W_m2, par_energy[leaf.id] + nir_energy[leaf.id]) for leaf in geometry.leaves)
     air_vapor_pressure_kpa = saturation_pressure_kpa(forcing.temperature_C) * forcing.ambient_rh

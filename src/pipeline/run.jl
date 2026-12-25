@@ -26,10 +26,12 @@ function print_usage()
 
     julia $entrypoint [options]
 
-    Optional modules (default: [modules] in config/simulation.toml, both off)
+    Optional modules (default: [modules] in config/simulation.toml, all off)
     --fruit-cells on|off     Fruit expansion limited by cell number (De Visser et al. 2026)
     --curved-leaves on|off   Curved leaf blades from a Riemannian L-system (Godin & Boudon 2025)
     --leaf-shape slight|strong  How far the curved leaves fold and bend (default slight)
+    --whole-tree-light on|off  Ray trace branches, fruit and soil together with the leaves
+    --soil-surface wet|dry   Soil reflectance under the tree: 0.15 or 0.25 (default wet)
 
     Model options
     --weather PATH|2015_2025|2015_2025_precip  Hourly KST CSV or Namwon example
@@ -128,7 +130,7 @@ function parse_options(arguments)
         "start-date", "days", "years", "end-date",
         "start-datetime", "end-datetime", "output",
         "threads", "parallel-light", "light-backend", "gpu-workgroup-size", "latitude", "longitude", "minimum-temperature", "fruit-saturation-pressure",
-        "new-shoot-axial-fraction", "flowering-profile", "fruit-cells", "curved-leaves", "leaf-shape", "fruit-active-clock", "fruit-vmax", "fruit-clock-scale", "fruit-water-model",
+        "new-shoot-axial-fraction", "flowering-profile", "fruit-cells", "curved-leaves", "leaf-shape", "whole-tree-light", "soil-surface", "fruit-active-clock", "fruit-vmax", "fruit-clock-scale", "fruit-water-model",
         "diffuse-fraction", "peak-ppfd", "light-csv", "light-source", "par-forcing-description", "fruit-weather", "fruit-map-date", "leaf-temperature-date", "leaf-temperature-end-date", "sky-model", "sky-zenith-bands",
         "sky-azimuth-sectors", "rays", "checkpoint-days", "export-only", "thermal-weather", "fruit-cracking-csv",
         "frost-mode", "frost-organs", "frost-seed", "frost-root-profile", "frost-replay"])
@@ -181,7 +183,7 @@ function parse_options(arguments)
     haskey(options, "flowering-profile") && haskey(options, "export-only") &&
         error("--flowering-profile requires a simulation; --export-only uses saved results")
     resolve_modules(options)
-    haskey(options, "export-only") && any(k -> haskey(options, k), ("fruit-cells", "curved-leaves", "leaf-shape")) &&
+    haskey(options, "export-only") && any(k -> haskey(options, k), ("fruit-cells", "curved-leaves", "leaf-shape", "whole-tree-light", "soil-surface")) &&
         error("Module options require a simulation; --export-only uses saved results")
     !leaf_temperature_enabled(options) && any(k -> haskey(options,k),
         ("leaf-temperature","thermal-weather","leaf-temperature-date","leaf-temperature-end-date")) &&
@@ -228,7 +230,7 @@ function resolve_flowering_profile(options)
     profile
 end
 
-"Optional modules after the command line: the [modules] switches and the curved leaf settings in use."
+"Optional modules after the command line: the [modules] switches and the module settings in use."
 function resolve_modules(options, settings=TOML.parsefile(joinpath(PIPELINE_DIRECTORY, "../../config/simulation.toml")))
     switches = module_switches(settings)
     for name in OPTIONAL_MODULES
@@ -246,13 +248,23 @@ function resolve_modules(options, settings=TOML.parsefile(joinpath(PIPELINE_DIRE
     end
     switches["fruit_cells"] && get(options, "fruit-water-model", "elastic") != "elastic" &&
         error("The fruit_cells module needs --fruit-water-model elastic; use --fruit-cells off with another model")
-    Dict{String,Any}("modules" => switches, "curved_leaves" => leaves)
+    light = settings["whole_tree_light"]
+    if haskey(options, "soil-surface")
+        switches["whole_tree_light"] || error("--soil-surface needs the whole-tree light; add --whole-tree-light on")
+        haskey(light["soil_reflectance"], options["soil-surface"]) ||
+            error("--soil-surface must be one of $(join(sort!(collect(keys(light["soil_reflectance"]))), ", "))")
+        light = merge(light, Dict{String,Any}("soil_surface" => options["soil-surface"]))
+    end
+    switches["whole_tree_light"] && (!leaf_temperature_enabled(options) || haskey(options, "leaf-temperature-date")) &&
+        error("The whole_tree_light module needs leaf temperature in every hour, because it supplies the near infrared")
+    Dict{String,Any}("modules" => switches, "curved_leaves" => leaves, "whole_tree_light" => light)
 end
 
 function describe_modules(chosen)
     state(name) = chosen["modules"][name] ? "on" : "off"
     shape = chosen["modules"]["curved_leaves"] ? " ($(chosen["curved_leaves"]["shape"]))" : ""
-    "Modules: fruit cells $(state("fruit_cells")), curved leaves $(state("curved_leaves"))$shape"
+    soil = chosen["modules"]["whole_tree_light"] ? " ($(chosen["whole_tree_light"]["soil_surface"]) soil)" : ""
+    "Modules: fruit cells $(state("fruit_cells")), curved leaves $(state("curved_leaves"))$shape, whole-tree light $(state("whole_tree_light"))$soil"
 end
 
 function resolve_gpu_workgroup_size(options)
@@ -474,6 +486,8 @@ function main(arguments=ARGS; export_viewer::Bool=true, record_leaf_light_hourly
     end
     isdefined(@__MODULE__,:HourlyWeatherInput) || include(joinpath(PIPELINE_DIRECTORY, "weather_input.jl"))
     include(joinpath(PIPELINE_DIRECTORY, "../lighting/hemisphere_light.jl"))
+    resolve_modules(options)["modules"]["whole_tree_light"] &&
+        include(joinpath(PIPELINE_DIRECTORY, "../lighting/whole_tree_light.jl"))
     include(joinpath(PIPELINE_DIRECTORY, "../lighting/radiation_input.jl"))
     include(joinpath(PIPELINE_DIRECTORY, "../lighting/gpu_light.jl"))
     include(joinpath(PIPELINE_DIRECTORY, "progress_reporter.jl"))
@@ -654,6 +668,7 @@ function run_configured_simulation(options; export_viewer::Bool=true, record_lea
     println(stderr, describe_modules(chosen_modules))
     runtime_options["modules"] = chosen_modules["modules"]
     chosen_modules["modules"]["curved_leaves"] && (runtime_options["leaf_shape"] = chosen_modules["curved_leaves"]["shape"])
+    chosen_modules["modules"]["whole_tree_light"] && (runtime_options["soil_surface"] = chosen_modules["whole_tree_light"]["soil_surface"])
     haskey(options,"reserve-trunk-maintenance") && (runtime_options["reserve_trunk_maintenance"]=true)
     haskey(options,"par-forcing-description") && (runtime_options["light_source"]=options["par-forcing-description"])
     if !isnothing(light_records)
@@ -776,6 +791,7 @@ function execute_pipeline(options, period, runtime_options, weather, light_days,
     effective_settings["reproduction"]["fruit_water_model"] = runtime_options["fruit_water_model"]
     effective_settings["modules"] = runtime_options["modules"]
     haskey(runtime_options,"leaf_shape") && (effective_settings["curved_leaves"]["shape"] = runtime_options["leaf_shape"])
+    haskey(runtime_options,"soil_surface") && (effective_settings["whole_tree_light"]["soil_surface"] = runtime_options["soil_surface"])
     if get(runtime_options,"reserve_trunk_maintenance",false)
         effective_settings["reproduction"]["reserve_trunk_maintenance"]=true
     end
@@ -819,7 +835,7 @@ function execute_pipeline(options, period, runtime_options, weather, light_days,
     longitude_deg = runtime_options["longitude_deg"]
     sky_patches = (runtime_options["sky_zenith_bands"], runtime_options["sky_azimuth_sectors"])
     sky_model = Symbol(runtime_options["sky_model"])
-    function trace_driver(geometry, optics, rays, day_index, date)
+    function trace_driver(geometry, optics, rays, day_index, date; tree_scene=nothing)
         started_ns = time_ns()
         hours = selected_hours(period, date)
         first_timestamp = DateTime(date) + Hour(first(hours))
@@ -827,8 +843,12 @@ function execute_pipeline(options, period, runtime_options, weather, light_days,
         on_trace_hour(hour) = CitrusRunProgress.report!(progress, "Tracing light", accepted_hours,
             DateTime(date) + Hour(hour))
         par_energy_by_hour = Dict{Int,Dict{Int,Float64}}()
+        fruit_par_by_hour = Dict{Int,Dict{Int,Vector{Float64}}}()
         on_par_trace = thermal_enabled && (isnothing(thermal_date) || thermal_date <= date <= thermal_last) ?
-            (hour, result) -> (par_energy_by_hour[hour] = LeafTemperatureRuntime.absorbed_par_energy_by_leaf(result)) : nothing
+            function (hour, result)
+                par_energy_by_hour[hour] = LeafTemperatureRuntime.absorbed_par_energy_by_leaf(result)
+                isnothing(tree_scene) || (fruit_par_by_hour[hour] = WholeTreeLight.fruit_energy(tree_scene, result.bands))
+            end : nothing
         light = HemisphereLight.trace_day_hemisphere(C, geometry, optics, rays, day_index, date;
             latitude_deg, longitude_deg, timezone_hours=9., sky_patches, sky_model,
             parallel_bands=runtime_options["parallel_wavelength_bands"],
@@ -836,16 +856,32 @@ function execute_pipeline(options, period, runtime_options, weather, light_days,
             diffuse_fraction=light_days[date].diffuse_fraction,
             solar_sample_hour_by_hour=light_days[date].solar_sample_hours,
             hours, on_trace_hour, on_par_trace,
-            forcing_provenance=runtime_options["light_source"], gpu_tracer)
+            forcing_provenance=runtime_options["light_source"], gpu_tracer, tree_scene)
         trace_seconds += Float64(time_ns() - started_ns) / 1e9
         traced_days += 1
+        isnothing(tree_scene) || return (light..., par_energy_by_hour, fruit_par_by_hour)
         thermal_enabled ? (light..., par_energy_by_hour) : light
     end
-    function prepare_thermal_hour(geometry, par_energy, state, forcing, parameters, timestamp)
+    function prepare_thermal_hour(geometry, par_energy, state, forcing, parameters, timestamp; nir_energy=nothing)
         CitrusRunProgress.report!(progress, "Solving leaf temperature", state.time_h, timestamp)
         LeafTemperatureRuntime.prepare_hour(thermal_inputs, geometry, par_energy, state, forcing,
             parameters, timestamp; latitude_deg, longitude_deg, sky_patches, sky_model,
-            rays=runtime_options["ray_count_per_component_per_band"], gpu_tracer)
+            rays=runtime_options["ray_count_per_component_per_band"], gpu_tracer, nir_energy)
+    end
+    # Optional module whole_tree_light: branches, fruit and soil in the traced scene.
+    tree_config = module_settings(effective_settings, "whole_tree_light")
+    whole_tree_driver = if isnothing(tree_config)
+        nothing
+    else
+        reflectance = WholeTreeLight.surface_reflectance(tree_config;
+            fruit=TOML.parsefile(CanopyFruit.MATERIAL)["shortwave_reflectance"])
+        runtime_options["whole_tree_light_reflectance"] = Dict(string(surface) => Dict("par" => r.par, "nir" => r.nir)
+            for (surface, r) in pairs(reflectance))
+        (scene=(geometry, fruits, positions) -> WholeTreeLight.tree_scene(geometry,
+                [(id=f.id, centre=positions[f.id], radius_m=CanopyFruit.radius_m(f)) for f in fruits], tree_config, reflectance),
+         nir=(geometry, scene, timestamp) -> LeafTemperatureRuntime.whole_tree_nir(thermal_inputs, geometry, scene,
+                WholeTreeLight.fruit_energy, timestamp; latitude_deg, longitude_deg, sky_patches, sky_model,
+                rays=runtime_options["ray_count_per_component_per_band"], gpu_tracer))
     end
     leaf_temperature_driver = thermal_enabled ?
         (prepare=prepare_thermal_hour, accepted_rows=LeafTemperatureRuntime.accepted_leaf_rows,
@@ -895,7 +931,7 @@ function execute_pipeline(options, period, runtime_options, weather, light_days,
             start_date=first(period.calendar_dates), start_hour=hour(period.start_timestamp), end_hour=hour(period.end_timestamp),
             hourly_window=period.hourly_window, settings=effective_settings, climate_driver, trace_driver,
             hourly_light_driver, runtime_metadata=runtime_options, additional_source_paths=source_paths,
-            progress_callback=report_model_progress, leaf_temperature_driver, soil_water_potential_driver,
+            progress_callback=report_model_progress, leaf_temperature_driver, whole_tree_driver, soil_water_potential_driver,
             fruit_climate,record_fruit_water=true,root_zone,record_leaf_light_hourly,frost_driver,
             checkpoint_every_days=parse(Int, get(options, "checkpoint-days", "30")), resume,stop_after_days)
     catch simulation_error

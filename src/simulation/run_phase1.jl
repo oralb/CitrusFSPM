@@ -164,7 +164,7 @@ function run_phase1(out;days=1461,nrays=2000,resume=false,stop_after_days=nothin
         settings=SETTINGS,climate_driver=nothing,trace_driver=nothing,
         synthetic_parallel_bands::Bool=false,
         hourly_light_driver=hour_light,runtime_metadata=Dict{String,Any}(),additional_source_paths=String[],
-        progress_callback=nothing,leaf_temperature_driver=nothing,soil_water_potential_driver=nothing,
+        progress_callback=nothing,leaf_temperature_driver=nothing,whole_tree_driver=nothing,soil_water_potential_driver=nothing,
         fruit_climate=nothing,record_fruit_water::Bool=true,root_zone=nothing,record_leaf_light_hourly::Bool=true,frost_driver=nothing)
     started=time()
     !resume && ispath(out) && error("use a new output directory; historical runs are immutable")
@@ -277,6 +277,7 @@ function run_phase1(out;days=1461,nrays=2000,resume=false,stop_after_days=nothin
         days=days,nrays=nrays,start_hour=start_hour,end_hour=end_hour,hourly_window=window_mode)
     synthetic_parallel_bands && (identity["synthetic_parallel_bands"]=true)
     curved_leaves && (identity["curved_leaves"]=leaf_config)
+    isnothing(whole_tree_driver) || (identity["whole_tree_light"]=module_settings(settings,"whole_tree_light"))
     resume || record_source_inputs(joinpath(out,"source_inputs.json"),ROOT,identity["source_sha256"])
     record_fruit_water && (identity["record_fruit_water"]=true)
     identity["fruit_water_model"]=fruit_water_model
@@ -689,22 +690,29 @@ function run_phase1(out;days=1461,nrays=2000,resume=false,stop_after_days=nothin
                 # No midnight events or thermal credit are invented before a fresh hourly origin.
                 g=sizes_phase1(plant,meta,shoots,cfg,day)
             end
+            # Optional module whole_tree_light: branches, fruit and soil join the leaves in the traced scene.
+            tree_scene=(isnothing(whole_tree_driver) || isempty(g.leaves)) ? nothing :
+                whole_tree_driver.scene(g,plant.state.fruits,CanopyFruit.placements(g,reproduction,sites,plant.state.fruits))
             # Exact reuse only: age/capacity and wood radius do not affect this
             # leaf-only mesh. Every changed leaf mesh receives actual new rays.
             # Solar geometry and weather vary with date. Custom drivers may only
             # reuse the same date, geometry and configuration, never another day.
             mesh_key=bytes2hex(sha256(string([(l.id,l.centre,l.major,l.minor) for l in g.leaves],optics,nrays,
-                isnothing(trace_driver) ? "" : string(date,runtime_metadata),curved_leaves ? repr(g.leaf_shape) : "")))
+                isnothing(trace_driver) ? "" : string(date,runtime_metadata),curved_leaves ? repr(g.leaf_shape) : "",
+                isnothing(tree_scene) ? "" : tree_scene.key)))
             # Thermal PAR energy is only retained for the active day. It must
             # come from that day's spectral trace, never a stale cache entry.
             executed=thermal_today || !haskey(trace_cache,mesh_key)
             par_energy_by_hour=nothing
+            fruit_par_by_hour=nothing
             if executed
                 trace_result=isnothing(trace_driver) ?
                     (isempty(g.leaves) ? empty_trace(optics,day) :
                         trace_day(g,optics,nrays,day;parallel_bands=synthetic_parallel_bands)) :
-                    trace_driver(g,optics,nrays,day,date)
+                    isnothing(tree_scene) ? trace_driver(g,optics,nrays,day,date) :
+                    trace_driver(g,optics,nrays,day,date;tree_scene)
                 aa,bb=trace_result
+                isnothing(tree_scene) || (fruit_par_by_hour=trace_result[4])
                 thermal_today && (par_energy_by_hour=trace_result[3])
                 trace_cache[mesh_key]=(anchors=aa,budgets=bb,source_day=day)
                 executed_band_traces+=isempty(g.leaves) ? 0 : isnothing(trace_driver) ? length(bb) :
@@ -780,6 +788,7 @@ function run_phase1(out;days=1461,nrays=2000,resume=false,stop_after_days=nothin
                 else
                     soil_water_potential_driver(timestamp)
                 end
+                tree_nir=isnothing(tree_scene) ? nothing : whole_tree_driver.nir(g,tree_scene,timestamp)
                 coupled_fruit=Dict{Int,NamedTuple}()
                 for f in plant.state.fruits
                     if !haskey(fruit_states,f.id)
@@ -789,8 +798,10 @@ function run_phase1(out;days=1461,nrays=2000,resume=false,stop_after_days=nothin
                     if !isnothing(fruit_climate)
                         met=get(fruit_climate.weather,timestamp,nothing)
                         isnothing(met) && error("Missing attached-fruit radiation and wind at $timestamp")
+                        traced_W=isnothing(tree_scene) ? nothing :
+                            fruit_par_by_hour[hour][f.id].+(isnothing(tree_nir.fruit) ? 0. : tree_nir.fruit[f.id])
                         coupled_fruit[f.id]=CanopyFruit.physics(f,fruit_states[f.id],met,fruit_scene,fruit_climate,timestamp,
-                            temperature_C,relative_humidity,4)
+                            temperature_C,relative_humidity,4;traced_W)
                     end
                 end
                 micro=Dict(id=>(tissue_C=v.mean_core,evaporation_g_h=v.loss) for (id,v) in coupled_fruit)
@@ -809,7 +820,8 @@ function run_phase1(out;days=1461,nrays=2000,resume=false,stop_after_days=nothin
                 thermal_hour=if thermal_today
                     par_energy=isempty(daily_leaf_ids) ? Dict{Int,Float64}() : par_energy_by_hour[hour]
                     leaf_temperature_driver.prepare(g,par_energy,plant.state,hourly_forcing,
-                        hourly_parameters.leaf_parameters,timestamp)
+                        hourly_parameters.leaf_parameters,timestamp;
+                        (isnothing(tree_nir) ? (;) : (;nir_energy=tree_nir.leaf))...)
                 else
                     nothing
                 end
