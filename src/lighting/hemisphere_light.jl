@@ -246,7 +246,7 @@ end
 function trace_bands(C,mesh,bands;seed,maxiter,pkill,parallel_bands,gpu_tracer=nothing,source_details=true,tree_scene=nothing)
     ordered,total = C._spectral_par_contract(bands)
     results = if !isnothing(tree_scene)
-        # Optional module whole_tree_light: the same rays meet branches, fruit and soil too.
+        # Optional module whole_tree_light: the same rays meet branches, fruit and the ground too.
         tree_scene(C,mesh,ordered;seed,maxiter,pkill,parallel_bands,gpu_tracer)
     elseif isnothing(gpu_tracer)
         trace_cpu_bands(C,mesh,ordered;seed,maxiter,pkill,parallel_bands)

@@ -1,14 +1,15 @@
 """
-Optional module `whole_tree_light`: leaves, branches, petioles, fruit and soil in one traced scene.
+Optional module `whole_tree_light`: leaves, branches, petioles, fruit and the ground in one traced scene.
 
 The original light calculation traces rays over the leaves alone and treats fruit
 separately. Here the same tracer follows every ray through all surfaces, so branches
-and fruit shade the leaves, and light scattered by leaves, bark, rind and soil reaches
+and fruit shade the leaves, and light scattered by leaves, bark, rind and the ground reaches
 both. Forcing, bands, sky patches and leaf optics are those of the original calculation.
 
-Soil has no edge. A square of soil under the tree is part of the scene, so it receives
-the tree's shadow. Soil beyond the square is taken as fully lit, and its reflected light
-enters as an upward diffuse field, traced through the same scene turned upside down.
+The ground is bare soil or Tyvek mulch and has no edge. A square of it under the tree is part
+of the scene, so it receives the tree's shadow. Ground beyond the square is taken as fully lit,
+and its reflected light enters as an upward diffuse field, traced through the same scene turned
+upside down.
 """
 module WholeTreeLight
 
@@ -27,28 +28,32 @@ const CELL_SPLITS = 2             # each rind heat cell is drawn as 2 x 2 facets
 """
     surface_reflectance(settings; fruit)
 
-Reflectance of soil, wood and fruit in PAR and near infrared, from [whole_tree_light].
+Reflectance of the ground, wood and fruit in PAR and near infrared, from [whole_tree_light].
 
 Soil values come from an apple orchard study (De Melo-Abreu, Snyder & Ribeiro 2002,
 Acta Hort. 584:73-80): 0.15 for wet and 0.25 for dry soil, for total solar radiation.
 They are split so that the PAR and near-infrared parts, weighted by their share of solar
 energy, still add up to the published value.
+
+Tyvek values come from sheets measured with an integrating sphere (Schmidt et al. 2020,
+Proc. SPIE 11451, 114512S), given for the two parts of the spectrum.
 """
 function surface_reflectance(settings; fruit)
-    surface = settings["soil_surface"]
-    haskey(settings["soil_reflectance"], surface) || throw(ArgumentError(
-        "[whole_tree_light] soil_surface must be one of $(join(sort!(collect(keys(settings["soil_reflectance"]))), ", "))"))
-    solar = settings["soil_reflectance"][surface]
-    ratio, share = settings["soil_nir_to_par_ratio"], settings["par_share_of_solar_energy"]
-    par = solar / (share + (1 - share) * ratio)
+    ground = if settings["ground"] == "tyvek"
+        (par=settings["tyvek_reflectance"]["par"], nir=settings["tyvek_reflectance"]["nir"])
+    else
+        ratio, share = settings["soil_nir_to_par_ratio"], settings["par_share_of_solar_energy"]
+        par = settings["soil_reflectance"][settings["ground"]] / (share + (1 - share) * ratio)
+        (par=par, nir=ratio * par)
+    end
     wood = settings["wood_reflectance"]
-    values = (soil=(par=par, nir=ratio * par), wood=(par=wood["par"], nir=wood["nir"]), fruit=(par=fruit, nir=fruit))
+    values = (ground=ground, wood=(par=wood["par"], nir=wood["nir"]), fruit=(par=fruit, nir=fruit))
     all(r -> all(x -> 0 <= x < 1, r), values) || throw(ArgumentError("[whole_tree_light] reflectances must lie in [0, 1)"))
     values
 end
 
 """
-Opaque diffuse surface for branches, fruit and soil. Every facet of these bodies has its
+Opaque diffuse surface for branches, fruit and the ground. Every facet of these bodies has its
 normal on the outer side. PlantRayTracer 1.0.1 sends reflected light to the side of the
 normal, whichever side the ray came from, and starts it so close to the facet that rounding
 can make it hit the same facet twice. A distance of a micrometre prevents the second hit.
@@ -81,8 +86,8 @@ struct Surfaces
 end
 
 struct TreeScene
-    sky::Surfaces                            # the tree above its square of soil
-    ground::Surfaces                         # the same scene upside down, for light from the soil around it
+    sky::Surfaces                            # the tree above its square of ground
+    inverted::Surfaces                       # the same scene upside down, for light from the ground around it
     reflectance::NamedTuple
     leaf_area::Dict{Int,Float64}
     fruit_ids::Vector{Int}
@@ -162,11 +167,11 @@ function tree_scene(geometry, fruits, settings, reflectance; nlat=3, nlon=8)
     end
     low, high = (ntuple(i -> f(v[i] for v in vertices), 3) for f in (minimum, maximum))
     z = min(0., low[3]) - 1e-4
-    margin = settings["soil_margin_heights"] * (high[3] - z)
+    margin = settings["ground_margin_heights"] * (high[3] - z)
     x0, x1, y0, y1 = low[1] - margin, high[1] + margin, low[2] - margin, high[2] + margin
     square(z) = (V3(x0, y0, z), V3(x1, y0, z), V3(x1, y1, z), V3(x0, y0, z), V3(x1, y1, z), V3(x0, y1, z))
     append!(vertices, square(z))
-    add!(:soil, 1, 2)
+    add!(:ground, 1, 2)
     # Swapping two corners keeps each normal on its own side of the mirrored facet.
     upside_down = [V3(v[1], v[2], -v[3]) for i in 1:3:length(vertices) for v in vertices[[i, i + 2, i + 1]]]
     # Light rising from under the square belongs to the square itself, which the first trace covers.
@@ -187,7 +192,7 @@ function optics(C, scene, surfaces, band)
     part = band.wavelength_min_nm >= 700 ? :nir : :par
     opaque(r) = C.PAROptics(reflectance=r, transmittance=0., scattering=:lambertian)
     shared = Dict(:petiole => opaque(leaf.reflectance), :wood => opaque(getfield(scene.reflectance.wood, part)),
-        :fruit => opaque(getfield(scene.reflectance.fruit, part)), :soil => opaque(getfield(scene.reflectance.soil, part)), :cover => opaque(0.))
+        :fruit => opaque(getfield(scene.reflectance.fruit, part)), :ground => opaque(getfield(scene.reflectance.ground, part)), :cover => opaque(0.))
     Dict(k => k[1] === :leaf ? band.optics[k] : shared[k[1]] for k in surfaces.keys)
 end
 
@@ -204,7 +209,7 @@ function ray_power(C, scene, leaf_mesh, beams)
 end
 
 """
-The soil square widens the area that rays start from. Each ray keeps the mean power it has in
+The ground square widens the area that rays start from. Each ray keeps the mean power it has in
 the leaf-only trace, so the tree meets as many rays as before and no single ray dominates a fruit.
 """
 function with_ray_power(C, surfaces, beam, power)
@@ -218,15 +223,15 @@ function sky_beams(C, scene, leaf_mesh, band)
     [with_ray_power(C, scene.sky, beam, power[beam.kind]) for beam in band.beams]
 end
 
-"Light reflected by the lit soil around the square, as downward beams on the upside-down scene."
-function soil_beams(C, scene, leaf_mesh, band)
-    reflectance = getfield(scene.reflectance.soil, band.wavelength_min_nm >= 700 ? :nir : :par)
+"Light reflected by the lit ground around the square, as downward beams on the upside-down scene."
+function ground_beams(C, scene, leaf_mesh, band)
+    reflectance = getfield(scene.reflectance.ground, band.wavelength_min_nm >= 700 ? :nir : :par)
     flux = reflectance * sum(b.horizontal_ppfd for b in band.beams)
     flux > 0 || return [C.PARBeam(kind=:diffuse, direction=(0., 0., -1.), horizontal_ppfd=0., nrays=1)]
     power = ray_power(C, scene, leaf_mesh, band.beams)
     # Fine enough for the square to screen the steep directions that belong to it.
     map(Light.hemisphere_patches((8, 24); sky_model=:uniform_radiance)) do p
-        with_ray_power(C, scene.ground, C.PARBeam(kind=:diffuse, direction=p.direction,
+        with_ray_power(C, scene.inverted, C.PARBeam(kind=:diffuse, direction=p.direction,
             horizontal_ppfd=flux * p.horizontal_weight, nrays=1), power)
     end
 end
@@ -291,11 +296,11 @@ function (scene::TreeScene)(C, leaf_mesh, bands; seed, maxiter, pkill, parallel_
     with(surfaces, band, beams) = (; band.id, band.wavelength_min_nm, band.wavelength_max_nm,
         optics=optics(C, scene, surfaces, band), beams, band.provenance)
     from_sky = [with(scene.sky, b, sky_beams(C, scene, leaf_mesh, b)) for b in bands]
-    from_soil = [with(scene.ground, b, soil_beams(C, scene, leaf_mesh, b)) for b in bands]
+    from_ground = [with(scene.inverted, b, ground_beams(C, scene, leaf_mesh, b)) for b in bands]
     options = (; maxiter, pkill, parallel_bands, gpu_tracer)
-    soil_seed = Int(parse(UInt32, bytes2hex(sha256(repr(("light-from-surrounding-soil", seed))))[1:8]; base=16))
+    ground_seed = Int(parse(UInt32, bytes2hex(sha256(repr(("light-from-surrounding-soil", seed))))[1:8]; base=16))
     first_pass = trace_surfaces(C, scene.sky, from_sky; seed, options...)
-    second_pass = trace_surfaces(C, scene.ground, from_soil; seed=soil_seed, options...)
+    second_pass = trace_surfaces(C, scene.inverted, from_ground; seed=ground_seed, options...)
     ids = sort!(collect(keys(scene.leaf_area))); area = [scene.leaf_area[id] for id in ids]
     map(eachindex(bands)) do i
         a, b, band = first_pass[i], second_pass[i], bands[i]

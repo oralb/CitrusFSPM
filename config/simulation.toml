@@ -18,7 +18,7 @@ initial_inventory = "data/plant/initial_carbon_inventory.json"
 [modules]
 fruit_cells = false      # fruit expansion limited by cell number; settings in [fruit_cells]
 curved_leaves = false    # curved leaf blades from a Riemannian L-system; settings in [curved_leaves]
-whole_tree_light = false # branches, fruit and soil ray traced with the leaves; settings in [whole_tree_light]
+whole_tree_light = false # branches, fruit and soil or Tyvek ray traced with the leaves; settings in [whole_tree_light]
 
 # Settings of the fruit_cells module: cell-number sink limit (De Visser, Molenaar & Struik 2026,
 # J Exp Bot, Supplementary Protocol S1 eqs 14-22 and S2). It replaces the constant Fishman wall
@@ -78,11 +78,13 @@ fold_deg = 0.0
 bend_deg = 0.0
 ripple_ratio = 0.0
 
-# Settings of the whole_tree_light module: rays meet branches, petioles, fruit and soil as well as leaves.
+# Settings of the whole_tree_light module: rays meet branches, petioles, fruit and the ground as well as leaves.
 # Leaf optics stay the same. Fruit keeps shortwave_reflectance from orange_fruit_thermal.toml in all bands,
 # so that only the path of the light changes. That value is not specific to green fruit.
 [whole_tree_light]
-soil_surface = "wet" # wet or dry, fixed for the whole run; for one run use --soil-surface
+# What covers the ground, everywhere and for the whole run: wet or dry (bare soil) or tyvek (reflective mulch).
+# For one run use --ground.
+ground = "wet"
 # Both parts of solar energy, weighted by their shares, add up to the soil reflectance given below.
 # Near infrared is taken as twice PAR, as for every saturated soil colour class of the land model CLM5
 # (technical note, soil albedo table). PAR holds 45 % of solar energy in the Namwon weather of 2015-2025.
@@ -90,7 +92,7 @@ soil_nir_to_par_ratio = 2.0
 par_share_of_solar_energy = 0.45
 # Tree stems in CLM5 (technical note, plant optical properties, after Dorman & Sellers 1989). Not citrus bark.
 wood_reflectance = { par = 0.16, nir = 0.39 }
-soil_margin_heights = 0.5 # traced soil reaches this many tree heights past the canopy; numerical choice
+ground_margin_heights = 0.5 # traced ground reaches this many tree heights past the canopy; numerical choice
 
 # Soil reflectance from an apple orchard study: De Melo-Abreu, Snyder & Ribeiro (2002), "Modeling Radiation
 # Transmission, Interception and Reflection in a Hedgerow Apple Orchard in the Northeastern Portugal",
@@ -99,6 +101,18 @@ soil_margin_heights = 0.5 # traced soil reaches this many tree heights past the 
 [whole_tree_light.soil_reflectance]
 wet = 0.15
 dry = 0.25
+
+# Tyvek laid over all of the ground, as Korean satsuma growers do from June to harvest.
+# Mean of three single sheets without a metal coating (types 10, 1443R and 1460C) measured with an integrating
+# sphere: Schmidt et al. (2020), "Characterization of the reflectivity of various black and white materials",
+# Proc. SPIE 11451, 114512S, doi:10.1117/12.2562759. Values were read off their Figure 6; near infrared is
+# weighted by solar energy. Single sheets gave 0.67-0.74 in PAR and 0.70-0.77 in near infrared.
+# The sheets are new and not of the farm grade. The supplier of the farm grade (700AG, 1000AG) states more than
+# 0.90 from ultraviolet to visible, and dirt lowers the value in the field.
+# Only light changes. Tyvek also keeps rain out of the soil, which the model does not represent.
+[whole_tree_light.tyvek_reflectance]
+par = 0.70
+nir = 0.72
 
 [environment]
 environmental_minimum_C = 13.0 # P079 user-approved hourly facility heating setpoint; not a fruit coefficient or outdoor claim

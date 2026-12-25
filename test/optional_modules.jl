@@ -28,17 +28,18 @@ with_modules(;modules...)=merge(CONFIG,Dict("modules"=>Dict{String,Any}(string(k
     chosen=resolve_modules(parse_options(["--curved-leaves","on","--leaf-shape","strong"]))
     @test chosen["curved_leaves"]["shape"]=="strong"
     @test describe_modules(chosen)=="Modules: fruit cells off, curved leaves on (strong), whole-tree light off"
-    chosen=resolve_modules(parse_options(["--whole-tree-light","on","--soil-surface","dry"]))
-    @test chosen["whole_tree_light"]["soil_surface"]=="dry"
+    chosen=resolve_modules(parse_options(["--whole-tree-light","on","--ground","dry"]))
+    @test chosen["whole_tree_light"]["ground"]=="dry"
     @test describe_modules(chosen)=="Modules: fruit cells off, curved leaves off, whole-tree light on (dry soil)"
+    @test endswith(describe_modules(resolve_modules(parse_options(["--whole-tree-light","on","--ground","tyvek"]))),"whole-tree light on (Tyvek)")
 end
 
 @testset "Mistaken module settings stop before a run" begin
     @test_throws "must be on or off" parse_options(["--fruit-cells","true"])
     @test_throws "add --curved-leaves on" parse_options(["--leaf-shape","strong"])
     @test_throws "slight, strong" parse_options(["--curved-leaves","on","--leaf-shape","round"])
-    @test_throws "add --whole-tree-light on" parse_options(["--soil-surface","dry"])
-    @test_throws "dry, wet" parse_options(["--whole-tree-light","on","--soil-surface","damp"])
+    @test_throws "add --whole-tree-light on" parse_options(["--ground","dry"])
+    @test_throws "dry, wet, tyvek" parse_options(["--whole-tree-light","on","--ground","damp"])
     @test_throws "needs leaf temperature" parse_options(["--whole-tree-light","on","--no-leaf-temperature"])
     @test_throws "--fruit-water-model elastic" parse_options(["--fruit-cells","on","--fruit-water-model","fishman"])
     @test_throws "--export-only" parse_options(["--export-only","saved","--curved-leaves","on"])

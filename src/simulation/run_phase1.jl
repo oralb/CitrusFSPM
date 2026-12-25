@@ -690,7 +690,7 @@ function run_phase1(out;days=1461,nrays=2000,resume=false,stop_after_days=nothin
                 # No midnight events or thermal credit are invented before a fresh hourly origin.
                 g=sizes_phase1(plant,meta,shoots,cfg,day)
             end
-            # Optional module whole_tree_light: branches, fruit and soil join the leaves in the traced scene.
+            # Optional module whole_tree_light: branches, fruit and the ground join the leaves in the traced scene.
             tree_scene=(isnothing(whole_tree_driver) || isempty(g.leaves)) ? nothing :
                 whole_tree_driver.scene(g,plant.state.fruits,CanopyFruit.placements(g,reproduction,sites,plant.state.fruits))
             # Exact reuse only: age/capacity and wood radius do not affect this

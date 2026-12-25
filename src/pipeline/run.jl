@@ -30,8 +30,8 @@ function print_usage()
     --fruit-cells on|off     Fruit expansion limited by cell number (De Visser et al. 2026)
     --curved-leaves on|off   Curved leaf blades from a Riemannian L-system (Godin & Boudon 2025)
     --leaf-shape slight|strong  How far the curved leaves fold and bend (default slight)
-    --whole-tree-light on|off  Ray trace branches, fruit and soil together with the leaves
-    --soil-surface wet|dry   Soil reflectance under the tree: 0.15 or 0.25 (default wet)
+    --whole-tree-light on|off  Ray trace branches, fruit and the ground together with the leaves
+    --ground wet|dry|tyvek   Bare soil, wet or dry, or Tyvek mulch under the tree (default wet)
 
     Model options
     --weather PATH|2015_2025|2015_2025_precip  Hourly KST CSV or Namwon example
@@ -130,7 +130,7 @@ function parse_options(arguments)
         "start-date", "days", "years", "end-date",
         "start-datetime", "end-datetime", "output",
         "threads", "parallel-light", "light-backend", "gpu-workgroup-size", "latitude", "longitude", "minimum-temperature", "fruit-saturation-pressure",
-        "new-shoot-axial-fraction", "flowering-profile", "fruit-cells", "curved-leaves", "leaf-shape", "whole-tree-light", "soil-surface", "fruit-active-clock", "fruit-vmax", "fruit-clock-scale", "fruit-water-model",
+        "new-shoot-axial-fraction", "flowering-profile", "fruit-cells", "curved-leaves", "leaf-shape", "whole-tree-light", "ground", "fruit-active-clock", "fruit-vmax", "fruit-clock-scale", "fruit-water-model",
         "diffuse-fraction", "peak-ppfd", "light-csv", "light-source", "par-forcing-description", "fruit-weather", "fruit-map-date", "leaf-temperature-date", "leaf-temperature-end-date", "sky-model", "sky-zenith-bands",
         "sky-azimuth-sectors", "rays", "checkpoint-days", "export-only", "thermal-weather", "fruit-cracking-csv",
         "frost-mode", "frost-organs", "frost-seed", "frost-root-profile", "frost-replay"])
@@ -183,7 +183,7 @@ function parse_options(arguments)
     haskey(options, "flowering-profile") && haskey(options, "export-only") &&
         error("--flowering-profile requires a simulation; --export-only uses saved results")
     resolve_modules(options)
-    haskey(options, "export-only") && any(k -> haskey(options, k), ("fruit-cells", "curved-leaves", "leaf-shape", "whole-tree-light", "soil-surface")) &&
+    haskey(options, "export-only") && any(k -> haskey(options, k), ("fruit-cells", "curved-leaves", "leaf-shape", "whole-tree-light", "ground")) &&
         error("Module options require a simulation; --export-only uses saved results")
     !leaf_temperature_enabled(options) && any(k -> haskey(options,k),
         ("leaf-temperature","thermal-weather","leaf-temperature-date","leaf-temperature-end-date")) &&
@@ -249,12 +249,12 @@ function resolve_modules(options, settings=TOML.parsefile(joinpath(PIPELINE_DIRE
     switches["fruit_cells"] && get(options, "fruit-water-model", "elastic") != "elastic" &&
         error("The fruit_cells module needs --fruit-water-model elastic; use --fruit-cells off with another model")
     light = settings["whole_tree_light"]
-    if haskey(options, "soil-surface")
-        switches["whole_tree_light"] || error("--soil-surface needs the whole-tree light; add --whole-tree-light on")
-        haskey(light["soil_reflectance"], options["soil-surface"]) ||
-            error("--soil-surface must be one of $(join(sort!(collect(keys(light["soil_reflectance"]))), ", "))")
-        light = merge(light, Dict{String,Any}("soil_surface" => options["soil-surface"]))
+    if haskey(options, "ground")
+        switches["whole_tree_light"] || error("--ground needs the whole-tree light; add --whole-tree-light on")
+        light = merge(light, Dict{String,Any}("ground" => options["ground"]))
     end
+    switches["whole_tree_light"] && light["ground"] ∉ grounds(light) &&
+        error("The ground must be one of $(join(grounds(light), ", ")) in --ground or [whole_tree_light]")
     switches["whole_tree_light"] && (!leaf_temperature_enabled(options) || haskey(options, "leaf-temperature-date")) &&
         error("The whole_tree_light module needs leaf temperature in every hour, because it supplies the near infrared")
     Dict{String,Any}("modules" => switches, "curved_leaves" => leaves, "whole_tree_light" => light)
@@ -263,8 +263,9 @@ end
 function describe_modules(chosen)
     state(name) = chosen["modules"][name] ? "on" : "off"
     shape = chosen["modules"]["curved_leaves"] ? " ($(chosen["curved_leaves"]["shape"]))" : ""
-    soil = chosen["modules"]["whole_tree_light"] ? " ($(chosen["whole_tree_light"]["soil_surface"]) soil)" : ""
-    "Modules: fruit cells $(state("fruit_cells")), curved leaves $(state("curved_leaves"))$shape, whole-tree light $(state("whole_tree_light"))$soil"
+    ground = chosen["whole_tree_light"]["ground"]
+    under = !chosen["modules"]["whole_tree_light"] ? "" : ground == "tyvek" ? " (Tyvek)" : " ($ground soil)"
+    "Modules: fruit cells $(state("fruit_cells")), curved leaves $(state("curved_leaves"))$shape, whole-tree light $(state("whole_tree_light"))$under"
 end
 
 function resolve_gpu_workgroup_size(options)
@@ -668,7 +669,7 @@ function run_configured_simulation(options; export_viewer::Bool=true, record_lea
     println(stderr, describe_modules(chosen_modules))
     runtime_options["modules"] = chosen_modules["modules"]
     chosen_modules["modules"]["curved_leaves"] && (runtime_options["leaf_shape"] = chosen_modules["curved_leaves"]["shape"])
-    chosen_modules["modules"]["whole_tree_light"] && (runtime_options["soil_surface"] = chosen_modules["whole_tree_light"]["soil_surface"])
+    chosen_modules["modules"]["whole_tree_light"] && (runtime_options["ground"] = chosen_modules["whole_tree_light"]["ground"])
     haskey(options,"reserve-trunk-maintenance") && (runtime_options["reserve_trunk_maintenance"]=true)
     haskey(options,"par-forcing-description") && (runtime_options["light_source"]=options["par-forcing-description"])
     if !isnothing(light_records)
@@ -791,7 +792,7 @@ function execute_pipeline(options, period, runtime_options, weather, light_days,
     effective_settings["reproduction"]["fruit_water_model"] = runtime_options["fruit_water_model"]
     effective_settings["modules"] = runtime_options["modules"]
     haskey(runtime_options,"leaf_shape") && (effective_settings["curved_leaves"]["shape"] = runtime_options["leaf_shape"])
-    haskey(runtime_options,"soil_surface") && (effective_settings["whole_tree_light"]["soil_surface"] = runtime_options["soil_surface"])
+    haskey(runtime_options,"ground") && (effective_settings["whole_tree_light"]["ground"] = runtime_options["ground"])
     if get(runtime_options,"reserve_trunk_maintenance",false)
         effective_settings["reproduction"]["reserve_trunk_maintenance"]=true
     end
@@ -868,7 +869,7 @@ function execute_pipeline(options, period, runtime_options, weather, light_days,
             parameters, timestamp; latitude_deg, longitude_deg, sky_patches, sky_model,
             rays=runtime_options["ray_count_per_component_per_band"], gpu_tracer, nir_energy)
     end
-    # Optional module whole_tree_light: branches, fruit and soil in the traced scene.
+    # Optional module whole_tree_light: branches, fruit and the ground in the traced scene.
     tree_config = module_settings(effective_settings, "whole_tree_light")
     whole_tree_driver = if isnothing(tree_config)
         nothing

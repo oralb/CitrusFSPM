@@ -14,3 +14,6 @@ end
 
 "Settings table of one optional module, or `nothing` while the module is off."
 module_settings(settings, name) = module_switches(settings)[name] ? settings[name] : nothing
+
+"Names that `ground` in [whole_tree_light] can take: the listed soils and Tyvek."
+grounds(light) = [sort!(collect(keys(light["soil_reflectance"]))); "tyvek"]
